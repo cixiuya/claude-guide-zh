@@ -137,7 +137,7 @@
 
 ## 交流与勘误
 
-[**Telegram 技术交流群**](https://t.me/+KQzKhDI0DC1iMDFl) · [**提交勘误**](https://github.com/cixiuya/claude-guide-zh/issues/new)
+[**技术交流与购买服务**](https://t.me/+KQzKhDI0DC1iMDFl) · [**提交勘误**](https://github.com/cixiuya/claude-guide-zh/issues/new)
 
 求助时发这五项就够了：**客户端和版本 / 时间与时区 / 报错原文 / 哪些端仍能用 / 已做过哪一步**。购买咨询和技术讨论使用同一个独立社区入口；账号复核与官方退款仍走对应渠道。不要发送身份证件、验证码、Cookie、API Key 或登录链接。
 
