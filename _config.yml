@@ -1,0 +1,21 @@
+title: Claude 中文排障指南
+description: Claude 账号、订阅与 Claude Code 故障排查
+lang: zh-CN
+url: https://cixiuya.github.io
+baseurl: /claude-guide-zh
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+defaults:
+  - scope:
+      path: "docs"
+    values:
+      layout: guide
+  - scope:
+      path: "README.md"
+    values:
+      layout: guide
+      sitemap: false

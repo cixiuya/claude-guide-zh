@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<style>
+:root{color-scheme:light;--ink:#192727;--muted:#566668;--line:#d9e3e0;--panel:#f3f7f4;--green:#17634a}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:850px;padding:0 22px;margin:auto}.mast{border-bottom:1px solid var(--line)}.mast .wrap{padding-top:15px;padding-bottom:15px;display:flex;gap:18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.mast a:first-child{font-weight:750;text-decoration:none}
+main{padding:28px 0 40px}h1{font-size:clamp(27px,5.5vw,44px);line-height:1.2;margin:.4em 0 .65em;letter-spacing:-.035em}h2{line-height:1.35;margin:1.7em 0 .55em;font-size:1.45rem}h3{font-size:1.1rem}a{color:var(--green);text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}a:hover{color:#103d30}
+table{display:block;overflow:auto;border-spacing:0;max-width:100%;margin:1em 0}th,td{padding:10px 12px;text-align:left;border:1px solid var(--line)}th{background:var(--panel)}pre{overflow:auto;background:var(--panel);border-radius:8px;padding:14px}code{font-size:.88em;overflow-wrap:anywhere}blockquote{margin:1em 0;padding:.45em 1em;border-left:3px solid var(--green);background:var(--panel)}hr{border:0;border-top:1px solid var(--line);margin:2em 0}img{max-width:100%;height:auto}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.9rem}.actions{padding:14px 16px;background:var(--panel);border-radius:8px}.actions a{display:inline-block;margin-right:16px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a href="{{ '/' | relative_url }}">Claude 中文排障指南</a><a href="https://github.com/cixiuya/claude-guide-zh">GitHub 仓库</a></div></header>
+<div class="wrap"><main>
+{% assign invite = 'https://t.me/+KQzKhDI0DC1iMDFl' %}
+{% if content contains 'Claude 账号购买' and content contains invite %}
+  {{ content | replace: '>Claude 账号购买</a>', '>购买会员</a>' | replace: '>技术交流群</a>', '>加入 TG 群</a>' }}
+{% else %}
+  {{ content }}
+  <div class="actions" aria-label="技术交流与购买"><a href="{{ invite }}">购买会员</a><a href="{{ invite }}">加入 TG 群</a></div>
+{% endif %}
+</main><footer>独立中文指南，非 Anthropic 官方。购买咨询与技术交流指向同一个 Telegram 社区；本网站不办理付款或账号申诉。</footer>
+</div>
+</body></html>

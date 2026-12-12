@@ -1,0 +1,32 @@
+---
+layout: guide
+title: Claude 中文排障指南
+description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与隐私的中文排查手册。
+---
+
+# Claude 中文排障指南
+
+账号停用、扣款后还是 Free、网页版正常但 Claude Code 报 403？这里按问题找处理步骤。每篇都保留具体案例、发生时间和可核对的出处。
+
+## 先解决眼前的问题
+
+| 你遇到的问题 | 从这里开始 |
+| --- | --- |
+| 账号提示停用，或者申诉恢复后再次受限 | [账号停用与二次申诉模板](docs/appeal.html) |
+| Claude Pro 已扣款，但账号还是 Free | [按网页、Apple、Google Play 分别排查](docs/payment.html) |
+| Claude Code 403，网页版却能打开 | [先查凭据、组织和返回错误的一方](docs/claude-code-login.html) |
+| Max 已付费，脚本还在扣 API 余额 | [查真实运行环境和脚本计费](docs/claude-code-billing.html) |
+
+## 最新专题与真实案例
+
+- [Claude Duet 每周 500 美元，绑 Gmail 会封号吗？](docs/claude-duet-privacy.html)
+- [为了用上 Claude，四笔花了 750 元，最后一笔买的是邮箱](docs/pro-subscription.html)
+- [两个人都在当天打开过 Claude Desktop，卸载就安全了？](docs/signup-login.html)
+
+## 做一次完整排查
+
+- [六类风险和官方统计](docs/risk-landscape.html)
+- [「24 小时观察期」和真正需要等待的情况](docs/observation-window.html)
+- [五种使用方案与 VPS 部署边界](docs/access-options.html)
+- [近期事件和原始证据索引](docs/case-evidence.html)
+- [Claude 故障排查十问](docs/faq.html)
