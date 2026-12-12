@@ -140,5 +140,3 @@
 [**技术交流与购买**](https://t.me/+KQzKhDI0DC1iMDFl) · [**提交勘误**](https://github.com/cixiuya/claude-guide-zh/issues/new)
 
 求助时发这五项就够了：**客户端和版本 / 时间与时区 / 报错原文 / 哪些端仍能用 / 已做过哪一步**。购买咨询和技术讨论使用同一个独立社区入口；账号复核与官方退款仍走对应渠道。不要发送身份证件、验证码、Cookie、API Key 或登录链接。
-
-**参考与出处：** 选题分类和导航参考 [Fishason 的 Claude 指南](https://github.com/Fishason/Claude-anti-ban) 与 [WStorm AI 教程目录](https://wstormai.store/)。第三方及社区经验仅供对照；产品规则和处理入口以 [Claude 帮助中心](https://support.claude.com/) 与官方文档为准。
