@@ -57,9 +57,16 @@ blockquote {border-left:3px solid var(--clay)}
 blockquote>:first-child {margin-top:0}blockquote>:last-child {margin-bottom:0}
 hr {border:0;border-top:1px solid var(--line);margin:calc(4 * var(--unit)) 0}
 img {max-width:100%;height:auto}
-footer {border-top:1px solid var(--line);padding:calc(3 * var(--unit)) 0;color:var(--muted);
-  font-size:.875rem;line-height:1.72}
-footer p {margin:var(--unit) 0 0}
+.site-footer {border-top:1px solid var(--line);padding:calc(2 * var(--unit)) 0 calc(3 * var(--unit));
+  color:var(--muted);font-size:.875rem;line-height:1.72;display:flex;align-items:baseline;
+  flex-wrap:wrap;gap:var(--unit) calc(2 * var(--unit))}
+.site-footer-name {margin-inline-end:auto}
+.site-footer a,.site-footer summary {color:var(--link)}
+.site-footer summary {cursor:pointer;text-underline-offset:.23em}
+.site-footer summary:hover {text-decoration:underline}
+.site-footer summary:focus-visible {outline:2px solid var(--link);outline-offset:4px}
+.site-footer-privacy[open] {flex-basis:100%}
+.site-footer-privacy p {margin:var(--unit) 0 0}
 .actions {margin-top:calc(4 * var(--unit));padding:calc(2 * var(--unit));background:var(--soft);
   border:1px solid var(--line);border-radius:var(--unit);display:flex;flex-wrap:wrap;gap:var(--unit) calc(3 * var(--unit))}
 .actions a {display:inline-block;font-weight:700}
@@ -87,7 +94,14 @@ footer p {margin:var(--unit) 0 0}
   {{ content }}
   <div class="actions" aria-label="技术交流与购买"><a href="{{ invite }}">购买会员</a><a href="{{ invite }}">加入 TG 群</a></div>
 {% endif %}
-</main><footer>独立中文指南，非 Anthropic 官方。购买咨询与技术交流指向同一个 Telegram 社区；本网站不办理付款或账号申诉。<p>本站使用 <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a> 统计访问次数及国家／地区等汇总数据，不公开访客报表。</p></footer>
+</main><footer class="site-footer">
+  <span class="site-footer-name">Claude 中文排障指南</span>
+  <a href="https://github.com/cixiuya/claude-guide-zh">GitHub</a>
+  <details class="site-footer-privacy">
+    <summary>隐私说明</summary>
+    <p>本站使用 <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a> 汇总访问次数与国家／地区。统计报表不公开。</p>
+  </details>
+</footer>
 </div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7a114a9e4ed64aa48478d822d982a459"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
