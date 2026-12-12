@@ -6,15 +6,76 @@
 {% seo %}
 {% if page.url == '/' %}<meta name="google-site-verification" content="amsjecD9OBfw66YKSUqFduqjxe259MNrIMS1g0YGLyo" />{% endif %}
 <style>
-:root{color-scheme:light;--ink:#192727;--muted:#566668;--line:#d9e3e0;--panel:#f3f7f4;--green:#17634a}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:850px;padding:0 22px;margin:auto}.mast{border-bottom:1px solid var(--line)}.mast .wrap{padding-top:15px;padding-bottom:15px;display:flex;gap:18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.mast a:first-child{font-weight:750;text-decoration:none}
-main{padding:28px 0 40px}h1{font-size:clamp(27px,5.5vw,44px);line-height:1.2;margin:.4em 0 .65em;letter-spacing:-.035em}h2{line-height:1.35;margin:1.7em 0 .55em;font-size:1.45rem}h3{font-size:1.1rem}a{color:var(--green);text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}a:hover{color:#103d30}
-table{display:block;overflow:auto;border-spacing:0;max-width:100%;margin:1em 0}th,td{padding:10px 12px;text-align:left;border:1px solid var(--line)}th{background:var(--panel)}pre{overflow:auto;background:var(--panel);border-radius:8px;padding:14px}code{font-size:.88em;overflow-wrap:anywhere}blockquote{margin:1em 0;padding:.45em 1em;border-left:3px solid var(--green);background:var(--panel)}hr{border:0;border-top:1px solid var(--line);margin:2em 0}img{max-width:100%;height:auto}
-footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.9rem}.actions{padding:14px 16px;background:var(--panel);border-radius:8px}.actions a{display:inline-block;margin-right:16px;font-weight:700}
+:root {
+  color-scheme: light;
+  --paper:#fbf9f3; --sheet:#fffefa; --ink:#172d48; --muted:#4b5e70;
+  --line:#cdd6df; --panel:#eef3f8; --blue:#174f86; --accent:#9b3e20;
+  --serif:"STIX Two Text","Cambria Math","Noto Serif CJK SC","Songti SC","SimSun",Georgia,serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 var(--serif)}
+.wrap {max-width:860px;padding:0 28px;margin:auto;min-width:0}
+.mast {border-top:4px solid var(--ink);border-bottom:1px solid var(--line);
+  background:var(--sheet)}
+.mast .wrap {padding-block:14px;display:flex;gap:10px 24px;align-items:baseline;
+  justify-content:space-between;flex-wrap:wrap}
+.mast a {font:650 .84rem/1.4 var(--sans)}
+.mast a:first-child {color:var(--ink);text-decoration:none}
+main {padding:30px 0 42px}
+h1,h2,h3 {color:var(--ink);font-family:var(--serif);font-weight:700;overflow-wrap:anywhere}
+h1 {font-size:clamp(29px,5.6vw,49px);line-height:1.22;margin:.35em 0 .65em;
+  padding-bottom:.38em;border-bottom:3px double var(--blue)}
+h1+p {font-size:1.12em;color:var(--muted)}
+h2 {position:relative;border-top:1px solid var(--line);padding:.65em 0 0 .8em;
+  line-height:1.4;margin:1.9em 0 .55em;font-size:clamp(21px,3.8vw,28px)}
+h2::before {content:"";position:absolute;inset:.8em auto auto 0;width:3px;height:.95em;background:var(--accent)}
+h3 {font-size:1.19rem;line-height:1.5;margin:1.3em 0 .35em}
+a {color:var(--blue);text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover {color:var(--accent)}
+a:focus-visible {outline:2px solid var(--blue);outline-offset:4px}
+p,li {overflow-wrap:anywhere}
+ol,ul {padding-inline-start:1.55em}
+li+li {margin-top:.25em}
+li::marker {color:var(--blue);font-variant-numeric:tabular-nums}
+table {display:block;overflow:auto;border-collapse:collapse;max-width:100%;margin:1em 0;
+  font-size:.94em;font-variant-numeric:tabular-nums;border-block:2px solid var(--ink);background:var(--sheet)}
+th,td {padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);
+  min-width:7em;overflow-wrap:anywhere}
+th {font-family:var(--sans);background:var(--panel);font-weight:650}
+tr:last-child td {border-bottom:0}
+pre,blockquote {margin:1.2em 0;padding:.7em 1em;background:var(--panel)}
+pre {overflow:auto;border:1px solid var(--line);border-radius:3px;tab-size:2}
+code {font:.84em/1.55 var(--mono);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+:not(pre)>code {background:var(--panel);padding:.1em .28em;color:var(--ink)}
+blockquote {border-left:3px solid var(--blue)}
+blockquote>:first-child {margin-top:0}blockquote>:last-child {margin-bottom:0}
+hr {border:0;border-top:1px solid var(--line);margin:2em 0}
+img {max-width:100%;height:auto}
+footer {border-top:3px double var(--line);padding:18px 0;color:var(--muted);
+  font:.87rem/1.65 var(--sans)}
+.actions {margin-top:2.3em;padding:12px 16px;background:var(--panel);border-block:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--sans)}
+.actions a {display:inline-block;font-weight:700}
+body.home .mast {background:repeating-linear-gradient(90deg,transparent 0 23px,#174f8610 23px 24px),
+  repeating-linear-gradient(0deg,var(--sheet) 0 23px,#174f8610 23px 24px)}
+@media(max-width:560px) {
+  body {font-size:16px}
+  .wrap {padding-inline:16px}
+  main {padding-top:22px}
+  table {font-size:.88em}
+  th,td {padding:8px 9px;min-width:5.25em}
+}
+@media print {
+  body,.mast {background:white;color:black}
+  .wrap {max-width:none;padding:0}
+  .mast,.actions {display:none}
+  h1,h2,h3 {break-after:avoid}
+}
 </style>
 </head>
-<body>
+<body{% if page.url == '/' %} class="home"{% endif %}>
 <header class="mast"><div class="wrap"><a href="{{ '/' | relative_url }}">Claude 中文排障指南</a><a href="https://github.com/cixiuya/claude-guide-zh">GitHub 仓库</a></div></header>
 <div class="wrap"><main>
 {% assign invite = 'https://t.me/+KQzKhDI0DC1iMDFl' %}
