@@ -16,7 +16,7 @@
 | 6. 社区案例与证据 | [按第一条提示找案例](#账号出事先找第一句提示) | [七个事件的出处和证据等级](docs/case-evidence.md) |
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
-| 9. 许可与勘误 | [交流与勘误](#交流与勘误) | [许可状态和投稿规则](CONTRIBUTING.md) |
+| 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
 | 10. 更新日志 | 本期：补齐专题目录与证据索引 | [CHANGELOG](CHANGELOG.md) |
 
 ## 12 月 12 日更新：绑 Gmail 会封号吗？
@@ -135,9 +135,9 @@
 **每周 $500 的 Duet 活动是所有人都能领吗？**  
 不能由 X 上的截图判断自己的资格、重置日或适用功能。看账号内的实际活动和[本文整理的官方出处](docs/claude-duet-privacy.md)；活动额度和邮箱连接权限分别核对。
 
-## 交流与勘误
+## 技术交流与购买
 
-[**技术交流与购买服务**](https://t.me/+KQzKhDI0DC1iMDFl) · [**提交勘误**](https://github.com/cixiuya/claude-guide-zh/issues/new)
+[**技术交流与购买**](https://t.me/+KQzKhDI0DC1iMDFl) · [**提交勘误**](https://github.com/cixiuya/claude-guide-zh/issues/new)
 
 求助时发这五项就够了：**客户端和版本 / 时间与时区 / 报错原文 / 哪些端仍能用 / 已做过哪一步**。购买咨询和技术讨论使用同一个独立社区入口；账号复核与官方退款仍走对应渠道。不要发送身份证件、验证码、Cookie、API Key 或登录链接。
 
