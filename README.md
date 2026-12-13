@@ -1,4 +1,4 @@
-# Claude 防封号指南（2026）：六类风险、使用方案对比与申诉排查、技术交流以及会员购买(滑动到当前底部)
+# Claude Code 会员充值与防封控手册
 
 [![Claude 会员购买咨询与技术交流](assets/purchase-banner.svg)](https://t.me/+KQzKhDI0DC1iMDFl)
 
