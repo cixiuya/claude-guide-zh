@@ -77,13 +77,19 @@ img {max-width:100%;height:auto}
   .mast,.actions {display:none}
   h1,h2,h3 {break-after:avoid}
 }
+.analytics-settings {background:var(--soft);padding:calc(2 * var(--unit));border-radius:var(--unit)}
+.analytics-settings button {font:inherit;color:var(--link);background:var(--surface);border:1px solid var(--link);border-radius:4px;padding:.25em .65em;cursor:pointer}
+.analytics-settings button:disabled {opacity:.65;cursor:default}
+.analytics-settings button:focus-visible {outline:2px solid var(--link);outline-offset:3px}
 </style>
 </head>
 <body{% if page.url == '/' %} class="home"{% endif %}>
 <header class="mast"><div class="wrap"><a href="{{ '/' | relative_url }}">Claude 封控技能手册</a><a href="https://github.com/cixiuya/claude-guide-zh">GitHub 仓库</a></div></header>
 <div class="wrap"><main>
 {% assign invite = 'https://t.me/+KQzKhDI0DC1iMDFl' %}
-{% if content contains 'Claude 账号购买' and content contains invite %}
+{% if page.url == '/privacy.html' %}
+  {{ content }}
+{% elsif content contains 'Claude 账号购买' and content contains invite %}
   {{ content | replace: '>Claude 账号购买</a>', '>购买会员</a>' | replace: '>技术交流群</a>', '>加入 TG 群</a>' }}
 {% else %}
   {{ content }}
@@ -92,7 +98,69 @@ img {max-width:100%;height:auto}
 </main><footer class="site-footer">
   <span class="site-footer-name">Claude 封控技能手册</span>
   <a href="https://github.com/cixiuya/claude-guide-zh">GitHub</a>
+  <a href="{{ '/privacy.html' | relative_url }}">隐私</a>
 </footer>
 </div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7a114a9e4ed64aa48478d822d982a459"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(() => {
+  const id = 'G-Q54S8YHEPL';
+  const preference = 'claude-guide-ga4-v1';
+  const onPrivacyPage = !!document.getElementById('analytics-settings');
+  const read = () => { try { return localStorage.getItem(preference) === 'on'; } catch (_) { return false; } };
+  function init() {
+    if (!read() || onPrivacyPage) return;
+    window.dataLayer = window.dataLayer || [];
+    const tag = function () { window.dataLayer.push(arguments); };
+    const ads = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
+    tag('consent', 'default', {...ads, analytics_storage:'denied'});
+    tag('consent', 'update', {...ads, analytics_storage:'granted'});
+    tag('js', new Date());
+    let referrer = '';
+    try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (_) {}
+    tag('config', id, {
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      send_page_view:false, cookie_path:'/claude-guide-zh/', cookie_expires:5184000,
+      page_location:location.origin + location.pathname, page_referrer:referrer
+    });
+    tag('event', 'page_view', {send_to:id});
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'origin';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+  if (onPrivacyPage) {
+    const on = document.getElementById('analytics-enable');
+    const off = document.getElementById('analytics-disable');
+    const status = document.getElementById('analytics-status');
+    const sync = () => {
+      const enabled = read();
+      on.disabled = enabled;
+      off.disabled = !enabled;
+      status.textContent = enabled ? 'Google Analytics：已开启' : 'Google Analytics：已关闭';
+    };
+    const select = enabled => {
+      try { localStorage.setItem(preference, enabled ? 'on' : 'off'); }
+      catch (_) { status.textContent = '浏览器没有保存偏好，Google Analytics 保持关闭。'; return; }
+      if (!enabled) {
+        window['ga-disable-' + id] = true;
+        for (const entry of document.cookie.split(';')) {
+          const name = entry.split('=')[0].trim();
+          if (name === '_ga' || name === '_ga_' + id.slice(2)) {
+            document.cookie = name + '=; Max-Age=0; Path=/claude-guide-zh/; Secure; SameSite=Lax';
+            document.cookie = name + '=; Max-Age=0; Domain=' + location.hostname + '; Path=/claude-guide-zh/; Secure; SameSite=Lax';
+          }
+        }
+      }
+      sync();
+    };
+    on.addEventListener('click', () => select(true));
+    off.addEventListener('click', () => select(false));
+    sync();
+  } else {
+    init();
+  }
+})();
+</script>
 </body></html>

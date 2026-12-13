@@ -19,6 +19,7 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 12 月 13 日：[Claude 安卓版新增 49 项设备检测？拆开看证据](docs/claude-android-device-checks.html)
 - [Claude Duet 每周 500 美元，绑 Gmail 会封号吗？](docs/claude-duet-privacy.html)
 - [为了用上 Claude，四笔花了 750 元，最后一笔买的是邮箱](docs/pro-subscription.html)
 - [两个人都在当天打开过 Claude Desktop，卸载就安全了？](docs/signup-login.html)
