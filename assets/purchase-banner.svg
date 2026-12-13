@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" width="960" height="230" role="img" aria-labelledby="title description">
+<title id="title">Claude 会员购买咨询</title>
+<desc id="description">Telegram 群聊与微信好友咨询入口</desc>
+<defs>
+  <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff8ed"/><stop offset="1" stop-color="#f3e1cb"/></linearGradient>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="228" rx="27"/></clipPath>
+</defs>
+<rect x="1" y="1" width="958" height="228" rx="27" fill="url(#paper)" stroke="#dfc9b5" stroke-width="2"/>
+<g clip-path="url(#frame)" fill="none" stroke="#bb603e" stroke-opacity=".24" stroke-width="2">
+  <circle cx="855" cy="110" r="58"/><circle cx="855" cy="110" r="88"/><circle cx="855" cy="110" r="118"/>
+  <path d="M690 110h270M855 0v230"/>
+</g>
+<path d="M824 109h57m-21-21 21 21-21 21" fill="none" stroke="#a64b31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+  <text x="48" y="59" fill="#8e422c" font-size="21" font-weight="650" letter-spacing="3">CLAUDE 中文指南</text>
+  <text x="45" y="132" fill="#27201b" font-size="54" font-weight="750">Claude 会员购买咨询</text>
+  <text x="48" y="181" fill="#604539" font-size="28" font-weight="500">Telegram 群聊  /  微信好友</text>
+</g>
+</svg>

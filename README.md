@@ -1,5 +1,9 @@
 # Claude 防封号指南（2026）：六类风险、使用方案对比与申诉排查、技术交流以及会员购买(滑动到当前底部)
 
+[![Claude 会员购买咨询与技术交流](assets/purchase-banner.svg)](https://t.me/+KQzKhDI0DC1iMDFl)
+
+**[通过 Telegram 咨询购买 / 加入群聊](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**微信加好友：** `qwerty666642`
+
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
 更新：2026-12-12 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
