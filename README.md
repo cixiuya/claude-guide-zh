@@ -8,11 +8,21 @@
 
 更新：2026-12-13 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
+## 12 月 13 日更新
+
+[**Claude 安卓版新增 49 项设备检测？拆开看证据**](docs/claude-android-device-checks.md)
+
+旧版抓包确实看到部分设备和网络遥测，但目前没有可复核的证据证明新版新增 49 项并全部上报。文章分开讲旧版抓包、新版拆包，以及录屏状态、锁屏等级和 IMEI 前八位各能证明什么。
+
+[在网站阅读完整核查 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)
+
+往期 · 12 月 12 日：Claude Duet 赠额与 Gmail 授权（[仓库文档](docs/claude-duet-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-duet-privacy.html)）。
+
 ## 目录
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月事件](#12-月-12-日更新绑-gmail-会封号吗)与[三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 13 日安卓核查](#12-月-13-日更新)与[三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -22,12 +32,6 @@
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
 | 10. 更新日志 | 本期：补齐专题目录与证据索引 | [CHANGELOG](CHANGELOG.md) |
-
-## 12 月 12 日更新：绑 Gmail 会封号吗？
-
-[**Claude Duet 每周送 500 美元，绑 Gmail 会封号吗？**](docs/claude-duet-privacy.md)
-
-12 月 12 日，一条 X 帖子把两个消息放到一起。每周 500 美元的活动有[官方条款](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)，部分账号另有每 24 小时 75 美元的限制；“连上 Gmail 就触发封号”，没有找到能证明这一点的材料。如果以前在 Claude 里连过 Gmail，第一次打开 Duet 时，原有连接也可能已可用。[核对两期赠额、计费边界与如何收回邮箱权限 →](docs/claude-duet-privacy.md)
 
 ## 这周的三笔账
 
