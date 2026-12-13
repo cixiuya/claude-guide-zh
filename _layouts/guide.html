@@ -83,9 +83,7 @@ img {max-width:100%;height:auto}
 <header class="mast"><div class="wrap"><a href="{{ '/' | relative_url }}">Claude 封控技能手册</a><a href="https://github.com/cixiuya/claude-guide-zh">GitHub 仓库</a></div></header>
 <div class="wrap"><main>
 {% assign invite = 'https://t.me/+KQzKhDI0DC1iMDFl' %}
-{% if page.url == '/privacy.html' %}
-  {{ content }}
-{% elsif content contains 'Claude 账号购买' and content contains invite %}
+{% if content contains 'Claude 账号购买' and content contains invite %}
   {{ content | replace: '>Claude 账号购买</a>', '>购买会员</a>' | replace: '>技术交流群</a>', '>加入 TG 群</a>' }}
 {% else %}
   {{ content }}
@@ -94,37 +92,7 @@ img {max-width:100%;height:auto}
 </main><footer class="site-footer">
   <span class="site-footer-name">Claude 封控技能手册</span>
   <a href="https://github.com/cixiuya/claude-guide-zh">GitHub</a>
-  <a href="{{ '/privacy.html' | relative_url }}">隐私</a>
 </footer>
 </div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7a114a9e4ed64aa48478d822d982a459"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-(() => {
-  const id = 'G-Q54S8YHEPL';
-  try { if (localStorage.getItem('claude-guide-ga4-v1') === 'off') return; } catch (_) {}
-  if (navigator.globalPrivacyControl === true || location.pathname.endsWith('/privacy.html')) return;
-  window.dataLayer = window.dataLayer || [];
-  const tag = function () { window.dataLayer.push(arguments); };
-  const ads = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
-  tag('consent', 'default', {...ads, analytics_storage:'granted'});
-  tag('consent', 'default', {...ads, analytics_storage:'denied', region:[
-    'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT',
-    'LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'
-  ]});
-  tag('js', new Date());
-  let referrer = '';
-  try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (_) {}
-  tag('config', id, {
-    allow_google_signals:false, allow_ad_personalization_signals:false,
-    send_page_view:false, cookie_path:'/claude-guide-zh/', cookie_expires:5184000,
-    page_location:location.origin + location.pathname, page_referrer:referrer
-  });
-  tag('event', 'page_view', {send_to:id});
-  const script = document.createElement('script');
-  script.async = true;
-  script.referrerPolicy = 'origin';
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-  document.head.appendChild(script);
-})();
-</script>
 </body></html>
