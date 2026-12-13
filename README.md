@@ -6,7 +6,7 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-12 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-13 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
 ## 目录
 
