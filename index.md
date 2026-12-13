@@ -1,10 +1,10 @@
 ---
 layout: guide
-title: Claude 封控技能手册
+title: Claude Code 会员充值与防封控手册
 description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与隐私的中文排查手册。
 ---
 
-# Claude 封控技能手册
+# Claude Code 会员充值与防封控手册
 
 账号停用、扣款后还是 Free、网页版正常但 Claude Code 报 403？这里按问题找处理步骤。每篇都保留具体案例、发生时间和可核对的出处。
 
