@@ -7,6 +7,6 @@ sitemap: false
 ---
 # 隐私
 
-本站使用 [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) 查看汇总的访问次数与国家或地区。站内不公开统计报表。
+本站使用 Google Analytics（GA4）处理页面浏览、访问来源、设备类型和大致地区等统计数据。GA4 可能使用统计 Cookie，不用于个性化广告；在欧洲经济区、英国和瑞士，不设置 GA4 统计 Cookie。[Google 如何收集和处理数据](https://policies.google.com/technologies/partner-sites?hl=zh-CN)
 
-首页和文章使用 Google Analytics（GA4）自动统计浏览页面、来源网站、设备和大致地区。本站不启用广告个性化或额外互动追踪。欧洲经济区、英国和瑞士不写入 GA4 统计 Cookie，Google 仍可能收到不含统计 Cookie 的测量请求。浏览器开启全球隐私控制（GPC）时，本站不加载 GA4。[Google 如何处理这些数据](https://policies.google.com/technologies/partner-sites?hl=zh-CN)
+本站也使用 [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) 进行汇总统计。
