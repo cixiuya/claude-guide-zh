@@ -65,6 +65,19 @@ img {max-width:100%;height:auto}
 .actions {margin-top:calc(4 * var(--unit));padding:calc(2 * var(--unit));background:var(--soft);
   border:1px solid var(--line);border-radius:var(--unit);display:flex;flex-wrap:wrap;gap:var(--unit) calc(3 * var(--unit))}
 .actions a {display:inline-block;font-weight:700}
+.topic-list > li[hidden] + li {margin-top:0}
+#topic-pagination:not([hidden]) {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--unit);
+  font-size:.9375rem;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums
+}
+#topic-pagination span {grid-column:2;grid-row:1}
+#topic-pagination a {
+  grid-row:1;padding:.625rem .875rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--unit);font-weight:650;text-decoration:none
+}
+#topic-pagination a[rel="prev"] {grid-column:1;justify-self:start}
+#topic-pagination a[rel="next"] {grid-column:3;justify-self:end}
+#topic-pagination a:hover {border-color:var(--clay);background:var(--soft)}
 @media(max-width:560px) {
   main {padding-block:calc(4 * var(--unit)) calc(6 * var(--unit))}
   h2 {margin-top:calc(4 * var(--unit))}
@@ -75,6 +88,9 @@ img {max-width:100%;height:auto}
   body {background:white;color:black}
   .wrap {max-width:none;padding:0}
   .mast,.actions {display:none}
+  #topic-pagination:not([hidden]) {display:none}
+  .topic-list > li[hidden] {display:list-item}
+  .topic-list > li[hidden] + li {margin-top:var(--unit)}
   h1,h2,h3 {break-after:avoid}
 }
 </style>

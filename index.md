@@ -24,6 +24,13 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - [为了用上 Claude，四笔花了 750 元，最后一笔买的是邮箱](docs/pro-subscription.html)
 - [两个人都在当天打开过 Claude Desktop，卸载就安全了？](docs/signup-login.html)
 
+<nav id="topic-pagination" aria-label="最新专题与真实案例分页" hidden>
+  <a rel="prev">上一页</a>
+  <span role="status" aria-atomic="true"></span>
+  <a rel="next">下一页</a>
+</nav>
+<script defer src="{{ '/assets/topic-pagination.js' | relative_url }}"></script>
+
 ## 做一次完整排查
 
 - [六类风险和官方统计](docs/risk-landscape.html)
