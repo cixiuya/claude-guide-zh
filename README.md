@@ -6,15 +6,23 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-13 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-15 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 13 日更新
+## 12 月 15 日更新
 
-[**Claude 安卓版新增 49 项设备检测？拆开看证据**](docs/claude-android-device-checks.md)
+[**Claude Code 报 403，为什么按提示重新登录也没用？**](docs/claude-code-login.md)
 
-旧版抓包确实看到部分设备和网络遥测，但目前没有可复核的证据证明新版新增 49 项并全部上报。文章分开讲旧版抓包、新版拆包，以及录屏状态、锁屏等级和 IMEI 前八位各能证明什么。
+看到 `Please run /login`，先看后面有没有 403。Claude Code 2.1.347 修正了防火墙、代理或组织策略拦截请求时的误提示。对照报错原文，分清什么时候该重新登录，什么时候该找管理员。
 
-[在网站阅读完整核查 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)
+[在网站查看 403 排查表 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
+
+[**Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？**](docs/google-play-kyc-refund.md)
+
+一位楼主在 12 月 13 日追更说，等了三天钱就退了。Google Play 的三天期限管的是应用确认新订单，单凭 KYC 弹窗看不出能否自动退款。想主动申请，先看购买时间有没有超过 48 小时。
+
+[在网站阅读退款核查 →](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)
+
+往期 · 12 月 13 日：Claude 安卓版新增 49 项设备检测？拆开看证据（[仓库文档](docs/claude-android-device-checks.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)）。
 
 往期 · 12 月 12 日：Claude Duet 赠额与 Gmail 授权（[仓库文档](docs/claude-duet-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-duet-privacy.html)）。
 
@@ -22,16 +30,16 @@
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 13 日安卓核查](#12-月-13-日更新)与[三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 15 日的 403 与退款核查](#12-月-15-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
 | 5. 自建 VPS 与 Max | [远程执行不等于订阅授权](#自建-vps-和-max-是两回事) | [自建边界与验收](docs/access-options.md#关于自建海外-vps--独享-max) |
-| 6. 社区案例与证据 | [按第一条提示找案例](#账号出事先找第一句提示) | [七个事件的出处和证据等级](docs/case-evidence.md) |
+| 6. 社区案例与证据 | [按第一条提示找案例](#账号出事先找第一句提示) | [案例出处和证据等级](docs/case-evidence.md) |
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：补齐专题目录与证据索引 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：403 登录提示修复与 Google Play 退款 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
@@ -45,7 +53,7 @@
 
 - [**两位同事出事当天都打开过 Claude Desktop，卸载就安全了？**](docs/signup-login.md) 一人直接被暂停，另一人先收到验证要求。文章把两条时间线拆开，再讲怎么核对登录记录、分别撤浏览器会话、Code 授权和 API Key。
 - [**申诉几小时后恢复，第二天却再次停用**](docs/appeal.md) 复盘两种真实经历。附两栏英文模板、第二次停用的补充段落与数据导出入口。
-- [**Claude Code 报 403，网页却还能聊**](docs/claude-code-login.md) 从一个组织被暂停的 GitHub 工单查起：先分清谁返回错误，再判断哪些 429 可以等，哪些得暂停任务。
+- [**网页还能聊，终端却说组织已停用**](docs/claude-code-login.md#网页还能聊怎么会提示组织已停用) 先查 Claude Code 实际用了哪份凭据，再核对受限页列出的是哪个组织。
 
 > 看到 `Your account is on hold`？先保存通知原文和时间，用受影响账号打开[受限页面](https://claude.ai/restricted)，再按[官方申诉与导出说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)处理。页面若列出具体组织和 `Request a review`，走对应组织的复核入口。
 

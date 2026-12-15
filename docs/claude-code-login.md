@@ -1,32 +1,72 @@
-# Claude Code 403，但网页版能用？先查凭据和组织
+---
+title: "Claude Code 报 403，为什么按提示重新登录也没用？"
+description: "Claude Code 2.1.347 修正了部分 403 报错中的登录提示。对照报错原文，区分登录过期、网络拦截、API 权限不足和组织受限。"
+---
 
-**先别重装。** 网页版正常，只能说明当前网页账号能用；Claude Code 可能用了另一份凭据、另一个组织，或者经过了自己的网关。交互窗口先输入 `/status`，核对登录方式和组织；只在脚本或 CI 报错，就到失败任务的运行环境查凭据来源和请求端点。若错误明确写着 `organization has been disabled`，优先查对应组织，不要先处理个人账号。
+# Claude Code 报 403，为什么按提示重新登录也没用？
 
-有位开发者的 Console 组织在 11 月 5 日被暂停。个人 Claude 仍能登录，组织复核已经被驳回。后来他联系支持，又被引导到个人账号的受限页面。
+**2026 年 12 月 15 日核查 · 适用于 Claude Code 终端、使用 CLI 的后台任务和 CI。**
 
-这段经历来自 [Claude Code 仓库的 Issue #107563](https://github.com/anthropics/claude-code/issues/107563)。他遇到的麻烦是，同一个邮箱下，一处能用，另一处不能用，连支持入口都兜了一圈。
+终端说 `Please run /login`，你照做了，浏览器也显示登录成功。回到终端，还是 403。
 
-如果你也在网页上正常聊天，终端一片红，先别急着把 `~/.claude` 整个删掉。删完以后，组织的状态不会改变，你却可能连出错时用的哪套配置都说不清了。
+**先把 `/login` 后面那半句读完。** 旧版 Claude Code 有时会把防火墙、代理或组织策略返回的 403 解释成需要重新登录。[2.1.347 的发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)确认修正了这条提示。更新客户端后，防火墙和组织的访问规则仍然有效。仅凭这条提示，也判断不了账号是否被停用。
+
+## 他没重新登录，一分钟后请求却成功了
+
+11 月 13 日，一位在 macOS 上使用 Claude Code 2.1.323 的开发者在 [Issue #109521](https://github.com/anthropics/claude-code/issues/109521) 贴出了下面这行报错。
+
+```text
+Please run /login · API Error: 403 Attention Required! | Cloudflare
+```
+
+[同帖另一位开发者的记录](https://github.com/anthropics/claude-code/issues/109521#:~:text=A%20minute%20later,without%20a%20re-login)更能说明为什么容易误判。他的后台任务收到 `authentication_failed`，大约一分钟后，用原来保存的凭据发了一条简短请求就成功了。中间没重新登录。
+
+如果脚本一收到 `authentication_failed` 就清掉登录信息，就可能把还在用的凭据删掉。先保留完整报错，再决定要不要重新认证。
+
+[官方更新日志](https://code.claude.com/docs/en/changelog)里，连续两版都提到了这个问题。下表日期沿用日志标注。
+
+| 版本 | 修正了哪条提示 |
+| --- | --- |
+| [12 月 11 日 · 2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) | API 因其他原因拒绝请求，例如 IP 被拦截时，客户端曾错误建议执行 `/login`。 |
+| [12 月 14 日 · 2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) | 明确提到防火墙、代理或组织策略返回 403 时，客户端可能错误地要求重新登录。 |
+
+两条更新都针对客户端的报错提示，未提及账号停用规则有变。发布说明没有点名上面那张工单，两者只能对照报错现象。
 
 ## 第一现场，在报错的窗口里查
 
-先留下原始错误的第一行、发生时间和时区。如果还在交互会话里，输入 `/status`。重点看当前登录方式和实际使用的组织。个人网页显示 Pro，只能回答网页正在用什么。
+先记下时间、时区和报错原文。在出错的终端或 CI 运行环境里，用下面两条命令看版本和登录状态。
 
-看下面三条提示。为便于比较，只保留关键字段。
+```sh
+claude --version
+claude auth status --text
+```
 
-| 你看到的原文 | 应该查的对象 | 下一步 |
-| --- | --- | --- |
-| `403 permission_error` | 这份凭据能否访问目标资源 | 核对请求的模型、工作区和角色。若走公司网关，先查是谁返回了 403。 |
-| `This organization has been disabled` | 当前凭据所属组织 | 这句话也可能跟在 `API Error: 400` 后面。在受限页找对应组织的 `Request a review`。 |
-| `Your account is on hold` | 当前用户账号 | 打开[受限页面](https://claude.ai/restricted)，核对身份，再按[个人申诉步骤](appeal.md)处理。 |
+如果还在交互会话里，输入 [`/status`](https://code.claude.com/docs/en/commands) 看当前账号、版本和连接情况。[`claude auth status`](https://code.claude.com/docs/en/cli-reference) 显示已登录，也可能没有访问某个资源的权限。不要把完整输出贴到公开群里。
 
-[Claude Code 错误参考](https://code.claude.com/docs/en/errors) 还列出一种更直接的提示，`Your ANTHROPIC_API_KEY belongs to a disabled organization`。它甚至把该查的变量写进了错误里。旧项目留下的密钥就可能造成这种错位。[用不显示密钥的方式检查运行环境](claude-code-billing.md)。
+| 报错里还有哪句话 | 先做什么 |
+| --- | --- |
+| `Login expired · Please run /login` | 提示明确写着登录过期。使用 Claude 账号登录的交互会话，可按提示重新登录。 |
+| `Request blocked before it reached Anthropic's API (HTTP 403)` | 请求在到达 API 前就受阻了。核对[官方支持地区](https://www.anthropic.com/legal/supported-regions)，在公司网络下请管理员确认代理或防火墙记录。 |
+| `403 Request not allowed` | 如果是个人订阅，核对套餐是否有效。使用 Console 时，请管理员核对你是否有 `Claude Code` 或 `Developer` 角色。公司代理也可能影响请求。 |
+| `403 permission_error` | 若确认由 Anthropic API 返回，检查这份 API Key 所属组织、工作区及目标资源的权限。 |
+| `This organization has been disabled` | 查当前凭据所属的组织。受限页若列出了该组织，点对应的 `Request a review` 申请复核。 |
+| `Your account is on hold` | 用受影响的账号打开[受限页面](https://claude.ai/restricted)，看清列出的是个人还是组织。个人停用按[申诉步骤](appeal.md)处理。 |
 
-如果手里只有一张写着 `403 Forbidden` 的网页截图，连返回方都还没确认。先看出错的是 claude.ai、官方 API，还是自己接入的其他服务。下面的错误码针对 Anthropic API，不适合直接套在任意网页上。
+表中只保留了方便比对的关键词。完整提示可查 [Claude Code 错误参考](https://code.claude.com/docs/en/errors)、[登录后仍报 403 的排查说明](https://code.claude.com/docs/en/troubleshoot-install#403-forbidden-after-login)、[API 错误说明](https://platform.claude.com/docs/en/api/errors)和[个人与组织的复核入口](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)。
+
+**先别急着敲 `/logout`。** [2.1.347 还改了退出时的处理方式](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)。`/logout` 和 `claude auth logout` 会尝试让最近用过的 MCP 服务器撤销登录授权，有些服务还会让你在其他电脑上退出。未能撤销的登录会有提示。
+
+如果还在用旧版，按[安装方式](https://code.claude.com/docs/en/setup)更新。原生安装可用 `claude update`，通过 Homebrew 等包管理器安装的按对应渠道升级。重开终端再核对一次版本，尤其要留意 CI 与本机可能各装了一份。
+
+## 网页还能聊，怎么会提示组织已停用？
+
+在 [Issue #107563](https://github.com/anthropics/claude-code/issues/107563) 里，一位开发者说自己的 Console 组织在 11 月 5 日被暂停，组织复核也被驳回了。同一邮箱的个人 Claude 仍能使用。后来他联系支持，又被引导到个人账号的受限页。
+
+如果错误里直接写了 `Your ANTHROPIC_API_KEY belongs to a disabled organization`，先查项目里是否还在用旧组织的密钥。[这份检查清单](claude-code-billing.md)可以帮你确认凭据来源，不用打印密钥。此时把本机配置全删了，反而难以查清任务当时用了哪个组织。
 
 ## 429 最容易被误修。加一秒重试，可能一整晚都在失败
 
-做 Agent 的人经常把所有 429 都塞进重试队列。官方 Messages API 有两种情况，最外层都写 `rate_limit_error`，下一步却完全不同。
+做 Agent 的人经常把所有 429 都塞进重试队列。拿官方 Messages API 的两种 429 举例，最外层都写 `rate_limit_error`，下一步却完全不同。
 
 | 继续展开 `error.details.error_code` | 含义 | 任务怎么处理 |
 | --- | --- | --- |
@@ -40,10 +80,12 @@
 
 ## 同事也报错了，怎么排除服务故障？
 
+对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 15 日上午核查，状态页的 12 月 12 日至 14 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
+
 拿两次有时间记录的事故做对照，以下均为北京时间。
 
 - [12 月 7 日 15:16–16:09](https://status.claude.com/incidents/ghh37vs48662)，多个模型错误率升高，影响网页、API、Claude Code 和 Cowork。整整 53 分钟，重装本地客户端也修不好上游。
-- [12 月 11 日 08:26–08:48](https://status.claude.com/incidents/ny2cxjf1b0hr)，公告点名的是 Mythos 5.2 和 Fable 5.2。只对上了时间，用的却是别的模型，就还要继续排查。
+- [12 月 11 日 08:26–08:48](https://status.claude.com/incidents/ny2cxjf1b0hr)，恢复公告给出了 Mythos 5.2 和 Fable 5.2 的影响时段。最初的调查还提到 Opus 5.5 快速模式，恢复公告没有单独确认该模式的影响时段。
 
 ## 发给技术支持，保留这几行就很有用
 
@@ -59,14 +101,12 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ## 网页能用、CI 不能用：按这个顺序查一遍
 
-1. **比执行环境，不比登录邮箱。** 用失败的那一份 CI 作业记录版本、模型、目标服务的域名和认证类别。只记录变量是否存在，不打印值；参考[零请求凭据检查](claude-code-billing.md)。
-2. **按返回方拆工单。** 自建或公司网关就先找网关日志和出错请求；官方 API 就留 `request-id` 给官方支持。如果报错明确说组织禁用，就查对应组织，不去对个人 Web 账号做无关的重装或重绑。
-3. **不要让重试掩盖根因。** 对权限或支出问题停住该批任务；对短时限流，降并发并遵守 `Retry-After`。恢复时先放行一个不会写入下游的检查任务，再决定是否放开队列。如果上一次是否执行成功不明，先查自己的任务结果，不要盲目重放会写文件或发消息的整条工作流。
-
-示例：同一邮箱网页能用，CI 明确返回 disabled organization。这能说明该次请求使用的组织是首要排查对象，不能据此说个人会员被封，也不能证明其他工作区同样不可用。
+1. **核对执行环境。** 用失败的那一份 CI 作业记录版本、模型、目标服务的域名和认证类别。只记录变量是否存在，不打印值。参考[零请求凭据检查](claude-code-billing.md)。
+2. **找出谁返回了错误。** 自建或公司网关就先找网关日志和出错请求。官方 API 就留 `request-id` 给官方支持。如果报错明确说组织禁用，就查对应组织，不去对个人 Web 账号做无关的重装或重绑。
+3. **不要让重试掩盖根因。** 对权限或支出问题暂停该批任务。对短时限流，降并发并遵守 `Retry-After`。恢复时先放行一个不会写入下游的检查任务，再决定是否放开队列。如果上一次是否执行成功不明，先查自己的任务结果，不要盲目重放会写文件或发消息的整条工作流。
 
 ---
 
-[全部文章](../README.md)　·　2026-12-12 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-15 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
