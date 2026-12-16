@@ -102,10 +102,10 @@ img {max-width:100%;height:auto}
 {% if page.url == '/privacy.html' %}
   {{ content }}
 {% elsif content contains 'Claude 账号购买' and content contains invite %}
-  {{ content | replace: '>Claude 账号购买</a>', '>购买会员</a>' | replace: '>技术交流群</a>', '>加入 TG 群</a>' }}
+  {{ content | replace: '>Claude 账号购买</a>', '>购买会员</a>' | replace: '>技术交流群</a>', ' data-telegram-join>加入 TG 群</a>' }}
 {% else %}
   {{ content }}
-  <div class="actions" aria-label="技术交流与购买"><a href="{{ invite }}">购买会员</a><a href="{{ invite }}">加入 TG 群</a></div>
+  <div class="actions" aria-label="技术交流与购买"><a href="{{ invite }}">购买会员</a><a href="{{ invite }}" data-telegram-join>加入 TG 群</a></div>
 {% endif %}
 </main><footer class="site-footer">
   <span class="site-footer-name">Claude Code 会员充值与防封控手册</span>
@@ -130,12 +130,33 @@ img {max-width:100%;height:auto}
   tag('js', new Date());
   let referrer = '';
   try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch (_) {}
+  // Keep only the documented campaign tags, not arbitrary query parameters.
+  let pageLocation = location.origin + location.pathname;
+  const params = new URLSearchParams(location.search);
+  const [source] = params.getAll('utm_source');
+  const hasOne = (key, value) => {
+    const values = params.getAll(key);
+    return values.length === 1 && values[0] === value;
+  };
+  if (['telegram', 'wechat', 'x'].includes(source) && hasOne('utm_source', source) &&
+      hasOne('utm_medium', 'social') && hasOne('utm_campaign', 'claude_guide')) {
+    pageLocation += '?utm_source=' + source + '&utm_medium=social&utm_campaign=claude_guide';
+  }
   tag('config', id, {
     allow_google_signals:false, allow_ad_personalization_signals:false,
     send_page_view:false, cookie_path:'/claude-guide-zh/', cookie_expires:5184000,
-    page_location:location.origin + location.pathname, page_referrer:referrer
+    page_location:pageLocation, page_referrer:referrer
   });
   tag('event', 'page_view', {send_to:id});
+  const trackTelegramJoin = (event) => {
+    if (event.target.closest?.('a[data-telegram-join]')) {
+      tag('event', 'telegram_join_click', {send_to:id});
+    }
+  };
+  document.addEventListener('click', trackTelegramJoin);
+  document.addEventListener('auxclick', (event) => {
+    if (event.button === 1) trackTelegramJoin(event);
+  });
   const script = document.createElement('script');
   script.async = true;
   script.referrerPolicy = 'origin';
