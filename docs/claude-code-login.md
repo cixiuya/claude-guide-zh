@@ -1,15 +1,27 @@
 ---
 title: "Claude Code 报 403，为什么按提示重新登录也没用？"
-description: "Claude Code 2.1.347 修正了部分 403 报错中的登录提示。对照报错原文，区分登录过期、网络拦截、API 权限不足和组织受限。"
+description: "Claude Code 2.1.347 修正了登录误提示，却也让部分网关下的较新模型每条消息都报 403。对照 2.1.348 的修复，核对版本、网关和组织权限。"
 ---
 
 # Claude Code 报 403，为什么按提示重新登录也没用？
 
-**2026 年 12 月 15 日核查 · 适用于 Claude Code 终端、使用 CLI 的后台任务和 CI。**
+**2026 年 12 月 16 日核查 · 适用于 Claude Code 终端、使用 CLI 的后台任务和 CI。**
 
-终端说 `Please run /login`，你照做了，浏览器也显示登录成功。回到终端，还是 403。
+刚把 Claude Code 升到 2.1.347，通过公司网关用较新的模型，每发一句都报 403，重新登录也没用？如果报错里还点名拒绝了一个新的 beta 请求头，**先看出错的那台机器装的是哪一版。**
 
-**先把 `/login` 后面那半句读完。** 旧版 Claude Code 有时会把防火墙、代理或组织策略返回的 403 解释成需要重新登录。[2.1.347 的发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)确认修正了这条提示。更新客户端后，防火墙和组织的访问规则仍然有效。仅凭这条提示，也判断不了账号是否被停用。
+[12 月 15 日的 2.1.348 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)确认，这种每条消息都失败的情况是 2.1.347 引入的问题，已在 2.1.348 修复。这里和下表都沿用[官方日志](https://code.claude.com/docs/en/changelog)标注的日期。
+
+## 上一版刚修过 403，怎么又修了一次？
+
+[2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) 修的是提示。防火墙、代理或组织策略拒绝请求时，老版本会叫你去 `/login`。这次 [2.1.348](https://github.com/anthropics/claude-code/releases/tag/v2.1.348) 修的是在特定网关下消息发不出去。下面三个条件一起出现时，优先核对这次修复。
+
+- 实际发请求的 Claude Code 是 **2.1.347**。本机、远程服务器和 CI 可能各装了一份。
+- 请求经过网关或云代理，使用较新的模型时每条消息都失败。
+- **403 正文明确说拒绝了某个新加的 beta 请求头。** 发布说明没有列出具体模型和请求头名称。只有一个 403 数字，或只看到请求里有 beta 字段，还不能认定是这个问题。
+
+先用 `claude --version` 查版本。如果正好对上，按[安装渠道](https://code.claude.com/docs/en/setup)更新，重开终端确认已用上 2.1.348 或后续版本。保留同一账号、模型和网关，发一句不涉及业务数据、也不需要调用工具的测试消息。如果仍然失败，把脱敏后的拒绝原因、时间和版本交给网关管理员核对。不要把带有凭据的完整请求头贴出来。
+
+同一版还修了另一个容易看错的现象。在自动模式下，会话进行到后面，网关返回没有说明原因的 400 或 422 时，同一条消息可能被发送多达 13 次。这个数字只适用于[这条自动模式修复](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)，不能用来推算 403 的重试次数或实际扣费。
 
 ## 他没重新登录，一分钟后请求却成功了
 
@@ -23,7 +35,7 @@ Please run /login · API Error: 403 Attention Required! | Cloudflare
 
 如果脚本一收到 `authentication_failed` 就清掉登录信息，就可能把还在用的凭据删掉。先保留完整报错，再决定要不要重新认证。
 
-[官方更新日志](https://code.claude.com/docs/en/changelog)里，连续两版都提到了这个问题。下表日期沿用日志标注。
+回到这类误导人重新登录的提示，前两版各修了一处。
 
 | 版本 | 修正了哪条提示 |
 | --- | --- |
@@ -48,6 +60,7 @@ claude auth status --text
 | `Login expired · Please run /login` | 提示明确写着登录过期。使用 Claude 账号登录的交互会话，可按提示重新登录。 |
 | `Request blocked before it reached Anthropic's API (HTTP 403)` | 请求在到达 API 前就受阻了。核对[官方支持地区](https://www.anthropic.com/legal/supported-regions)，在公司网络下请管理员确认代理或防火墙记录。 |
 | `403 Request not allowed` | 如果是个人订阅，核对套餐是否有效。使用 Console 时，请管理员核对你是否有 `Claude Code` 或 `Developer` 角色。公司代理也可能影响请求。 |
+| 2.1.347 通过网关调用较新模型，403 点名拒绝 beta 请求头 | [2.1.348 已修复](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)。更新后先核对执行任务的实际版本。 |
 | `403 permission_error` | 若确认由 Anthropic API 返回，检查这份 API Key 所属组织、工作区及目标资源的权限。 |
 | `This organization has been disabled` | 查当前凭据所属的组织。受限页若列出了该组织，点对应的 `Request a review` 申请复核。 |
 | `Your account is on hold` | 用受影响的账号打开[受限页面](https://claude.ai/restricted)，看清列出的是个人还是组织。个人停用按[申诉步骤](appeal.md)处理。 |
@@ -80,7 +93,7 @@ claude auth status --text
 
 ## 同事也报错了，怎么排除服务故障？
 
-对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 15 日上午核查，状态页的 12 月 12 日至 14 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
+对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 16 日上午核查，状态页的 12 月 12 日至 15 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
 
 拿两次有时间记录的事故做对照，以下均为北京时间。
 
@@ -107,6 +120,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-15 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-16 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**

@@ -19,7 +19,9 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
-- 12 月 15 日：[Claude Code 报 403，为什么按提示重新登录也没用？](docs/claude-code-login.html)
+- 12 月 16 日：[Claude 主页设成私密，为什么别人还能打开我的作品？](docs/claude-profile-privacy.html)
+- 12 月 16 日：[Claude 解封了，会员怎么还没回来？](docs/appeal.html)
+- 12 月 16 日：[Claude Code 报 403，为什么按提示重新登录也没用？](docs/claude-code-login.html)
 - 12 月 15 日：[Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？](docs/google-play-kyc-refund.html)
 - 12 月 13 日：[Claude 安卓版新增 49 项设备检测？拆开看证据](docs/claude-android-device-checks.html)
 - [Claude Duet 每周 500 美元，绑 Gmail 会封号吗？](docs/claude-duet-privacy.html)

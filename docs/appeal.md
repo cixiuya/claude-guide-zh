@@ -1,10 +1,40 @@
-# Claude 申诉几小时就解封，第二天又被封？两栏英文该怎么写
+---
+title: "Claude 解封了，会员怎么还没回来？"
+description: "对照解封后订阅未恢复、申诉后收到退款和再次停用的经历，核对订单与续费状态。附英文账单查询、两栏申诉模板和二次停用补充段落。"
+---
+
+# Claude 解封了，会员怎么还没回来？
+
+**2026 年 12 月 16 日核查 · 适用于 Claude 个人账号的停用申诉，以及 Pro、Max、Ultra 用户恢复访问后的订阅核对。**
+
+12 月 15 日，[LINUX DO 一位用户在三楼说当天刚解封](https://linux.do/t/topic/3363150#post_3)。四分钟后，[他在六楼补了一句](https://linux.do/t/topic/3363150#post_6)，订阅还没恢复，正在继续申诉。这四分钟是发帖间隔。他等了多久、最终有没有补回会员，帖里都没交代。
+
+同一天，[另一个帖子的楼主](https://linux.do/t/topic/3363629)说申诉半天就通过了，还收到了退款。这两条自述推不出申诉通过就一定会恢复会员或退款。**如果你已经能登录，套餐却显示 Free，先别再付一笔。** 找到原订单，确认这期会员还在不在、钱退没退、下期会不会扣款。
+
+## 能进账号了，去哪里查原来的会员？
+
+1. **网页或 Desktop 直接购买。** 对照当前登录邮箱和购买时使用的账号。打开 `Settings → Billing → Invoices`，也可以在账单邮箱搜 `Your receipt from Anthropic`。看最近一次付款是否成功、收据对应哪一期。[官方账单问答](https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs)建议优先排查登错邮箱和付款失败导致的降级。
+2. **在手机应用内购买。** 用当时付款的 Apple 或 Google 账号核对商店订阅状态、到期日和收据。App Store 扣的款只有 Apple 可以审核退款。Google Play 购买的套餐可联系 Claude 支持核查退款资格。两种渠道的[申请入口和所需资料](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan)不同。
+3. **订单还有效，登录邮箱也对。** 从左下角头像进 `Help → Get help → Send us a message`，按[官方支持步骤](https://support.claude.com/en/articles/9015913-how-to-get-support)查询原订阅。想保留会员就先问能否恢复剩余时间。打算停订再去[原购买渠道确认取消](https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription)，尤其别把 Apple 的退款申请当作取消续费。
+
+想查清楚再决定要不要退，可以这样问。方括号换成自己的记录，只在官方支持对话里补订单信息。
+
+```text
+I regained access to my Claude account on [date, time, time zone].
+My account now shows [current plan]. I bought [plan] through
+[channel] on [date], and the order currently shows [status].
+Could you check whether the subscription is still active, whether
+a refund has been issued, and whether it will renew?
+If the paid period is still active, can you restore the remaining access?
+```
+
+[个人服务条款第 6、12 节](https://www.anthropic.com/legal/consumer-terms)区分了购买渠道和终止原因。因违反条款被终止访问时，按该条款无权要求退款。若 Anthropic 因其他原因终止网页订阅，条款写明按剩余时间比例退费。应用商店购买另看商店条款，法定退款权利仍适用。单凭一封恢复访问的邮件，判断不了自己的订单属于哪种情况。
+
+## 如果又收到一封停用邮件
 
 12 月 11 日，[一位用了两三年免费版的开发者](https://linux.do/t/topic/3342277?tl=zh_CN)说，自己最近才从 App Store 升级 Pro，随后收到违反条款的通知。他在申诉里说明平常用 Claude 写代码、做测试，几个小时后收到了恢复通知。
 
 把时间往前拨六天。[另一位用户](https://linux.do/t/topic/3305835)第一次申诉很快就成功了。重新登录手机和 Claude Code 后，他说自己忙得还没顾上用，第二天又收到停用邮件。[同一天还有人](https://linux.do/t/topic/3307905)遇到类似情况，连第二次提交的入口都找不到。
-
-这几篇帖子最值得一起读的地方，是你能看见“解封成功”截图之后发生了什么。
 
 **如果你已经收到第二封通知，先把第一次恢复的邮件找出来。** 把两封邮件的时间放到同一个时区，保留上次工单编号。下面有一段专门用于补充第二次停用经过的英文。
 
@@ -82,6 +112,6 @@ Could you review this second restriction in light of the earlier decision?
 
 ---
 
-[全部文章](../README.md)　·　2026-12-12 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-16 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**

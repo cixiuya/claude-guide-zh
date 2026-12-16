@@ -6,21 +6,29 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-15 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-16 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 15 日更新
+## 12 月 16 日更新
+
+[**Claude 主页设成私密，为什么别人还能打开我的作品？**](docs/claude-profile-privacy.md)
+
+Max 也能选用户名了。把主页改成私密，原先分享出去的任务看板仍可能通过链接打开，已登录的访客甚至能看到后来新增的共享数据。想收回链接，得打开作品本身，在 `Share` 里改权限。
+
+[在网站查看作品分享设置 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-profile-privacy.html)
+
+[**Claude 解封了，会员怎么还没回来？**](docs/appeal.md)
+
+一位 LINUX DO 用户说账号解封了，订阅还没恢复。另一位楼主则说申诉通过后收到了退款。重新付款前，先用原订单查清会员有效期、退款和续费状态。
+
+[在网站查看解封后的账单排查 →](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)
 
 [**Claude Code 报 403，为什么按提示重新登录也没用？**](docs/claude-code-login.md)
 
-看到 `Please run /login`，先看后面有没有 403。Claude Code 2.1.347 修正了防火墙、代理或组织策略拦截请求时的误提示。对照报错原文，分清什么时候该重新登录，什么时候该找管理员。
+升级到 2.1.347 后，用较新的模型，每发一句都报 403？如果走的是公司网关或云代理，报错又点名拒绝了某个 beta 请求头，先查版本。2.1.348 已修复这个问题。
 
-[在网站查看 403 排查表 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
+[在网站查看 403 版本对照 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
 
-[**Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？**](docs/google-play-kyc-refund.md)
-
-一位楼主在 12 月 13 日追更说，等了三天钱就退了。Google Play 的三天期限管的是应用确认新订单，单凭 KYC 弹窗看不出能否自动退款。想主动申请，先看购买时间有没有超过 48 小时。
-
-[在网站阅读退款核查 →](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)
+往期 · 12 月 15 日：Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？（[仓库文档](docs/google-play-kyc-refund.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)）。
 
 往期 · 12 月 13 日：Claude 安卓版新增 49 项设备检测？拆开看证据（[仓库文档](docs/claude-android-device-checks.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)）。
 
@@ -30,7 +38,7 @@
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 15 日的 403 与退款核查](#12-月-15-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 16 日的主页隐私、解封后订阅和 403](#12-月-16-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -39,7 +47,7 @@
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：403 登录提示修复与 Google Play 退款 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：Max 主页、解封后查账与 2.1.348 网关修复 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
