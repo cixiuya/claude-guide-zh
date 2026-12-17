@@ -1,17 +1,33 @@
 ---
-title: "Claude Code 报 403，为什么按提示重新登录也没用？"
-description: "Claude Code 2.1.347 修正了登录误提示，却也让部分网关下的较新模型每条消息都报 403。对照 2.1.348 的修复，核对版本、网关和组织权限。"
+title: "Claude Code 提示组织禁用了访问，真是管理员关的吗？"
+description: "Claude Code 2.1.349 修正了 Team 和 Enterprise 的组织禁用误提示。按套餐、席位、组织和网关排查，区分订阅访问受限、组织停用与 403 登录问题。"
 ---
 
-# Claude Code 报 403，为什么按提示重新登录也没用？
+# Claude Code 提示组织禁用了访问，真是管理员关的吗？
 
-**2026 年 12 月 16 日核查 · 适用于 Claude Code 终端、使用 CLI 的后台任务和 CI。**
+**2026 年 12 月 17 日核查 · 适用于 Claude Code 终端、后台任务和 CI。下文 2.1.349 的组织提示修复只涉及 Team 和 Enterprise。**
+
+如果终端说组织禁用了 Claude Code，管理员却说没动过设置，先请他看一下最近那笔账单。
+
+[12 月 16 日的 2.1.349 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)确认，Team 和 Enterprise 成员遇到**账单逾期、套餐已结束，或没有能用 Claude Code 的席位**时，客户端曾把这三种情况都说成组织禁用了 Claude Code。更新能纠正提示，账单、套餐和席位仍得分别处理。
+
+## 都写着 disabled，被停用的是订阅访问还是整个组织？
+
+先对照[官方错误参考](https://code.claude.com/docs/en/errors#your-organization-has-disabled-claude-subscription-access)。看到 `Your organization has disabled Claude subscription access for Claude Code`，先在 Claude Code 里用 `/status` 核对账号和组织，再回到终端用 `claude --version` 查版本。还在用旧版就[按安装渠道更新](https://code.claude.com/docs/en/setup)，重开终端，再看提示有没有变。
+
+1. **请账单负责人核对组织套餐。** 最近一期付款是否逾期，套餐是否已经结束？同一天好几个同事都用不了，也值得先查这两项。
+2. **请管理员看你分到的席位。** [官方席位说明](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)写明，Team 每个席位都含 Claude Code，无需专门为了开通它升级到 Premium。新版 Enterprise 和自助开通的 Enterprise 也都包含 Claude Code。部分旧版 Enterprise 则要核对自己拿到的是不是含 Code 的 `Chat + Claude Code` 或 `Premium` 席位。
+3. **账单和席位都正常，仍然提示订阅访问被禁用。** 请管理员确认组织是否允许用订阅登录 Claude Code。管理员找不到开关，可以[联系官方支持](https://support.claude.com/en/articles/9015913-how-to-get-support)。
+
+如果写的是 `This organization has been disabled`，要查的是组织本身的状态。[版本记录](https://code.claude.com/docs/en/changelog)没有列出旧版误提示的完整原文，也没把个人 Pro、Max 或所有 403 都列入这次修复。
+
+## 网关每次都报 403，为什么重新登录也没用？
 
 刚把 Claude Code 升到 2.1.347，通过公司网关用较新的模型，每发一句都报 403，重新登录也没用？如果报错里还点名拒绝了一个新的 beta 请求头，**先看出错的那台机器装的是哪一版。**
 
-[12 月 15 日的 2.1.348 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)确认，这种每条消息都失败的情况是 2.1.347 引入的问题，已在 2.1.348 修复。这里和下表都沿用[官方日志](https://code.claude.com/docs/en/changelog)标注的日期。
+[12 月 15 日的 2.1.348 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)确认，这种每条消息都失败的情况是 2.1.347 引入的问题，已在 2.1.348 修复。本文版本日期沿用[官方日志](https://code.claude.com/docs/en/changelog)的标注。
 
-## 上一版刚修过 403，怎么又修了一次？
+### 2.1.347 刚修过 403，怎么又修了一次？
 
 [2.1.347](https://github.com/anthropics/claude-code/releases/tag/v2.1.347) 修的是提示。防火墙、代理或组织策略拒绝请求时，老版本会叫你去 `/login`。这次 [2.1.348](https://github.com/anthropics/claude-code/releases/tag/v2.1.348) 修的是在特定网关下消息发不出去。下面三个条件一起出现时，优先核对这次修复。
 
@@ -35,7 +51,7 @@ Please run /login · API Error: 403 Attention Required! | Cloudflare
 
 如果脚本一收到 `authentication_failed` 就清掉登录信息，就可能把还在用的凭据删掉。先保留完整报错，再决定要不要重新认证。
 
-回到这类误导人重新登录的提示，前两版各修了一处。
+回到这类误导人重新登录的提示，12 月有两版各修了一处。
 
 | 版本 | 修正了哪条提示 |
 | --- | --- |
@@ -93,7 +109,7 @@ claude auth status --text
 
 ## 同事也报错了，怎么排除服务故障？
 
-对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 16 日上午核查，状态页的 12 月 12 日至 15 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
+对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 17 日上午核查，状态页的 12 月 12 日至 16 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
 
 拿两次有时间记录的事故做对照，以下均为北京时间。
 
@@ -120,6 +136,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-16 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-17 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**

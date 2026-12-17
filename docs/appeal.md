@@ -1,15 +1,29 @@
 ---
 title: "Claude 解封了，会员怎么还没回来？"
-description: "对照解封后订阅未恢复、申诉后收到退款和再次停用的经历，核对订单与续费状态。附英文账单查询、两栏申诉模板和二次停用补充段落。"
+description: "一位 LINUX DO 用户说申诉三天后解封，又和客服沟通一周才拿回 Pro。教你用原订单核对剩余时间、退款和续费，附英文查账与申诉模板。"
 ---
 
 # Claude 解封了，会员怎么还没回来？
 
-**2026 年 12 月 16 日核查 · 适用于 Claude 个人账号的停用申诉，以及 Pro、Max、Ultra 用户恢复访问后的订阅核对。**
+**2026 年 12 月 17 日核查 · 适用于 Claude 个人账号的停用申诉，以及 Pro、Max、Ultra 用户恢复访问后的订阅核对。**
 
-12 月 15 日，[LINUX DO 一位用户在三楼说当天刚解封](https://linux.do/t/topic/3363150#post_3)。四分钟后，[他在六楼补了一句](https://linux.do/t/topic/3363150#post_6)，订阅还没恢复，正在继续申诉。这四分钟是发帖间隔。他等了多久、最终有没有补回会员，帖里都没交代。
+[LINUX DO 一位楼主](https://linux.do/t/topic/3375053)说，申诉三天后，他又能登录 Claude 了。可原来付过钱的 Pro 没回来。他接着找客服，来回沟通了一周，才拿回会员。
 
-同一天，[另一个帖子的楼主](https://linux.do/t/topic/3363629)说申诉半天就通过了，还收到了退款。这两条自述推不出申诉通过就一定会恢复会员或退款。**如果你已经能登录，套餐却显示 Free，先别再付一笔。** 找到原订单，确认这期会员还在不在、钱退没退、下期会不会扣款。
+**如果你的账号也解封了，套餐却显示 Free，先别急着再买一次。** 先查原来的订单还剩几天、钱退没退、下期会不会扣款。只看恢复账号的邮件，回答不了这三个问题。
+
+## 三天等来解封，又花一周找回 Pro
+
+原帖页面标的是 12 月 16 日，楼主回顾的是前两个月的经历。他说自己 10 月 5 日注册并购买 Pro，付款后按要求做了身份验证。11 月 12 日再次遇到验证，通过后很快收到停用结果，随后才有了上面的申诉和查账经历。
+
+楼主没说拿回 Pro 后到期日有没有顺延，也没公布官方认定的停用原因。[他在 13 楼提醒](https://linux.do/t/topic/3375053#post_13)，照搬模板未必能解封。
+
+[官方身份验证说明](https://support.claude.com/en/articles/14328960-identity-verification-on-claude)提到多种情况都可能导致停用，单凭这次的先后顺序没法认定是验证导致了停用。[申诉帮助页](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)也没有承诺三天出结果。
+
+## 还有人收到的是退款
+
+12 月 15 日，[LINUX DO 另一位用户在三楼说当天刚解封](https://linux.do/t/topic/3363150#post_3)。四分钟后，[他在六楼补了一句](https://linux.do/t/topic/3363150#post_6)，订阅还没恢复，正在继续申诉。这四分钟是发帖间隔。他等了多久、最终有没有补回会员，帖里都没交代。
+
+同一天，[另一个帖子的楼主](https://linux.do/t/topic/3363629)说申诉半天就通过了，还收到了退款。这三位说的是各自的订单。有人补回了会员，有人收到了退款，还有一位没公布结果。
 
 ## 能进账号了，去哪里查原来的会员？
 
@@ -26,6 +40,7 @@ My account now shows [current plan]. I bought [plan] through
 Could you check whether the subscription is still active, whether
 a refund has been issued, and whether it will renew?
 If the paid period is still active, can you restore the remaining access?
+Could you confirm the end date of this paid period and the next billing date?
 ```
 
 [个人服务条款第 6、12 节](https://www.anthropic.com/legal/consumer-terms)区分了购买渠道和终止原因。因违反条款被终止访问时，按该条款无权要求退款。若 Anthropic 因其他原因终止网页订阅，条款写明按剩余时间比例退费。应用商店购买另看商店条款，法定退款权利仍适用。单凭一封恢复访问的邮件，判断不了自己的订单属于哪种情况。
@@ -112,6 +127,6 @@ Could you review this second restriction in light of the earlier decision?
 
 ---
 
-[全部文章](../README.md)　·　2026-12-16 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-17 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
