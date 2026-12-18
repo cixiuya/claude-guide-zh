@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-18
+
+- 更新 [付款与退款](docs/payment.md)，对照 12 月 17 日 Max 求助帖和回帖人 12 月 11 日的 Pro 退款记录，核查“三小时自动退”的说法。
+- 更新 [Claude Code 登录排查](docs/claude-code-login.md)，补充 2.1.352 的同机账号切换、登录过期和计费误提示，区分已修复问题与 2027 年 1 月的代理路径预告。
+- 新增 [Quick write 隐私与用量](docs/quick-write-privacy.md)，核对窗口读取范围、共用电脑的设置、听写记录和删除入口。
+- 新增 [企业零留存与安全审查](docs/enterprise-frontier-safeguards.md)，说明通过平台接入 EFS 时谁负责回复、如何计算时限和恢复访问。
+
 ## 2026-12-17
 
 - 新增 [用 Claude 登录第三方插件](docs/sign-in-with-claude.md)，分清两次授权能分享什么、谁能计费，以及卸载插件后还要去哪里断开连接。

@@ -1,13 +1,29 @@
 ---
-title: "Claude Code 提示组织禁用了访问，真是管理员关的吗？"
-description: "Claude Code 2.1.349 修正了 Team 和 Enterprise 的组织禁用误提示。按套餐、席位、组织和网关排查，区分订阅访问受限、组织停用与 403 登录问题。"
+title: "Claude Code 说会话属于另一个账号，真切号了还是登录过期了？"
+description: "Claude Code 2.1.352 修复了同机账号切换、过期登录误报和订阅显示成 Claude API 的问题。核对当前账号、组织、凭据和费用，再区分套餐到期与组织限制。"
 ---
 
-# Claude Code 提示组织禁用了访问，真是管理员关的吗？
+# Claude Code 说会话属于另一个账号，真切号了还是登录过期了？
 
-**2026 年 12 月 17 日核查 · 适用于 Claude Code 终端、后台任务和 CI。下文 2.1.349 的组织提示修复只涉及 Team 和 Enterprise。**
+**2026 年 12 月 18 日核查 · 适用于Claude Code 终端、VS Code、同机 Claude Desktop 和使用 CLI 的后台任务。**
 
-如果终端说组织禁用了 Claude Code，管理员却说没动过设置，先请他看一下最近那笔账单。
+恢复昨天的会话，Claude Code 突然说 `This session belongs to another account`。先别急着删配置。**有时账号真的换了，有时只是登录过期，两种问题都出现在 2.1.352 的修复记录里。**
+
+[12 月 17 日的发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)把两件事分开写了。用过同一台电脑上的 Claude Desktop，桌面会话可能改写 `~/.claude.json` 保存的账号，让终端或 VS Code 切到另一个账号或组织。另一种情况是 claude.ai 登录过期，电脑里还存着 Console 密钥或 `ant auth login` 的登录资料，客户端却把过期报成了会话属于别人。
+
+## 先看账号变没变，再看登录还剩多久
+
+1. **在出问题的窗口查。** 还在 Claude Code 里就输入 `/status`，对照当前身份、组织和 `Login` 一栏。回到同一环境的终端，用 `claude --version` 和 [`claude auth status --text`](https://code.claude.com/docs/en/cli-reference) 查版本和登录状态。别把整份输出或配置文件贴到群里。
+2. **账号或组织确实不对。** 先暂停会读写项目或产生费用的任务。按[安装渠道](https://code.claude.com/docs/en/setup)把出错的 Claude Code 更新到 2.1.352 或后续版本，重开终端，再确认选择的是哪个账号、哪个组织。若还发现自己不认识的登录记录，另查[设备和会话](signup-login.md)。
+3. **账号没变，但显示 `Expired — log in again`。** 按[官方认证说明](https://code.claude.com/docs/en/authentication)用 `/login` 重新登录。续的是登录状态，不需要因此再买一次会员。无人值守的脚本还要单独查，原登录过期又无法刷新时，请求可能失败，也可能改用另一份已保存的凭据，算到对应组织的账上。
+
+这里还有个容易看反的地方。[2.1.352 也修复了部分订阅登录被显示为 `Claude API` 的问题](https://code.claude.com/docs/en/changelog)，以及把个人消费上限或用量点数设置说成组织限制的问题。只看这个标签，不能断定已经扣了 API 余额。如果涉及费用，按[这笔 101.86 美元的案例](claude-code-billing.md)对照任务时间、凭据来源和 Console 用量。
+
+## 明明是个人订阅，为什么让我找管理员？
+
+[11 月 12 日的一份个人 Pro 工单](https://github.com/anthropics/claude-code/issues/109155)里，发帖人用的是 2.1.322，自述没加入 Team 或 Enterprise，终端仍提示组织禁用了订阅访问。他在[同日追更](https://github.com/anthropics/claude-code/issues/109155#:~:text=Update%3A%20after%20this%20was%20filed)里说，客服机器人指向了申诉表，自己登录受限页看到的却是 `This account isn't on hold`。这是当事人自述，不能确认这张旧工单就是本次修复的问题。
+
+12 月 17 日的 [2.1.352](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) 明确了一个可以先查的原因。**订阅已经结束**时，旧版可能显示 `Your organization has disabled Claude subscription access`，也可能在 `/model` 里显示 `OAuth authentication is currently not allowed`。先回[原购买渠道查本期结束日期](payment.md)。已[取消下期续费](https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription)的用户，本期仍可能有效。
 
 [12 月 16 日的 2.1.349 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)确认，Team 和 Enterprise 成员遇到**账单逾期、套餐已结束，或没有能用 Claude Code 的席位**时，客户端曾把这三种情况都说成组织禁用了 Claude Code。更新能纠正提示，账单、套餐和席位仍得分别处理。
 
@@ -15,17 +31,21 @@ description: "Claude Code 2.1.349 修正了 Team 和 Enterprise 的组织禁用�
 
 先对照[官方错误参考](https://code.claude.com/docs/en/errors#your-organization-has-disabled-claude-subscription-access)。看到 `Your organization has disabled Claude subscription access for Claude Code`，先在 Claude Code 里用 `/status` 核对账号和组织，再回到终端用 `claude --version` 查版本。还在用旧版就[按安装渠道更新](https://code.claude.com/docs/en/setup)，重开终端，再看提示有没有变。
 
+确认自己走的是 Team 或 Enterprise 订阅，再查下面三项。
+
 1. **请账单负责人核对组织套餐。** 最近一期付款是否逾期，套餐是否已经结束？同一天好几个同事都用不了，也值得先查这两项。
 2. **请管理员看你分到的席位。** [官方席位说明](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)写明，Team 每个席位都含 Claude Code，无需专门为了开通它升级到 Premium。新版 Enterprise 和自助开通的 Enterprise 也都包含 Claude Code。部分旧版 Enterprise 则要核对自己拿到的是不是含 Code 的 `Chat + Claude Code` 或 `Premium` 席位。
 3. **账单和席位都正常，仍然提示订阅访问被禁用。** 请管理员确认组织是否允许用订阅登录 Claude Code。管理员找不到开关，可以[联系官方支持](https://support.claude.com/en/articles/9015913-how-to-get-support)。
 
-如果写的是 `This organization has been disabled`，要查的是组织本身的状态。[版本记录](https://code.claude.com/docs/en/changelog)没有列出旧版误提示的完整原文，也没把个人 Pro、Max 或所有 403 都列入这次修复。
+如果写的是 `This organization has been disabled`，要查的是组织本身的状态。这和组织不允许使用订阅登录是两条不同的提示。2.1.349 的说明只提到 Team 和 Enterprise，2.1.352 列出了到期时可能出现的两句报错。两版都没说所有 403 都是误报。
 
 ## 网关每次都报 403，为什么重新登录也没用？
 
 刚把 Claude Code 升到 2.1.347，通过公司网关用较新的模型，每发一句都报 403，重新登录也没用？如果报错里还点名拒绝了一个新的 beta 请求头，**先看出错的那台机器装的是哪一版。**
 
 [12 月 15 日的 2.1.348 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)确认，这种每条消息都失败的情况是 2.1.347 引入的问题，已在 2.1.348 修复。本文版本日期沿用[官方日志](https://code.claude.com/docs/en/changelog)的标注。
+
+**公司代理还有一条预告。** [2.1.352 的变更记录](https://code.claude.com/docs/en/changelog)写的是 **2027 年 1 月 5 日或之后**。届时，经过代理或使用自定义 CA 的付费订阅，部分请求会发往 `/v1/messages/` 下的子路径。请网络管理员核对代理规则是否按 `/v1/messages` 前缀匹配。这个时间还没到，不能用它解释今天的 403。
 
 ### 2.1.347 刚修过 403，怎么又修了一次？
 
@@ -109,7 +129,7 @@ claude auth status --text
 
 ## 同事也报错了，怎么排除服务故障？
 
-对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 17 日上午核查，状态页的 12 月 12 日至 16 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
+对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 18 日上午核查，状态页的 12 月 12 日至 17 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
 
 拿两次有时间记录的事故做对照，以下均为北京时间。
 
@@ -136,6 +156,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-17 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-18 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
