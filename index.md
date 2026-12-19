@@ -19,8 +19,10 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
-- 12 月 18 日：[Claude Max 刚付完钱就被停用，等三小时真的会自动退款吗？](docs/payment.html)
-- 12 月 18 日：[Claude Code 说会话属于另一个账号，真切号了还是登录过期了？](docs/claude-code-login.html)
+- 12 月 19 日：[Claude 提示地区受限，邮件里没写「may be」就没法解封？](docs/claude-region-appeal.html)
+- 12 月 19 日：[Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？](docs/claude-code-login.html)
+- 12 月 19 日：[删掉 Claude 保存的密码，为什么它还能打开我的订单页？](docs/claude-saved-logins.html)
+- 12 月 19 日：[Claude Max 刚付完钱就被停用，等三小时真的会自动退款吗？](docs/payment.html)
 - 12 月 18 日：[Claude 听写没进聊天记录，为什么还占额度？窗口里的字也会发过去吗？](docs/quick-write-privacy.html)
 - 12 月 18 日：[平台说 Claude API 零留存，为什么还会收到安全审查单？](docs/enterprise-frontier-safeguards.html)
 - 12 月 17 日：[用 Claude 登录第三方插件，会扣我的 Pro 或 Max 额度吗？](docs/sign-in-with-claude.html)

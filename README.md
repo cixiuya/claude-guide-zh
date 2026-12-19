@@ -6,33 +6,37 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-18 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-19 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 18 日更新
+## 12 月 19 日更新
+
+[**Claude 提示地区受限，邮件里没写「may be」就没法解封？**](docs/claude-region-appeal.md)
+
+楼主 12 月 17 日还在等审核，18 日把结果贴回了首帖。第一封信没写「may be」，照样给了申诉入口。第二封信才明确说不恢复访问，这次复核也到此结束。
+
+[在网站对照两封邮件和申诉入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-region-appeal.html)
+
+[**Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？**](docs/claude-code-login.md)
+
+如果公司网关只读 `x-api-key`，升级后先查凭据发到了哪一栏。新版还修了自托管任务的安全检查遇到 403 后切换模型的问题。自动模式从 2027 年 2 月 16 日起才强制要求服务端检查。
+
+[在网站核对网关、版本和自动模式 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
+
+[**删掉 Claude 保存的密码，为什么它还能打开我的订单页？**](docs/claude-saved-logins.md)
+
+Claude 开始向部分美国付费用户开放保存登录信息。密码从上次保存算 90 天，云浏览器的登录状态另算。要让定时任务停止访问，光删一条聊天可能还不够。
+
+[在网站核对任务、网站会话和密码的撤销步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-saved-logins.html)
 
 [**Claude Max 刚付完钱就被停用，等三小时真的会自动退款吗？**](docs/payment.md)
 
-建议等三小时的那位网友，六天前确实说自己的 Pro 退了。可这次买 Max 的楼主说，客服已明确拒退。查自己的订单，先分清退款获批、银行入账和取消续费。
+楼主在 32 楼把两件事都说清了，账号申诉没通过，退款也被拒。24 楼提到退过钱，说的是他以前用 Apple 礼品卡订阅的经历。
 
-[在网站对照两笔订单和退款入口 →](https://cixiuya.github.io/claude-guide-zh/docs/payment.html)
+[在网站查看楼主追更和退款入口 →](https://cixiuya.github.io/claude-guide-zh/docs/payment.html)
 
-[**Claude Code 说会话属于另一个账号，真切号了还是登录过期了？**](docs/claude-code-login.md)
+往期 · 12 月 18 日：Claude 听写没进聊天记录，为什么还占额度？窗口里的字也会发过去吗？（[仓库文档](docs/quick-write-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/quick-write-privacy.html)）。
 
-Claude Code 2.1.352 修了两件容易混淆的事。旧版可能因为同机的 Desktop 会话切错账号，也可能把登录过期报成会话属于别人。看到 Claude API 字样，先对照实际凭据和账单。
-
-[在网站对照版本和登录提示 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
-
-[**Claude 听写没进聊天记录，为什么还占额度？窗口里的字也会发过去吗？**](docs/quick-write-privacy.md)
-
-Claude Desktop 的 Quick write 默认会整理口述内容。整理过的听写和代写请求会占额度，记录要去隐私设置里找。允许读取窗口时，选一次 `Always`，范围就包括同一网站的其他页面。
-
-[在网站查看窗口授权和删除步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/quick-write-privacy.html)
-
-[**平台说 Claude API 零留存，为什么还会收到安全审查单？**](docs/enterprise-frontier-safeguards.md)
-
-通过第三方平台用 Claude，先问谁保管加密的安全数据、谁负责回复审查单。新开放测试的企业方案仍有自动检查，审查单从发出起算七个自然日，没及时处理可能影响访问。
-
-[在网站核对零留存范围和回单时限 →](https://cixiuya.github.io/claude-guide-zh/docs/enterprise-frontier-safeguards.html)
+往期 · 12 月 18 日：平台说 Claude API 零留存，为什么还会收到安全审查单？（[仓库文档](docs/enterprise-frontier-safeguards.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/enterprise-frontier-safeguards.html)）。
 
 往期 · 12 月 17 日：用 Claude 登录第三方插件，会扣我的 Pro 或 Max 额度吗？（[仓库文档](docs/sign-in-with-claude.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/sign-in-with-claude.html)）。
 
@@ -50,7 +54,7 @@ Claude Desktop 的 Quick write 默认会整理口述内容。整理过的听写�
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 18 日的退款、会话归属、听写和零留存](#12-月-18-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 19 日的地区申诉、网关 401、保存密码和退款追更](#12-月-19-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -59,7 +63,7 @@ Claude Desktop 的 Quick write 默认会整理口述内容。整理过的听写�
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：三小时退款核查、2.1.352、Quick write 与企业安全审查 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：停用邮件核查、2.1.353、浏览器登录和 Max 退款 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 

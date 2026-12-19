@@ -1,11 +1,54 @@
 ---
-title: "Claude Code 说会话属于另一个账号，真切号了还是登录过期了？"
-description: "Claude Code 2.1.352 修复了同机账号切换、过期登录误报和订阅显示成 Claude API 的问题。核对当前账号、组织、凭据和费用，再区分套餐到期与组织限制。"
+title: "Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？"
+description: "对照 Claude Code 2.1.353 的网关 401、自托管自动模式遇到 403 后换模型、2027 年 2 月的检查要求，以及登录过期和组织权限误提示。"
 ---
 
-# Claude Code 说会话属于另一个账号，真切号了还是登录过期了？
+# Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？
 
-**2026 年 12 月 18 日核查 · 适用于Claude Code 终端、VS Code、同机 Claude Desktop 和使用 CLI 的后台任务。**
+**2026 年 12 月 19 日核查 · 适用于 Claude Code 终端、VS Code、同机 Claude Desktop 和使用 CLI 的后台任务。网关部分适用于自定义接入地址的用户。**
+
+升到 Claude Code 2.1.353 后，网页还能聊，脚本一发请求，公司网关就回 401？**先看网关从哪个请求头读凭据。**
+
+[12 月 18 日的 2.1.353 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)写明，同时使用 `ANTHROPIC_AUTH_TOKEN` 和自定义 `ANTHROPIC_BASE_URL` 时，客户端不会再单凭这个令牌就带上 `x-api-key`。如果网关只读这个请求头，就可能收到 401。用个人订阅直连 Claude、没有配置自定义网关的用户，可以跳过这一项。
+
+## 我明明配了令牌，网关为什么说没收到？
+
+比如管理员给你的接入说明写着 `x-api-key`，你却把凭据放在 `ANTHROPIC_AUTH_TOKEN` 里。新版仍会发 `Authorization: Bearer`，但只读 `x-api-key` 的网关在它要找的位置看不到这份凭据。这时候再去网页上登录一次，也改不了网关读哪一栏。
+
+按[官方网关接入说明](https://code.claude.com/docs/en/llm-gateway-connect)核对三件事。
+
+1. **在哪台机器升级的？** 在出错的终端或 CI 里运行 `claude --version`。交互会话里看 `/status` 的 `Anthropic base URL` 和 `Auth token` 或 `API key`，确认实际用的地址和凭据来源。
+2. **谁退回了请求？** 请管理员按时间查这一条请求有没有被转给上游。网关自己回的 401，先对照它要求的认证方式。若由官方 API 返回，按[错误说明](https://platform.claude.com/docs/en/api/errors)核对凭据是否过期、撤销或格式不对。
+3. **网关读哪一栏？** 要求 Bearer 令牌的用 `ANTHROPIC_AUTH_TOKEN`，要求 `x-api-key` 的按公司说明使用对应的 `ANTHROPIC_API_KEY`。这版里，`apiKeyHelper` 或自定义请求头也能设置 `x-api-key`。只核对名称和有无，不要把个人密钥填给陌生网关，也别把完整请求头发到群里。
+
+改好后，在原环境用一条不带业务数据、无需调用工具的短消息验证。别直接重跑会写文件、发消息的整批任务。
+
+**如果连 HTTP 状态码都没收到**，先看错误是不是出在建立连接时。Claude 在[12 月 18 日的平台发布记录](https://platform.claude.com/docs/en/release-notes/overview)里预告了 API、Console 和 claude.ai 的证书调整。遇到 `wrong curve` 等握手错误，让管理员按[官方兼容性说明](https://platform.claude.com/docs/en/api/errors#tls-handshake-errors)检查客户端和代理对 TLS 1.3 或 P-384 的支持。多数用户无需修改设置。
+
+## 消息能发，自动模式却换了模型，和 401 是一回事吗？
+
+[2.1.353 修复的另一个问题](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)只提到自托管运行器。2.1.352 里，自动模式的安全检查被网关以 **403** 拒绝时，会话可能切到更旧的模型。升级可以修正意外切换，网关为什么拒绝检查仍要单独查。
+
+如果看到 `Auto mode can't check actions in this session`，可以按[网关排查说明](https://code.claude.com/docs/en/llm-gateway-protocol#debug-auto-mode-checks)在测试会话里看两次 `/status`。发消息前看一次。请 Claude 执行一条只读命令，收到答复后再看一次。看的是 `Auto mode server` 这一行。
+
+- 一开始就是 `Disabled`，先核对客户端和组织设置。
+- 开始是 `Enabled`，答复后变成 `Disabled` 或 `Not reaching this session`，让管理员核对网关有没有改写请求、返回结果或工具调用编号。
+- 两次都显示 `Enabled`，但检查没有给出结果，先查响应有没有被截断或超时。
+
+### 2027 年 2 月 16 日才生效的变化
+
+[12 月 18 日的公告](https://claude.com/changelog/auto-mode-changes-february-16)说，从 **2027 年 2 月 16 日**起，自动模式必须由服务端做安全检查，客户端不再接手。需要更新的是实际跑任务的那一份。只更新自己的电脑，不能替 CI 更新。
+
+| 哪里用自动模式 | 公告列出的最低版本或要求 |
+| --- | --- |
+| 终端、脚本里的 `claude -p`、自托管运行器 | Claude Code 2.1.345。使用网关的还要确认请求和响应能原样通过，并且路由到 Claude 模型。 |
+| Claude Desktop | 19.9903.1 |
+| Agent SDK | TypeScript 0.3.345，Python 0.2.192 |
+| GitHub Actions | `@v1` 或 v1.0.298 及以上 |
+
+[自托管运行器还有单独的检查步骤](https://code.claude.com/docs/en/self-hosted-environments-deploy)。如果以前设置过 `CLAUDE_CODE_AUTO_MODE_SERVER=0`，管理员需要移除它，先用一台测试。这里的版本下限只针对自动模式的这次调整。上面提到的 2.1.352 换模型问题，修复版仍然是 2.1.353。
+
+## 同一台电脑上，怎么又说会话属于另一个账号？
 
 恢复昨天的会话，Claude Code 突然说 `This session belongs to another account`。先别急着删配置。**有时账号真的换了，有时只是登录过期，两种问题都出现在 2.1.352 的修复记录里。**
 
@@ -129,12 +172,11 @@ claude auth status --text
 
 ## 同事也报错了，怎么排除服务故障？
 
-对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。截至北京时间 12 月 18 日上午核查，状态页的 12 月 12 日至 17 日（UTC）没有列出事故。这不能排除个别账号或公司网络的问题。
+对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。以下均为北京时间。
 
-拿两次有时间记录的事故做对照，以下均为北京时间。
-
-- [12 月 7 日 15:16–16:09](https://status.claude.com/incidents/ghh37vs48662)，多个模型错误率升高，影响网页、API、Claude Code 和 Cowork。整整 53 分钟，重装本地客户端也修不好上游。
+- [12 月 18 日 23:08–23:27](https://status.claude.com/incidents/2bh29nlrjdcv)，Mythos 5.2 和 Fable 5.2 错误率升高，涉及网页、API、Claude Code 和 Cowork。23:59 是发布恢复公告的时间。实际影响持续 19 分钟，公告没有把账号停用或网关认证列为原因。
 - [12 月 11 日 08:26–08:48](https://status.claude.com/incidents/ny2cxjf1b0hr)，恢复公告给出了 Mythos 5.2 和 Fable 5.2 的影响时段。最初的调查还提到 Opus 5.5 快速模式，恢复公告没有单独确认该模式的影响时段。
+- [12 月 7 日 15:16–16:09](https://status.claude.com/incidents/ghh37vs48662)，多个模型错误率升高，影响网页、API、Claude Code 和 Cowork。整整 53 分钟，重装本地客户端也修不好上游。
 
 ## 发给技术支持，保留这几行就很有用
 
@@ -156,6 +198,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-18 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-19 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
