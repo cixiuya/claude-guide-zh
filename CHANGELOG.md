@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-20
+
+- 新增 [个人订阅提示组织暂停](docs/claude-personal-access-paused.md)，核对 12 月 19 日楼主的 iPad 弹窗、五楼的地区通知和八楼的订阅说明，附复核与 App Store 停续费步骤。
+- 更新 [账号申诉与会员恢复](docs/appeal.md)，对照两位用户的收件箱和进度页，分清收到申请、预计回信和恢复访问。
+- 更新 [Claude Code 登录排查](docs/claude-code-login.md)，补入 12 月 19 日 GitHub Actions 新旧令牌的对照，追溯 8 月旧工单和 9 月的认证状态记录。保留 2.1.353 网关 401 的排查步骤。
+
 ## 2026-12-19
 
 - 新增 [地区停用邮件与申诉结果](docs/claude-region-appeal.md)，对照 12 月 18 日楼主补的复核回信和另一份带有 `may be` 的通知，分清账号复核与 Apple 退款。

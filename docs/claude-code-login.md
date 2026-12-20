@@ -1,13 +1,39 @@
 ---
-title: "Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？"
-description: "对照 Claude Code 2.1.353 的网关 401、自托管自动模式遇到 403 后换模型、2027 年 2 月的检查要求，以及登录过期和组织权限误提示。"
+title: "Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？"
+description: "核对 Claude Code 2.1.353 新旧令牌返回不同结果的工单，区分后台任务的 400、截断令牌的 401 和网关报错。附组织权限、登录过期与自动模式排查。"
 ---
 
-# Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？
+# Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？
 
-**2026 年 12 月 19 日核查 · 适用于 Claude Code 终端、VS Code、同机 Claude Desktop 和使用 CLI 的后台任务。网关部分适用于自定义接入地址的用户。**
+**2026 年 12 月 20 日核查 · 适用于 Claude Code 终端、VS Code、GitHub Actions 和其他后台任务。网关部分适用于自定义接入地址的用户。**
 
-升到 Claude Code 2.1.353 后，网页还能聊，脚本一发请求，公司网关就回 401？**先看网关从哪个请求头读凭据。**
+北京时间 12 月 19 日 11:01，[一位开发者在 Claude Code 仓库提交了工单 #118645](https://github.com/anthropics/claude-code/issues/118645)。他说同一个账号能正常使用 Claude Code 的交互模式，GitHub Actions 里换上 `claude setup-token` 刚生成的令牌，第一条消息就报 `API Error: 400 status code (no body)`。同样的命令用旧令牌就能收到回复。
+
+**碰到这个报错，先查失败的那次任务实际用了哪份凭据。** [Claude Code 的 GitHub Actions 文档](https://code.claude.com/docs/en/github-actions#manual-setup)仍把订阅生成的 OAuth 令牌列为可用方式。到这次核查时，工单里还没有维护者确认原因，也没有证据表明这个账号被停用。
+
+## 同一条命令，为什么还有一次报了 401？
+
+发帖人用的是 Claude Code 2.1.353。他在同一天用同一个账号，在 GitHub 托管的 `ubuntu-latest` 环境里跑同一条命令，只让 Claude 回一个 OK。[工单里的三条记录](https://github.com/anthropics/claude-code/issues/118645)值得分开看。
+
+| 任务用的令牌 | 发帖人看到的结果 |
+| --- | --- |
+| 11 月 9 日生成的旧令牌 | 收到 OK |
+| 12 月 19 日生成的新令牌 | 第一条请求就报 400，客户端没显示错误正文 |
+| 保存时在换行处截断的新令牌 | `401 OAuth access token is invalid` |
+
+发帖人根据后两行推测，完整的新令牌已经通过认证，后续校验才失败。**只凭两个状态码，定位不到服务端的哪一步。** [官方 API 错误说明](https://platform.claude.com/docs/en/api/errors)列出的 400 就有好几种情形，包括请求格式或内容有误、触及部分支出上限。这条报错没带具体说明，不能挑一条当作原因。
+
+相似报错早于 2.1.353。[8 月 15 日的工单 #86986](https://github.com/anthropics/claude-code/issues/86986)提到了 2.1.232 和 2.1.233。[9 月 1 日另一位用户补的对照](https://github.com/anthropics/claude-code/issues/86986#issuecomment-5489185189)更直观，在 2.1.252 上，`claude auth status` 显示 `loggedIn: true`，认证方式是 `oauth_token`，真正发消息还是报 400。[11 月机器人关闭旧工单](https://github.com/anthropics/claude-code/issues/86986#issuecomment-6643461419)的理由是长期没有新回复。这两次报错的原因是否相同，还没有结论。
+
+## 在出错的任务里，先查哪三处？
+
+1. **看工作流把凭据交给了谁。** 用官方 Action 时，订阅令牌对应 `claude_code_oauth_token`，API Key 对应 `anthropic_api_key`。直接跑 CLI 的脚本则要核对 `CLAUDE_CODE_OAUTH_TOKEN`。[认证说明](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token)特别提到，`--bare` 模式不读取这个变量。
+2. **看 CLI 实际选了什么。** 在相同运行环境核对 [`claude auth status` 的 `authMethod`](https://code.claude.com/docs/en/cli-reference)。普通直连脚本还要留意[凭据优先级](https://code.claude.com/docs/en/authentication#authentication-precedence)，环境里另有 API Key 时，任务可能先用它。只记录认证类别，别打印令牌或整份环境变量。
+3. **能登录，发消息仍失败。** 保留时间、时区、版本、报错原文和能拿到的请求编号，交给[官方支持](https://support.claude.com/en/articles/9015913-how-to-get-support)。要验证修复，用一条不含业务数据、不会写入下游的短消息。别为了试错直接把订阅令牌换成 API Key，[费用可能会走另一份账单](claude-code-billing.md)。
+
+## Claude Code 升到 2.1.353，公司网关怎么突然报 401 了？
+
+如果你用的是公司网关，脚本一发请求就回 401，**先看网关从哪个请求头读凭据。**
 
 [12 月 18 日的 2.1.353 发布说明](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)写明，同时使用 `ANTHROPIC_AUTH_TOKEN` 和自定义 `ANTHROPIC_BASE_URL` 时，客户端不会再单凭这个令牌就带上 `x-api-key`。如果网关只读这个请求头，就可能收到 401。用个人订阅直连 Claude、没有配置自定义网关的用户，可以跳过这一项。
 
@@ -198,6 +224,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-19 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-20 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
