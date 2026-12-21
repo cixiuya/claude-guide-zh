@@ -19,6 +19,8 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 12 月 21 日：[iPhone 上用 Apple 登录 Claude 失败，网页版怎么还能进？](docs/claude-apple-sign-in.html)
+- 12 月 21 日：[Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？](docs/google-play-kyc-refund.html)
 - 12 月 20 日：[我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？](docs/claude-personal-access-paused.html)
 - 12 月 20 日：[Claude 申诉页写着 12 月 28 日，那天就能解封吗？](docs/appeal.html)
 - 12 月 20 日：[Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？](docs/claude-code-login.html)
@@ -29,7 +31,6 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - 12 月 18 日：[平台说 Claude API 零留存，为什么还会收到安全审查单？](docs/enterprise-frontier-safeguards.html)
 - 12 月 17 日：[用 Claude 登录第三方插件，会扣我的 Pro 或 Max 额度吗？](docs/sign-in-with-claude.html)
 - 12 月 16 日：[Claude 主页设成私密，为什么别人还能打开我的作品？](docs/claude-profile-privacy.html)
-- 12 月 15 日：[Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？](docs/google-play-kyc-refund.html)
 - 12 月 13 日：[Claude 安卓版新增 49 项设备检测？拆开看证据](docs/claude-android-device-checks.html)
 - [Claude Duet 每周 500 美元，绑 Gmail 会封号吗？](docs/claude-duet-privacy.html)
 - [为了用上 Claude，四笔花了 750 元，最后一笔买的是邮箱](docs/pro-subscription.html)

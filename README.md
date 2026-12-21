@@ -6,27 +6,27 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-20 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-21 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 20 日更新
+## 12 月 21 日更新
 
-[**我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？**](docs/claude-personal-access-paused.md)
+[**iPhone 上用 Apple 登录 Claude 失败，网页版怎么还能进？**](docs/claude-apple-sign-in.md)
 
-楼主用 iPad 打开 Claude，弹窗上面写着「1 个组织」，下面的卡片却标着「个人」。五楼补的邮件提到了地区政策。要是当初从 App Store 订阅，等复核时别漏看下一次扣款日。
+Claude 确认，部分用户在 iOS 客户端用 Apple 登录会失败，浏览器里的同一入口不受这次故障影响。网页版如果只剩一个空账号，先核对当初的登录方式和 Apple 隐藏邮箱，别急着再买一次会员。
 
-[在网站对照弹窗、复核入口和 Apple 续费状态 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-personal-access-paused.html)
+[在网站查看故障时间线和原账号核对步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-sign-in.html)
 
-[**Claude 申诉页写着 12 月 28 日，那天就能解封吗？**](docs/appeal.md)
+[**Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？**](docs/google-play-kyc-refund.md)
 
-另一篇 LINUX DO 帖子里，楼主的申诉回执和恢复通知相隔 2 小时 25 分钟。七楼另一位用户的页面写着 12 月 28 日，那是预计回信的日期。至于解封后会员有没有回来，还得查原订单。
+一位 LINUX DO 楼主说，Apple 那笔第二天就退了，Google Play 那笔过了一周还没退。他在十二楼补充，Google 和 Anthropic 都拒绝了后一笔的退款申请。Google 所说的三天，等的是应用确认新订单，跟用户聊了几次无关。
 
-[在网站对照申诉进度和解封后的会员状态 →](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)
+[在网站对照两笔订单和 Google Play 退款条件 →](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)
 
-[**Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？**](docs/claude-code-login.md)
+往期 · 12 月 20 日：我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？（[仓库文档](docs/claude-personal-access-paused.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-personal-access-paused.html)）。
 
-同一个账号、同一条命令，旧令牌能收到回复，新令牌第一次请求就报 400。工单里还出现过一次 401，那次保存的令牌被截断了。官方文档里仍有订阅令牌的用法，这次 400 的原因尚未确认。
+往期 · 12 月 20 日：Claude 申诉页写着 12 月 28 日，那天就能解封吗？（[仓库文档](docs/appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)）。
 
-[在网站核对令牌、登录状态和网关报错 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
+往期 · 12 月 20 日：Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？（[仓库文档](docs/claude-code-login.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)）。
 
 往期 · 12 月 19 日：Claude 提示地区受限，邮件里没写「may be」就没法解封？（[仓库文档](docs/claude-region-appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-region-appeal.html)）。
 
@@ -42,8 +42,6 @@
 
 往期 · 12 月 16 日：Claude 主页设成私密，为什么别人还能打开我的作品？（[仓库文档](docs/claude-profile-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-profile-privacy.html)）。
 
-往期 · 12 月 15 日：Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？（[仓库文档](docs/google-play-kyc-refund.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)）。
-
 往期 · 12 月 13 日：Claude 安卓版新增 49 项设备检测？拆开看证据（[仓库文档](docs/claude-android-device-checks.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)）。
 
 往期 · 12 月 12 日：Claude Duet 赠额与 Gmail 授权（[仓库文档](docs/claude-duet-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-duet-privacy.html)）。
@@ -52,7 +50,7 @@
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 20 日的个人订阅暂停、申诉进度和后台任务 400](#12-月-20-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 21 日的 Apple 登录故障和 Google Play 退款追更](#12-月-21-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -61,7 +59,7 @@
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：个人卡片、预计回信日和新旧令牌对照 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：iOS 登录故障、新购和续费的退款区别 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 

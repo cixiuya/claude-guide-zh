@@ -1,5 +1,10 @@
 # 更新日志
 
+## 2026-12-21
+
+- 新增 [iPhone 用 Apple 登录 Claude 失败](docs/claude-apple-sign-in.md)，核对 12 月 20 日的三次官方通报，说明如何在网页版找回原账号、核对隐藏邮箱和停用提示。
+- 更新 [Google Play 三天退款核查](docs/google-play-kyc-refund.md)，跟到楼主十二楼的回复，对照他自述的两笔订单和两种退款结果。补充应用无法发放权益时的处理办法，以及普通续费和到期重购的区别。
+
 ## 2026-12-20
 
 - 新增 [个人订阅提示组织暂停](docs/claude-personal-access-paused.md)，核对 12 月 19 日楼主的 iPad 弹窗、五楼的地区通知和八楼的订阅说明，附复核与 App Store 停续费步骤。
