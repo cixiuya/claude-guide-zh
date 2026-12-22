@@ -1,5 +1,13 @@
 # 更新日志
 
+## 2026-12-22
+
+- 新增 [用满额度能否降低封号风险](docs/claude-ban-survey.md)，核对 LINUX DO 首帖公开的数字，说明样本来源、观察时长和 p 值各能回答什么。未能读取附件，未复算原始数据。
+- 新增 [Opus 5.6 的留存要求](docs/opus-data-retention.md)，核对 5.5 与 5.6 的区别、400 报错原文、零留存资格和工作区设置范围。
+- 新增 [Claude Code 的文件发送确认](docs/claude-code-connector-files.md)，区分连接器首次上传、后续授权和应用自带的文件工具，补充取消发送后的检查步骤。
+- 更新 [Claude Code 登录排查](docs/claude-code-login.md)，补充 2.1.354 的登录过期、睡眠唤醒和组织登录限制，保留原有网关和 GitHub Actions 案例。
+- 更新 [iOS 客户端的 Apple 登录故障](docs/claude-apple-sign-in.md)，按官方结案记录补齐实际影响时段、恢复观察和解决公告时间。
+
 ## 2026-12-21
 
 - 新增 [iPhone 用 Apple 登录 Claude 失败](docs/claude-apple-sign-in.md)，核对 12 月 20 日的三次官方通报，说明如何在网页版找回原账号、核对隐藏邮箱和停用提示。

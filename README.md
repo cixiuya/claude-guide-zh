@@ -6,27 +6,45 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-21 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-22 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 21 日更新
+## 12 月 22 日更新
 
-[**iPhone 上用 Apple 登录 Claude 失败，网页版怎么还能进？**](docs/claude-apple-sign-in.md)
+[**用满 Claude 额度能降低封号风险吗？从 172 份问卷说起**](docs/claude-ban-survey.md)
 
-Claude 确认，部分用户在 iOS 客户端用 Apple 登录会失败，浏览器里的同一入口不受这次故障影响。网页版如果只剩一个空账号，先核对当初的登录方式和 Apple 隐藏邮箱，别急着再买一次会员。
+LINUX DO 一篇帖子拿 19 封通知和 172 份问卷讨论封号，建议多用、用满。首帖里的 0.059 是校正后的 p 值，不能读成封号率 5.9%，也推不出多聊几次就能保号。
 
-[在网站查看故障时间线和原账号核对步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-sign-in.html)
+[在网站看这两个数字能说明什么 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-ban-survey.html)
 
-[**Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？**](docs/google-play-kyc-refund.md)
+[**Claude Code 换到 Opus 5.6 就报 400，公司签的零留存还算数吗？**](docs/opus-data-retention.md)
 
-一位 LINUX DO 楼主说，Apple 那笔第二天就退了，Google Play 那笔过了一周还没退。他在十二楼补充，Google 和 Anthropic 都拒绝了后一笔的退款申请。Google 所说的三天，等的是应用确认新订单，跟用户聊了几次无关。
+同一份配置里，opus 这个别名现在可能指向 5.6。报错明确提到 data retention 时，先查组织的零留存资格和请求所在的工作区。直接打开留存，会影响这个工作区里其他模型的新请求。
 
-[在网站对照两笔订单和 Google Play 退款条件 →](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)
+[在网站核对报错原文、适用范围和工作区设置 →](https://cixiuya.github.io/claude-guide-zh/docs/opus-data-retention.html)
+
+[**Claude Code 第一次发文件问了我，第二次怎么没问？**](docs/claude-code-connector-files.md)
+
+在同一台电脑上，换个会话也未必会重新询问。Google Drive、Gmail 和 Microsoft 365 用自己的文件工具。发送中途点了停止，先去目标应用看一眼，文件可能已经到了。
+
+[在网站查看首次确认、上传权限和文件去向 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-connector-files.html)
+
+[**Claude Code 登录过期后，怎么发一句就报一次 401？**](docs/claude-code-login.md)
+
+2.1.354 修复了一种登录过期后每条消息都报 401 的故障，也修复了笔记本睡眠期间意外退出登录的问题。公司账号连会话都开不了的，还要核对登录的组织。
+
+[在网站区分登录过期、组织限制和网关报错 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
+
+[**iPhone 上用 Apple 登录 Claude 失败，官方确认什么时候恢复的？**](docs/claude-apple-sign-in.md)
+
+Claude 补齐了影响时段。北京时间 12 月 21 日 23:50 故障结束，22 日 00:37 才发布解决公告。之后仍然登不进去，先核对网页版的同一入口和原账号。
+
+[在网站核对恢复时间、隐藏邮箱和订阅状态 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-sign-in.html)
+
+往期 · 12 月 21 日：Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？（[仓库文档](docs/google-play-kyc-refund.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)）。
 
 往期 · 12 月 20 日：我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？（[仓库文档](docs/claude-personal-access-paused.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-personal-access-paused.html)）。
 
 往期 · 12 月 20 日：Claude 申诉页写着 12 月 28 日，那天就能解封吗？（[仓库文档](docs/appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)）。
-
-往期 · 12 月 20 日：Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？（[仓库文档](docs/claude-code-login.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)）。
 
 往期 · 12 月 19 日：Claude 提示地区受限，邮件里没写「may be」就没法解封？（[仓库文档](docs/claude-region-appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-region-appeal.html)）。
 
@@ -50,7 +68,7 @@ Claude 确认，部分用户在 iOS 客户端用 Apple 登录会失败，浏览�
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 21 日的 Apple 登录故障和 Google Play 退款追更](#12-月-21-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 22 日的封号问卷、Opus 5.6 和登录排查](#12-月-22-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -59,7 +77,7 @@ Claude 确认，部分用户在 iOS 客户端用 Apple 登录会失败，浏览�
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：iOS 登录故障、新购和续费的退款区别 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：封号问卷、数据留存、文件传输、401 和 Apple 登录恢复 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 

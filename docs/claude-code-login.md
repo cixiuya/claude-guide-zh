@@ -1,11 +1,37 @@
 ---
-title: "Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？"
-description: "核对 Claude Code 2.1.353 新旧令牌返回不同结果的工单，区分后台任务的 400、截断令牌的 401 和网关报错。附组织权限、登录过期与自动模式排查。"
+title: "Claude Code 登录过期后，怎么发一句就报一次 401？"
+description: "Claude Code 2.1.354 修复登录过期后反复报 401 和部分意外退出。按发生时间区分组织登录限制、网关 401、后台令牌 400 和会话过期。"
 ---
 
-# Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？
+# Claude Code 登录过期后，怎么发一句就报一次 401？
 
-**2026 年 12 月 20 日核查 · 适用于 Claude Code 终端、VS Code、GitHub Actions 和其他后台任务。网关部分适用于自定义接入地址的用户。**
+**2026 年 12 月 22 日核查 · 适用于 Claude Code 终端、VS Code、GitHub Actions 和其他后台任务。网关部分适用于自定义接入地址的用户。**
+
+上午同一个终端还能聊，登录过期以后，发什么都回 401。碰到这种情况，先查出错的那份 Claude Code 更新到了哪个版本。
+
+北京时间 12 月 22 日 03:35，[Claude Code 2.1.354 发布](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)。官方确认了一种具体故障，旧的 `.oauth_refresh.lock` 目录还在，里面还留着文件，登录过期后每条消息都可能报 401。**新版修复了这种情况。单凭 401 这个状态码，还不能确定原因。**
+
+## 是过期后才报错，还是一启动就进不去？
+
+| 第一次出问题的时间 | 这版提到了什么 | 先核对哪一项 |
+| --- | --- | --- |
+| 原来能聊，登录过期后每条请求都失败 | 上面这项刷新故障 | 出错环境的版本、登录状态和凭据来源 |
+| 合上电脑一阵子，回来发现退出了 | 笔记本睡眠中短暂唤醒，空闲会话恰好在刷新登录状态，可能意外退出。2.1.354 也修了这一种情况 | 重新登录后账号、组织和模型有没有变化 |
+| 公司电脑更新后，连新会话都启动不了 | 同时配置 `forceLoginOrgUUID` 和 `forceRemoteSettingsRefresh` 时，部分使用其他组织登录的会话现在会被拦下 | 请管理员确认要求登录哪个组织，再核对当前所选组织 |
+
+[官方变更记录](https://code.claude.com/docs/en/changelog)把前两项列为修复，第三项列为行为调整。公司要求登录指定组织的，先保存手头工作，确认有权使用的账号。按发布说明在终端依次运行 `claude auth logout`、`claude auth login`，选择公司要求的组织。仍进不去就请管理员核对成员资格和[登录要求](https://code.claude.com/docs/en/authentication)，不用改公司的设置。
+
+## 先查版本，别急着清空配置
+
+1. 在报错的窗口用 `/status` 看 `Login` 和组织。回到同一个终端，运行 `claude --version` 和 [`claude auth status --text`](https://code.claude.com/docs/en/cli-reference)。只在 CI 里失败的，查运行任务的那台机器。
+2. 如果符合第一种情况，按[原安装渠道](https://code.claude.com/docs/en/setup)更新到 2.1.354 或后续版本，重开会话确认版本。看到 `Expired — log in again`，按[认证文档](https://code.claude.com/docs/en/authentication#after-the-login-expires)用 `/login` 重新登录。再发一条不涉及业务数据、无需调用工具的短消息。
+3. 仍然报错就记录时间、时区、版本、错误第一行和请求编号，交给[官方支持](https://support.claude.com/zh-CN/articles/9015913)。不要贴令牌、凭据文件或完整环境变量。自定义网关从第一条请求起就报错，往下看网关那一节。
+
+搜这个目录名，还能找到 [5 月 26 日的一份 Windows 工单](https://github.com/anthropics/claude-code/issues/62600)。报告人说，在 2.1.91 和 2.1.150 上，进程异常退出后，登录窗口显示成功，终端却马上回到未登录。同一账号在另一台电脑正常。工单里出现过同名目录，但它描述的是登录状态存不下来。2.1.354 的说明没有确认两者同源。
+
+如果错误里写着 `data retention enabled`，先查[Opus 5.6 的模型和工作区要求](opus-data-retention.md)。下面这个 GitHub Actions 案例连错误正文都没有，而且早于 5.6 发布。
+
+## Claude Code 能正常对话，GitHub Actions 换了新令牌就报 400？
 
 北京时间 12 月 19 日 11:01，[一位开发者在 Claude Code 仓库提交了工单 #118645](https://github.com/anthropics/claude-code/issues/118645)。他说同一个账号能正常使用 Claude Code 的交互模式，GitHub Actions 里换上 `claude setup-token` 刚生成的令牌，第一条消息就报 `API Error: 400 status code (no body)`。同样的命令用旧令牌就能收到回复。
 
@@ -224,6 +250,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-20 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-22 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
