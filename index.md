@@ -19,6 +19,11 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 12 月 23 日：[网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？](docs/claude-appeal-statistics.html)
+- 12 月 23 日：[Claude 拼车被扣 300 元押金，三处「83 次」说的是同一件事吗？](docs/claude-code-shared-account.html)
+- 12 月 23 日：[Claude 项目互发消息默认开着，点一次「始终允许」管几个项目？](docs/claude-project-messages.html)
+- 12 月 23 日：[Windows 上 Google 登录完了，Claude Desktop 为什么还在催我重新登录？](docs/claude-desktop-sign-in.html)
+- 12 月 23 日：[Claude 企业版 11 月的费用怎么变多了，又扣了一笔吗？](docs/claude-enterprise-cost-report.html)
 - 12 月 22 日：[用满 Claude 额度能降低封号风险吗？从 172 份问卷说起](docs/claude-ban-survey.html)
 - 12 月 22 日：[Claude Code 换到 Opus 5.6 就报 400，公司签的零留存还算数吗？](docs/opus-data-retention.html)
 - 12 月 22 日：[Claude Code 第一次发文件问了我，第二次怎么没问？](docs/claude-code-connector-files.html)

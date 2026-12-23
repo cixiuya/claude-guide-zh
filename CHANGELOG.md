@@ -1,5 +1,13 @@
 # 更新日志
 
+## 2026-12-23
+
+- 新增 [70 个账号申诉无人解封的说法](docs/claude-appeal-statistics.md)，对照两天的统计、卖家的计数条件和 Anthropic 上半年报告，区分收到回复、恢复访问和 30 天存活率。
+- 新增 [Claude 拼车押金争议](docs/claude-code-shared-account.md)，拆开两晚的定时标记、会话拦截和 429 重试，区分第三方停服与官方停用。
+- 新增 [新版项目互发消息的权限](docs/claude-project-messages.md)，核对默认开关、首次确认、两项目之间的双向授权和清除范围。
+- 新增 [Windows 桌面版反复要求登录](docs/claude-desktop-sign-in.md)，对照浏览器返回和会话保存的先后，保留不符合该解释的失败记录。
+- 新增 [Claude 企业版费用报表对账](docs/claude-enterprise-cost-report.md)，核对 11 月起的字段变化、近期费用暂未分配到个人的情况和发票入口。
+
 ## 2026-12-22
 
 - 新增 [用满额度能否降低封号风险](docs/claude-ban-survey.md)，核对 LINUX DO 首帖公开的数字，说明样本来源、观察时长和 p 值各能回答什么。未能读取附件，未复算原始数据。

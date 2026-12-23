@@ -6,39 +6,49 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-22 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-23 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 22 日更新
+## 12 月 23 日更新
 
-[**用满 Claude 额度能降低封号风险吗？从 172 份问卷说起**](docs/claude-ban-survey.md)
+[**网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？**](docs/claude-appeal-statistics.md)
 
-LINUX DO 一篇帖子拿 19 封通知和 172 份问卷讨论封号，建议多用、用满。首帖里的 0.059 是校正后的 p 值，不能读成封号率 5.9%，也推不出多聊几次就能保号。
+LINUX DO 转帖写了 70 个，次日原表变成了 71 个。卖家只把收到官方申诉回复的账号计入这一栏，没收到回信的人不在里面。另一个数字 45.7% 说的是交付 30 天后还没被封的估计比例。
 
-[在网站看这两个数字能说明什么 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-ban-survey.html)
+[在网站核对原表和申诉入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-appeal-statistics.html)
 
-[**Claude Code 换到 Opus 5.6 就报 400，公司签的零留存还算数吗？**](docs/opus-data-retention.md)
+[**Claude 拼车被扣 300 元押金，三处「83 次」说的是同一件事吗？**](docs/claude-code-shared-account.md)
 
-同一份配置里，opus 这个别名现在可能指向 5.6。报错明确提到 data retention 时，先查组织的零留存资格和请求所在的工作区。直接打开留存，会影响这个工作区里其他模型的新请求。
+楼主说，拼车平台扣了押金，还把能用到 1 月 7 日的套餐停了。工单里的共享账号先被登出，几个小时后，其他线路才出现那批拦截。客户端也记了 83 条限流记录，单看次数对不上具体请求。
 
-[在网站核对报错原文、适用范围和工作区设置 →](https://cixiuya.github.io/claude-guide-zh/docs/opus-data-retention.html)
+[在网站看两晚的工单和重试记录 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-shared-account.html)
 
-[**Claude Code 第一次发文件问了我，第二次怎么没问？**](docs/claude-code-connector-files.md)
+[**Claude 项目互发消息默认开着，点一次「始终允许」管几个项目？**](docs/claude-project-messages.md)
 
-在同一台电脑上，换个会话也未必会重新询问。Google Drive、Gmail 和 Microsoft 365 用自己的文件工具。发送中途点了停止，先去目标应用看一眼，文件可能已经到了。
+在「合同」里让 Claude 把交付日期告诉「排期」，首次发送要先给你看。点了「始终允许」，这两个项目以后就能双向发消息。如果只想传这一次日期，选「允许一次」。
 
-[在网站查看首次确认、上传权限和文件去向 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-connector-files.html)
+[在网站看授权范围和关闭入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-project-messages.html)
 
-[**Claude Code 登录过期后，怎么发一句就报一次 401？**](docs/claude-code-login.md)
+[**Windows 上 Google 登录完了，Claude Desktop 为什么还在催我重新登录？**](docs/claude-desktop-sign-in.md)
 
-2.1.354 修复了一种登录过期后每条消息都报 401 的故障，也修复了笔记本睡眠期间意外退出登录的问题。公司账号连会话都开不了的，还要核对登录的组织。
+一位 Windows 用户连续十次没能重新登录，第十一次才成功。两次失败时，Edge 把窗口切回 Claude 之前，桌面应用已经离开了登录页。楼主还贴了一次反例，留在登录页也可能失败。
 
-[在网站区分登录过期、组织限制和网关报错 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
+[在网站对照三次登录记录和两个版本号 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-sign-in.html)
 
-[**iPhone 上用 Apple 登录 Claude 失败，官方确认什么时候恢复的？**](docs/claude-apple-sign-in.md)
+[**Claude 企业版 11 月的费用怎么变多了，又扣了一笔吗？**](docs/claude-enterprise-cost-report.md)
 
-Claude 补齐了影响时段。北京时间 12 月 21 日 23:50 故障结束，22 日 00:37 才发布解决公告。之后仍然登不进去，先核对网页版的同一入口和原账号。
+同样查 11 月，今天导出的金额可能比月初保存的高。官方说明，部分费用提前进了报表，这项调整没有新增收费。重新拉取 11 月和 12 月的数据，要替换对应的旧行，直接往后追加会重复计算。
 
-[在网站核对恢复时间、隐藏邮箱和订阅状态 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-sign-in.html)
+[在网站看费用重算和发票核对办法 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-enterprise-cost-report.html)
+
+往期 · 12 月 22 日：用满 Claude 额度能降低封号风险吗？从 172 份问卷说起（[仓库文档](docs/claude-ban-survey.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-ban-survey.html)）。
+
+往期 · 12 月 22 日：Claude Code 换到 Opus 5.6 就报 400，公司签的零留存还算数吗？（[仓库文档](docs/opus-data-retention.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/opus-data-retention.html)）。
+
+往期 · 12 月 22 日：Claude Code 第一次发文件问了我，第二次怎么没问？（[仓库文档](docs/claude-code-connector-files.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-connector-files.html)）。
+
+往期 · 12 月 22 日：Claude Code 登录过期后，怎么发一句就报一次 401？（[仓库文档](docs/claude-code-login.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)）。
+
+往期 · 12 月 22 日：iPhone 上用 Apple 登录 Claude 失败，官方确认什么时候恢复的？（[仓库文档](docs/claude-apple-sign-in.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-sign-in.html)）。
 
 往期 · 12 月 21 日：Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？（[仓库文档](docs/google-play-kyc-refund.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)）。
 
@@ -68,7 +78,7 @@ Claude 补齐了影响时段。北京时间 12 月 21 日 23:50 故障结束，2
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 22 日的封号问卷、Opus 5.6 和登录排查](#12-月-22-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 23 日的申诉统计、拼车押金和项目权限](#12-月-23-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -77,7 +87,7 @@ Claude 补齐了影响时段。北京时间 12 月 21 日 23:50 故障结束，2
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：封号问卷、数据留存、文件传输、401 和 Apple 登录恢复 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：申诉统计、拼车押金、项目互发消息、Windows 登录和企业对账 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
