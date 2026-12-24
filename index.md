@@ -19,8 +19,12 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 12 月 24 日：[Claude 桌面版一直让验证真人，网页版却能聊，是封号了吗？](docs/claude-desktop-verification-loop.html)
+- 12 月 24 日：[iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？](docs/claude-ios-max-upgrade.html)
+- 12 月 24 日：[Claude Pro 续费又让验证，上个月不是过了「门户」吗？](docs/claude-subscription-identity.html)
+- 12 月 24 日：[Claude 邮件点开显示「已验证」，12 月 31 日后银行还会让我确认吗？](docs/claude-payment-verification.html)
+- 12 月 24 日：[Claude 拼车被扣 300 元押金，微信付的钱该找谁退？](docs/claude-code-shared-account.html)
 - 12 月 23 日：[网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？](docs/claude-appeal-statistics.html)
-- 12 月 23 日：[Claude 拼车被扣 300 元押金，三处「83 次」说的是同一件事吗？](docs/claude-code-shared-account.html)
 - 12 月 23 日：[Claude 项目互发消息默认开着，点一次「始终允许」管几个项目？](docs/claude-project-messages.html)
 - 12 月 23 日：[Windows 上 Google 登录完了，Claude Desktop 为什么还在催我重新登录？](docs/claude-desktop-sign-in.html)
 - 12 月 23 日：[Claude 企业版 11 月的费用怎么变多了，又扣了一笔吗？](docs/claude-enterprise-cost-report.html)

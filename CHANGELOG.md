@@ -1,5 +1,13 @@
 # 更新日志
 
+## 2026-12-24
+
+- 新增 [Claude 桌面版循环验证](docs/claude-desktop-verification-loop.md)，比对 LINUX DO 截图、Windows 前后四个时间点和 Mac 用户追更，区分用户恢复、工单关闭和官方通报。
+- 新增 [iPhone 升级 Max 后仍显示 Pro](docs/claude-ios-max-upgrade.md)，核对第 10 楼原图和早期同类报错，区分升级、续费、原套餐按比例退款和新订单退款。
+- 新增 [Pro 续费要求身份验证](docs/claude-subscription-identity.md)，核对楼主补充的验证人、自拍选项和生物识别信息保存期限的适用范围。
+- 新增 [欧洲客户的付款方式验证提醒](docs/claude-payment-verification.md)，对照帮助页前后两版，标出 12 月 31 日停止显示的具体提示和旧邮件的局限。
+- 补订 [Claude 拼车押金争议](docs/claude-code-shared-account.md)，补看两张原图和楼主第 25、26 楼，核对按小时计数的范围、微信商户投诉和退款记录，保留原网址与两晚时间线。
+
 ## 2026-12-23
 
 - 新增 [70 个账号申诉无人解封的说法](docs/claude-appeal-statistics.md)，对照两天的统计、卖家的计数条件和 Anthropic 上半年报告，区分收到回复、恢复访问和 30 天存活率。

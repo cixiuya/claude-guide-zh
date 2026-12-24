@@ -6,39 +6,47 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-23 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-24 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 23 日更新
+## 12 月 24 日更新
 
-[**网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？**](docs/claude-appeal-statistics.md)
+[**Claude 桌面版一直让验证真人，网页版却能聊，是封号了吗？**](docs/claude-desktop-verification-loop.md)
 
-LINUX DO 转帖写了 70 个，次日原表变成了 71 个。卖家只把收到官方申诉回复的账号计入这一栏，没收到回信的人不在里面。另一个数字 45.7% 说的是交付 30 天后还没被封的估计比例。
+12 月 23 日，有人更新后卡在真人验证，退回早上还能用的旧版也进不去。24 日零点过后，他用同一旧版又登上了，随后也有 Mac 用户反馈恢复。单看桌面窗口里的 403，还判断不了账号状态。
 
-[在网站核对原表和申诉入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-appeal-statistics.html)
+[在网站看两次恢复反馈和 403 的区别 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-verification-loop.html)
 
-[**Claude 拼车被扣 300 元押金，三处「83 次」说的是同一件事吗？**](docs/claude-code-shared-account.md)
+[**iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？**](docs/claude-ios-max-upgrade.md)
 
-楼主说，拼车平台扣了押金，还把能用到 1 月 7 日的套餐停了。工单里的共享账号先被登出，几个小时后，其他线路才出现那批拦截。客户端也记了 83 条限流记录，单看次数对不上具体请求。
+楼主点了「恢复购买」，Claude 提醒别再买一次，还让他去 Apple 取消订阅、申请退款。提示没写礼品卡被屏蔽。要是已收到一笔退款，先查清退的是 Pro 剩下的天数，还是刚买的 Max。
 
-[在网站看两晚的工单和重试记录 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-shared-account.html)
+[在网站核对恢复购买的提示和退款进度 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-ios-max-upgrade.html)
 
-[**Claude 项目互发消息默认开着，点一次「始终允许」管几个项目？**](docs/claude-project-messages.md)
+[**Claude Pro 续费又让验证，上个月不是过了「门户」吗？**](docs/claude-subscription-identity.md)
 
-在「合同」里让 Claude 把交付日期告诉「排期」，首次发送要先给你看。点了「始终允许」，这两个项目以后就能双向发消息。如果只想传这一次日期，选「允许一次」。
+楼主说上个月就过了验证，到第 12 楼才讲清，上回刷脸、出证件的是朋友。这次续费时，他第一次看到 Persona 的自拍选项。三张图都没写每月要重验，也没说拍完自拍就能开通。
 
-[在网站看授权范围和关闭入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-project-messages.html)
+[在网站对照三张图和楼主后续回复 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-subscription-identity.html)
 
-[**Windows 上 Google 登录完了，Claude Desktop 为什么还在催我重新登录？**](docs/claude-desktop-sign-in.md)
+[**Claude 邮件点开显示「已验证」，12 月 31 日后银行还会让我确认吗？**](docs/claude-payment-verification.md)
 
-一位 Windows 用户连续十次没能重新登录，第十一次才成功。两次失败时，Edge 把窗口切回 Claude 之前，桌面应用已经离开了登录页。楼主还贴了一次反例，留在登录页也可能失败。
+Claude 帮助中心明确写了，面向欧洲客户的验卡提醒将在 12 月 31 日停止显示。之后银行仍可能要求确认付款。点开旧邮件看到「已验证」，也不能据此确认银行卡已经验过。
 
-[在网站对照三次登录记录和两个版本号 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-sign-in.html)
+[在网站看旧邮件、银行确认和账单各能证明什么 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-payment-verification.html)
 
-[**Claude 企业版 11 月的费用怎么变多了，又扣了一笔吗？**](docs/claude-enterprise-cost-report.md)
+[**Claude 拼车被扣 300 元押金，微信付的钱该找谁退？**](docs/claude-code-shared-account.md)
 
-同样查 11 月，今天导出的金额可能比月初保存的高。官方说明，部分费用提前进了报表，这项调整没有新增收费。重新拉取 11 月和 12 月的数据，要替换对应的旧行，直接往后追加会重复计算。
+楼主在第二页说，付的是微信商户订单。补看两张长图，处罚通知列的四个小时，成功请求最多的一个小时是 278 次，光凭这四个数对不上规则里的每小时 400 次。押金和剩余套餐要分开核对，楼主还没贴出退款结果。
 
-[在网站看费用重算和发票核对办法 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-enterprise-cost-report.html)
+[在网站看处罚记录、微信投诉和退款怎么查 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-shared-account.html)
+
+往期 · 12 月 23 日：网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？（[仓库文档](docs/claude-appeal-statistics.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-appeal-statistics.html)）。
+
+往期 · 12 月 23 日：Claude 项目互发消息默认开着，点一次「始终允许」管几个项目？（[仓库文档](docs/claude-project-messages.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-project-messages.html)）。
+
+往期 · 12 月 23 日：Windows 上 Google 登录完了，Claude Desktop 为什么还在催我重新登录？（[仓库文档](docs/claude-desktop-sign-in.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-sign-in.html)）。
+
+往期 · 12 月 23 日：Claude 企业版 11 月的费用怎么变多了，又扣了一笔吗？（[仓库文档](docs/claude-enterprise-cost-report.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-enterprise-cost-report.html)）。
 
 往期 · 12 月 22 日：用满 Claude 额度能降低封号风险吗？从 172 份问卷说起（[仓库文档](docs/claude-ban-survey.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-ban-survey.html)）。
 
@@ -78,7 +86,7 @@ LINUX DO 转帖写了 70 个，次日原表变成了 71 个。卖家只把收到
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 23 日的申诉统计、拼车押金和项目权限](#12-月-23-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 24 日的桌面验证、iPhone 升级和续费核验](#12-月-24-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -87,7 +95,7 @@ LINUX DO 转帖写了 70 个，次日原表变成了 71 个。卖家只把收到
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：申诉统计、拼车押金、项目互发消息、Windows 登录和企业对账 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：桌面循环验证、iPhone 升级、续费身份验证、欧洲验卡和拼车押金 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 

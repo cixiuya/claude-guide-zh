@@ -4,8 +4,12 @@
 
 | 日期及事件 | 证据类别 | 能核实的范围 | 详细正文 |
 | --- | --- | --- | --- |
+| 12 月 23 至 24 日，Claude Desktop 真人验证反复出现 | LINUX DO 原图与追更、GitHub 日志与回访、Cloudflare 文档 | 同一旧版先能用、随后失败、再次可用。Windows 和 Mac 均有恢复自述，未确认原因或统一恢复时间 | [桌面端循环验证](claude-desktop-verification-loop.md) |
+| 12 月 23 日，iPhone 升级 Max 后仍显示 Pro | LINUX DO 第 10 楼截图、Claude 账单页与 Apple 订阅规则 | 提示明确要求勿重复购买，没写为什么未能开通。无法确认礼品卡被全面限制或这笔退款已获批 | [恢复购买和订阅升级](claude-ios-max-upgrade.md) |
+| 12 月 22 日续费，23 日发帖，Pro 提示确认身份 | LINUX DO 三张图、楼主第 12 和 17 楼、Claude 帮助中心与隐私政策 | 上次由他人验证为楼主自述。此次出现自拍选项，未见最终结果，不能推断每月都得重验 | [续费身份验证](claude-subscription-identity.md) |
+| 12 月 24 日核查，欧洲验卡提醒将于 12 月 31 日停止显示 | Claude 同一帮助条目的中英文说明和较早页面 | 截止日期只涉及该提醒。银行仍可能要求确认付款，旧邮件显示已验证不能证明验卡成功 | [付款方式验证](claude-payment-verification.md) |
+| 12 月 21 至 22 日，共享账号登出和押金争议，24 日补核 | LINUX DO 楼主追更、规则与通知截图、Claude Code 文档和微信支付规范 | 登出早于后续拦截。四小时成功数不能证实连续触线，楼主称经微信商户付款，未核实官方停用原因及退款结果 | [拼车押金与三处「83 次」](claude-code-shared-account.md) |
 | 12 月 22 日转帖，23 日回看申诉统计 | LINUX DO、卖家动态统计页和 Anthropic 透明度报告 | 卖家按收到回复的账号计数。转帖的 70 和次日的 71 属于同一来源，不能代表全部申诉 | [申诉与 30 天存活率](claude-appeal-statistics.md) |
-| 12 月 21 至 22 日，共享账号登出和押金争议 | LINUX DO 当事人自述、日志节选、Claude Code 文档和个人条款 | 工单所述登出时间早于后续线路拦截，未核实官方停用原因或押金处理结果 | [三个 83](claude-code-shared-account.md) |
 | 12 月 22 日，新版 Projects 开放项目间消息测试 | Claude 更新公告、项目文档和帮助中心 | 默认开关与首次发送授权分开。始终允许作用于一对项目，关闭开关会清除该项目的相关选择 | [项目互发消息](claude-project-messages.md) |
 | 12 月 23 日发帖，Windows 上 Google 登录后再次弹窗 | GitHub 用户日志节选、桌面版文档和状态页 | 两次失败时应用先离开登录页，但另有反例，官方未确认根因或修复版本 | [桌面版重新登录](claude-desktop-sign-in.md) |
 | 12 月 22 日，Enterprise 调整 11 月起的费用和用量报表 | Claude 平台发布记录、分析 API 文档和计费帮助页 | 旧报表与重查结果可能不同，官方明确这项调整没有新增收费。实际付款另查账单 | [企业版费用对账](claude-enterprise-cost-report.md) |
