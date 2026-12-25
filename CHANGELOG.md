@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-25
+
+- 新增 [假日双倍用量与免费重置](docs/claude-holiday-limits.md)，核对两个截止时间、账号与订阅的资格差别，以及终端找不到按钮和提前用完额度的情况。
+- 新增 [Pro 停用后找不到退款入口](docs/claude-pro-refund-on-hold.md)，对照直卡楼主第 15 楼和 Google Play 楼主第 16 楼，分别核对申诉回执、退款结果和续费状态。
+- 新增 [项目外的照片为什么会出现在回复里](docs/claude-code-file-access.md)，核对楼主截图、Claude Code 2.1.339 和 2.1.349 的权限变化，区分路径搜索、读图与定位猜测。
+- 补订 [桌面版循环验证](docs/claude-desktop-verification-loop.md)，加入 Windows 10 同一用户的两次 403 记录和 19.56994.1 恢复反馈，保留原网址及 Windows 11、Mac 时间线。
+
 ## 2026-12-24
 
 - 新增 [Claude 桌面版循环验证](docs/claude-desktop-verification-loop.md)，比对 LINUX DO 截图、Windows 前后四个时间点和 Mac 用户追更，区分用户恢复、工单关闭和官方通报。

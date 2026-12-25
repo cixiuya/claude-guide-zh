@@ -4,7 +4,10 @@
 
 | 日期及事件 | 证据类别 | 能核实的范围 | 详细正文 |
 | --- | --- | --- | --- |
-| 12 月 23 至 24 日，Claude Desktop 真人验证反复出现 | LINUX DO 原图与追更、GitHub 日志与回访、Cloudflare 文档 | 同一旧版先能用、随后失败、再次可用。Windows 和 Mac 均有恢复自述，未确认原因或统一恢复时间 | [桌面端循环验证](claude-desktop-verification-loop.md) |
+| 12 月 24 日，用户担心免费重置触发停用 | LINUX DO 用量截图、Claude 活动细则和重置说明、Claude Code 用户报告 | 双倍和赠送重置的资格、期限不同。未见按下重置就停用账号的证据，个别用量报告无法证明活动失效 | [双倍与免费重置](claude-holiday-limits.md) |
+| 12 月 24 至 25 日，两位 Pro 用户补充停用后的退款结果 | LINUX DO 两帖、邮件及受限页截图、Claude 和 Google 退款说明 | 直卡楼主自述收到退款，未见银行入账记录。另一人贴出 Claude 复核拒信及 Google Play 拒退通知，不能据此比较渠道成功率 | [受限页和退款入口](claude-pro-refund-on-hold.md) |
+| 12 月 24 日，建模对话提到下载目录里的个人照片 | LINUX DO 首帖和四楼、Claude Code 权限文档及发布记录 | 截图可见回复中出现照片路径，未见工具调用、具体客户端和版本。没有证据证明读取定位或据此停用账号 | [项目外文件访问](claude-code-file-access.md) |
+| 12 月 23 至 24 日桌面端循环验证，25 日补核新版复测 | LINUX DO 原图与追更、GitHub 同一用户两次记录、Cloudflare 文档 | Windows 10 用户确认新版恢复，Windows 11 用户在旧版恢复，Mac 也有恢复自述。未确认原因或统一修复时间 | [桌面端循环验证](claude-desktop-verification-loop.md) |
 | 12 月 23 日，iPhone 升级 Max 后仍显示 Pro | LINUX DO 第 10 楼截图、Claude 账单页与 Apple 订阅规则 | 提示明确要求勿重复购买，没写为什么未能开通。无法确认礼品卡被全面限制或这笔退款已获批 | [恢复购买和订阅升级](claude-ios-max-upgrade.md) |
 | 12 月 22 日续费，23 日发帖，Pro 提示确认身份 | LINUX DO 三张图、楼主第 12 和 17 楼、Claude 帮助中心与隐私政策 | 上次由他人验证为楼主自述。此次出现自拍选项，未见最终结果，不能推断每月都得重验 | [续费身份验证](claude-subscription-identity.md) |
 | 12 月 24 日核查，欧洲验卡提醒将于 12 月 31 日停止显示 | Claude 同一帮助条目的中英文说明和较早页面 | 截止日期只涉及该提醒。银行仍可能要求确认付款，旧邮件显示已验证不能证明验卡成功 | [付款方式验证](claude-payment-verification.md) |

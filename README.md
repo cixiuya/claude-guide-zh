@@ -6,39 +6,41 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-24 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-25 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 24 日更新
+## 12 月 25 日更新
 
-[**Claude 桌面版一直让验证真人，网页版却能聊，是封号了吗？**](docs/claude-desktop-verification-loop.md)
+[**Claude 送的免费重置能点吗？12 月 25 日 15:59 到期的是哪一项？**](docs/claude-holiday-limits.md)
 
-12 月 23 日，有人更新后卡在真人验证，退回早上还能用的旧版也进不去。24 日零点过后，他用同一旧版又登上了，随后也有 Mac 用户反馈恢复。单看桌面窗口里的 403，还判断不了账号状态。
+免费重置的截止时间是 12 月 25 日 15:59，双倍用量按公告持续到 2027 年 1 月 4 日 08:00。老账号刚开 Pro 可能有双倍，却没拿到重置。Claude Code 终端里找不到按钮，也不能据此判断账号被风控。
 
-[在网站看两次恢复反馈和 403 的区别 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-verification-loop.html)
+[在网站核对两个截止时间和重置入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-holiday-limits.html)
 
-[**iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？**](docs/claude-ios-max-upgrade.md)
+[**Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？**](docs/claude-pro-refund-on-hold.md)
 
-楼主点了「恢复购买」，Claude 提醒别再买一次，还让他去 Apple 取消订阅、申请退款。提示没写礼品卡被屏蔽。要是已收到一笔退款，先查清退的是 Pro 剩下的天数，还是刚买的 Max。
+一位楼主说，先收到 20 美元的退款通知，27 分钟后又收到不恢复账号的答复。另一位在 25 日早上贴出 Claude 和 Google Play 的两封拒信。受限页写着「已收到请求」，先看清它收到的是哪一份申请。
 
-[在网站核对恢复购买的提示和退款进度 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-ios-max-upgrade.html)
+[在网站看两笔订单和受限页之外的客服入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)
 
-[**Claude Pro 续费又让验证，上个月不是过了「门户」吗？**](docs/claude-subscription-identity.md)
+[**项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？**](docs/claude-code-file-access.md)
 
-楼主说上个月就过了验证，到第 12 楼才讲清，上回刷脸、出证件的是朋友。这次续费时，他第一次看到 Persona 的自拍选项。三张图都没写每月要重验，也没说拍完自拍就能开通。
+楼主在 D 盘做建模，Claude 却说自己认错了下载目录里的一张个人照片。截图里没拍到工具记录。用 Claude Code 的话，可以先查那一轮的工具记录，区分搜到文件名和成功读图，再核对项目外的访问权限。
 
-[在网站对照三张图和楼主后续回复 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-subscription-identity.html)
+[在网站查项目外读图的记录和权限设置 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-file-access.html)
 
-[**Claude 邮件点开显示「已验证」，12 月 31 日后银行还会让我确认吗？**](docs/claude-payment-verification.md)
+[**Claude 桌面版循环验证，必须退回旧版才能打开吗？**](docs/claude-desktop-verification-loop.md)
 
-Claude 帮助中心明确写了，面向欧洲客户的验卡提醒将在 12 月 31 日停止显示。之后银行仍可能要求确认付款。点开旧邮件看到「已验证」，也不能据此确认银行卡已经验过。
+一台 Windows 10 电脑回退和清缓存都没用，隔天却能正常打开原来卡住的 19.56994.1。之前在旧版恢复的是另一台 Windows 11 电脑。两份记录都没法确认官方修复时间。
 
-[在网站看旧邮件、银行确认和账单各能证明什么 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-payment-verification.html)
+[在网站对照两台电脑的版本和复测结果 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-verification-loop.html)
 
-[**Claude 拼车被扣 300 元押金，微信付的钱该找谁退？**](docs/claude-code-shared-account.md)
+往期 · 12 月 24 日：iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？（[仓库文档](docs/claude-ios-max-upgrade.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-ios-max-upgrade.html)）。
 
-楼主在第二页说，付的是微信商户订单。补看两张长图，处罚通知列的四个小时，成功请求最多的一个小时是 278 次，光凭这四个数对不上规则里的每小时 400 次。押金和剩余套餐要分开核对，楼主还没贴出退款结果。
+往期 · 12 月 24 日：Claude Pro 续费又让验证，上个月不是过了「门户」吗？（[仓库文档](docs/claude-subscription-identity.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-subscription-identity.html)）。
 
-[在网站看处罚记录、微信投诉和退款怎么查 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-shared-account.html)
+往期 · 12 月 24 日：Claude 邮件点开显示「已验证」，12 月 31 日后银行还会让我确认吗？（[仓库文档](docs/claude-payment-verification.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-payment-verification.html)）。
+
+往期 · 12 月 24 日：Claude 拼车被扣 300 元押金，微信付的钱该找谁退？（[仓库文档](docs/claude-code-shared-account.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-shared-account.html)）。
 
 往期 · 12 月 23 日：网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？（[仓库文档](docs/claude-appeal-statistics.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-appeal-statistics.html)）。
 
@@ -86,7 +88,7 @@ Claude 帮助中心明确写了，面向欧洲客户的验卡提醒将在 12 月
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 24 日的桌面验证、iPhone 升级和续费核验](#12-月-24-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 25 日的免费重置、停用退款、文件权限和桌面验证](#12-月-25-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -95,7 +97,7 @@ Claude 帮助中心明确写了，面向欧洲客户的验卡提醒将在 12 月
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：桌面循环验证、iPhone 升级、续费身份验证、欧洲验卡和拼车押金 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：假日双倍与重置、停用退款、项目外读图和桌面版复测 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
