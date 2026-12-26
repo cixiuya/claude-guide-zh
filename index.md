@@ -19,7 +19,9 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
-- 12 月 25 日：[Claude 送的免费重置能点吗？12 月 25 日 15:59 到期的是哪一项？](docs/claude-holiday-limits.html)
+- 12 月 26 日：[Claude 双倍额度用多了会封号？同一位楼主先晒用量，后贴申诉回执](docs/claude-holiday-limits.html)
+- 12 月 26 日：[Claude 发邮件让我去 Apple 取消订阅，申诉被拒了吗？](docs/claude-apple-billing-notice.html)
+- 12 月 26 日：[Claude 停用了，下载过 Memory，论文和聊天记录也在里面吗？](docs/claude-data-export.html)
 - 12 月 25 日：[Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？](docs/claude-pro-refund-on-hold.html)
 - 12 月 25 日：[项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？](docs/claude-code-file-access.html)
 - 12 月 25 日：[Claude 桌面版循环验证，必须退回旧版才能打开吗？](docs/claude-desktop-verification-loop.html)

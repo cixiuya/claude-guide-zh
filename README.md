@@ -6,33 +6,33 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-25 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-26 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 25 日更新
+## 12 月 26 日更新
 
-[**Claude 送的免费重置能点吗？12 月 25 日 15:59 到期的是哪一项？**](docs/claude-holiday-limits.md)
+[**Claude 双倍额度用多了会封号？同一位楼主先晒用量，后贴申诉回执**](docs/claude-holiday-limits.md)
 
-免费重置的截止时间是 12 月 25 日 15:59，双倍用量按公告持续到 2027 年 1 月 4 日 08:00。老账号刚开 Pro 可能有双倍，却没拿到重置。Claude Code 终端里找不到按钮，也不能据此判断账号被风控。
+同一位楼主先贴了周用量 34% 的截图，次日又贴出复核表和回执。表里问他 12 月 25 日做了什么，没说用到多少会停用。另有一位 Pro 用户没点免费重置，用量条却归了零。
 
-[在网站核对两个截止时间和重置入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-holiday-limits.html)
+[在网站看两帖和活动细则 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-holiday-limits.html)
 
-[**Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？**](docs/claude-pro-refund-on-hold.md)
+[**Claude 发邮件让我去 Apple 取消订阅，申诉被拒了吗？**](docs/claude-apple-billing-notice.md)
 
-一位楼主说，先收到 20 美元的退款通知，27 分钟后又收到不恢复账号的答复。另一位在 25 日早上贴出 Claude 和 Google Play 的两封拒信。受限页写着「已收到请求」，先看清它收到的是哪一份申请。
+两封邮件都提到 Apple，一封要求回网页版验证，另一封写明只谈账单，不影响申诉。离续费不到 24 小时再取消，仍有可能被扣款。还有位用户先在第 10 楼说「无法完成购买」，两天后又回来交代了退款结果。
 
-[在网站看两笔订单和受限页之外的客服入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)
+[在网站核对邮件和 Apple 账单 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-billing-notice.html)
 
-[**项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？**](docs/claude-code-file-access.md)
+[**Claude 停用了，下载过 Memory，论文和聊天记录也在里面吗？**](docs/claude-data-export.md)
 
-楼主在 D 盘做建模，Claude 却说自己认错了下载目录里的一张个人照片。截图里没拍到工具记录。用 Claude Code 的话，可以先查那一轮的工具记录，区分搜到文件名和成功读图，再核对项目外的访问权限。
+一位 Ultra 用户说自己下载过 Memory，期末要用的项目和论文还留在 Claude 里。记忆包不能还原整段聊天，账号导出也不包含上传的原文件。收到很小的文件，先分清是下载清单，还是解压后只剩账号资料。
 
-[在网站查项目外读图的记录和权限设置 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-file-access.html)
+[在网站查看导出和备份步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-data-export.html)
 
-[**Claude 桌面版循环验证，必须退回旧版才能打开吗？**](docs/claude-desktop-verification-loop.md)
+往期 · 12 月 25 日：Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？（[仓库文档](docs/claude-pro-refund-on-hold.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)）。
 
-一台 Windows 10 电脑回退和清缓存都没用，隔天却能正常打开原来卡住的 19.56994.1。之前在旧版恢复的是另一台 Windows 11 电脑。两份记录都没法确认官方修复时间。
+往期 · 12 月 25 日：项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？（[仓库文档](docs/claude-code-file-access.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-file-access.html)）。
 
-[在网站对照两台电脑的版本和复测结果 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-verification-loop.html)
+往期 · 12 月 25 日：Claude 桌面版循环验证，必须退回旧版才能打开吗？（[仓库文档](docs/claude-desktop-verification-loop.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-verification-loop.html)）。
 
 往期 · 12 月 24 日：iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？（[仓库文档](docs/claude-ios-max-upgrade.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-ios-max-upgrade.html)）。
 
@@ -88,7 +88,7 @@
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 25 日的免费重置、停用退款、文件权限和桌面验证](#12-月-25-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 26 日的双倍额度传言、Apple 提醒和数据导出](#12-月-26-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -97,7 +97,7 @@
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：假日双倍与重置、停用退款、项目外读图和桌面版复测 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：假日用量与复核回执、App Store 续费和受限账号导出 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
