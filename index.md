@@ -19,10 +19,12 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 12 月 27 日：[Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？](docs/claude-android-device-checks.html)
+- 12 月 27 日：[Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？](docs/claude-move-chat-to-project.html)
+- 12 月 27 日：[Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？](docs/claude-pro-refund-on-hold.html)
+- 12 月 27 日：[Claude 提醒我取消订阅，App Store 又买不了东西，原来的套餐还会续费吗？](docs/claude-apple-billing-notice.html)
 - 12 月 26 日：[Claude 双倍额度用多了会封号？同一位楼主先晒用量，后贴申诉回执](docs/claude-holiday-limits.html)
-- 12 月 26 日：[Claude 发邮件让我去 Apple 取消订阅，申诉被拒了吗？](docs/claude-apple-billing-notice.html)
 - 12 月 26 日：[Claude 停用了，下载过 Memory，论文和聊天记录也在里面吗？](docs/claude-data-export.html)
-- 12 月 25 日：[Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？](docs/claude-pro-refund-on-hold.html)
 - 12 月 25 日：[项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？](docs/claude-code-file-access.html)
 - 12 月 25 日：[Claude 桌面版循环验证，必须退回旧版才能打开吗？](docs/claude-desktop-verification-loop.html)
 - 12 月 24 日：[iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？](docs/claude-ios-max-upgrade.html)
@@ -48,7 +50,6 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - 12 月 18 日：[平台说 Claude API 零留存，为什么还会收到安全审查单？](docs/enterprise-frontier-safeguards.html)
 - 12 月 17 日：[用 Claude 登录第三方插件，会扣我的 Pro 或 Max 额度吗？](docs/sign-in-with-claude.html)
 - 12 月 16 日：[Claude 主页设成私密，为什么别人还能打开我的作品？](docs/claude-profile-privacy.html)
-- 12 月 13 日：[Claude 安卓版新增 49 项设备检测？拆开看证据](docs/claude-android-device-checks.html)
 - [Claude Duet 每周 500 美元，绑 Gmail 会封号吗？](docs/claude-duet-privacy.html)
 - [为了用上 Claude，四笔花了 750 元，最后一笔买的是邮箱](docs/pro-subscription.html)
 - [两个人都在当天打开过 Claude Desktop，卸载就安全了？](docs/signup-login.html)

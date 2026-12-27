@@ -1,19 +1,36 @@
 ---
-title: "Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？"
-description: "核对两位 Pro 用户的追更和截图。网页直购用户说退款后申诉被拒，Google Play 用户贴出两封拒信。受限页没有帮助菜单时，怎样单独查这笔订阅？"
+title: "Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？"
+description: "对照同邮箱下 Claude Pro 和 Console 的收据、发票与客服入口，说明停用后如何核对续费和退款。保留网页直购与 Google Play 两笔退款的后续。"
 ---
 
-# Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？
+# Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？
 
-**2026 年 12 月 25 日核查 · 适用于买了 Claude 个人订阅、登录后只能看到受限页的用户。案例分别为网页直购和 Google Play 内购。**
+**2026 年 12 月 27 日核查 · 适用于 Claude 个人订阅付款后账号受限、找不到订阅或退款入口的用户。发帖时间均为北京时间。**
 
-12 月 24 日，[LINUX DO 一位刚买 Pro 的用户](https://linux.do/t/topic/3419376)发帖求助。客服让他进 Claude，点左下角的「获取帮助」。他倒是能登录，进去就只剩一句 `We got your request`，连左下角的菜单都没了。
+12 月 26 日 18:15，[一位 Pro 用户](https://linux.do/t/topic/3434431)说，付款不久账号就被暂停。他找客服申请退款，机器人用他的邮箱查了一圈，只找到 Console 里的 API 账号。他在[四楼](https://linux.do/t/topic/3434431#post_4)补充，自己仍没能转到人工。
 
-**他这张图里，Claude 收到的是账号复核请求。想知道钱能不能退，还得查那笔订阅。** [楼主在第 15 楼说](https://linux.do/t/topic/3419376#post_15)，20 美元退了，账号没恢复。另一位通过 Google Play 买 Pro 的楼主，第二天早上贴出了两封拒信。
+**只查到 Console，不能就此认定 Pro 订单没了。** [Claude 帮助中心](https://support.claude.com/en/articles/8987223)明确说，同一个邮箱能同时开 Claude 账号和开发者 Console 账号，两边各自运行。[个人订阅和 API 也分别计费](https://support.claude.com/en/articles/9876003)。要找这笔钱，先把收据翻到商品明细那一行。
+
+楼主没贴出收据和完整客服对话，也没说从哪个平台买的。有人在[三楼](https://linux.do/t/topic/3434431#post_3)说「封号后就查不到了」。这个帖子只说明楼主碰到了查询困难，没法证明停用会抹掉订阅记录。截至核查，没看到他贴退款结果。
+
+## 搜到两封同名收据，先发哪一封？
+
+在账单邮箱里搜 `Your receipt from Anthropic`。注意，[个人套餐发票说明](https://support.claude.com/en/articles/16607638)和 [API 发票说明](https://support.claude.com/en/articles/16608069-understanding-your-claude-api-invoices)给的搜索词完全一样。只转发标题，客服还是不知道你要查哪一笔。
+
+| 明细上买的是什么 | 到哪里核对 |
+| --- | --- |
+| 网页版 Pro 订阅、续费或中途改套餐 | 能进设置就看 Claude 的 `Settings → Billing → Invoices`。核对套餐名、账期和 `Amount due`。如果有 `Applied balance`，那是拿已有余额抵了一部分钱。 |
+| 聊天套餐外另买的用量点数 | 手动加钱和自动充值都有单独的收据。一个月收到两封邮件，有可能一封是月费，一封是点数。[点数退款条件](https://support.claude.com/zh-CN/articles/12386328)另列。 |
+| 开发者 API 预付额度或组织用量 | 有 Admin 或 Billing 角色，可以在 Console 的 `Billing → Invoice history` 看。这里还可能列出已到期的赠送额度，别把它当成扣款。 |
+| App Store 或 Google Play 内购 | 看对应商店的订单。即使绑的是同一张卡，商店开出的订阅收据也不会出现在 Claude 网页版的发票列表里。 |
+
+如果手头这张确实是 Pro 订阅，回复原来的支持对话时，直接说明「请帮我核对 Claude Pro 个人订阅。此前查到的是同邮箱的 Console 账号」。附上交易时间、时区、金额、币种和购买渠道。凭证只在官方私密工单里按需提供，遮住无关交易和完整卡号。
+
+[官方把 Claude 和 Console 的客服入口分开列了](https://support.claude.com/zh-CN/articles/9015913)。需要进一步调查时，Fin 会把问题转给产品支持团队，答复仍回到原对话。官方没有提供实时人工聊天或电话支持。
 
 ## 没有「获取帮助」，还能找谁？
 
-先看[收据](https://support.claude.com/zh-CN/articles/8325618)上的收款方。网页直接刷卡买的，账单邮箱里可以搜 `Your receipt from Anthropic`。在 App Store 或 Google Play 里绑卡付的钱，找原来那家商店的订单。
+先按[付费套餐账单说明](https://support.claude.com/zh-CN/articles/8325618)确认收款方。官网直购、登录又受限的，看下面三种情况。商店内购的可以直接看文末。
 
 1. **能进 Claude，只能看到受限页。** 保持原账号登录，另开[官方帮助中心](https://support.claude.com/zh-CN/)，看右下角有没有消息图标。[支持说明](https://support.claude.com/zh-CN/articles/9015913)写明，已登录的用户也可以在那里打开对话。如果没识别出你的订阅，把“能登录，但只有受限页，打不开账单菜单”写清楚。
 2. **能打开正常菜单。** 点「帮助 → 获取帮助 → 给我们发送消息」。按[退款指引](https://support.claude.com/zh-CN/articles/12386328)，在可选项里找 `Claude Refund Request`，选真实原因，先查资格。若符合条件，按提示完成后续操作。
@@ -24,6 +41,10 @@ description: "核对两位 Pro 用户的追更和截图。网页直购用户说�
 > 我在〔日期、时间、时区〕通过〔购买渠道〕支付了〔金额、币种〕购买 Pro。现在能登录，但只能看到账号复核页面，无法打开账单菜单。请帮我确认下次续费是否已取消，若仍在续费请代为取消。也请单独核查本期订单能否退款。我的实际使用情况是〔如实填写〕。
 
 ## 直卡这笔，哪一步有图，哪一步是楼主说的？
+
+12 月 24 日，[LINUX DO 另一位刚买 Pro 的用户](https://linux.do/t/topic/3419376)发帖求助。客服让他进 Claude，点左下角的「获取帮助」。他倒是能登录，进去就只剩一句 `We got your request`，连左下角的菜单都没了。
+
+**他这张图里，Claude 收到的是账号复核请求。想知道钱能不能退，还得查那笔订阅。** [楼主在第 15 楼说](https://linux.do/t/topic/3419376#post_15)，20 美元退了，账号没恢复。
 
 [首帖的收件箱截图](https://linux.do/t/topic/3419376)里，Pro 订阅确认、收据和访问暂停通知，三封邮件都显示 **18:16**。停用邮件提到[使用政策](https://www.anthropic.com/legal/aup)，没有写出是哪一笔交易或哪个操作触发了限制。
 

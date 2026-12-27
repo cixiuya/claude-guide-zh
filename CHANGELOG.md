@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-27
+
+- 补订 [Claude 安卓版设备检测](docs/claude-android-device-checks.md)，复算两版历史清单，确认前一版已有录屏检测权限，核对新版对账表里两条静态记录及 224 和 265 的区别。
+- 新增 [聊天移入新版项目后去哪儿找](docs/claude-move-chat-to-project.md)，对照 Mac 用户报告和两版项目文档，说明聊天原件、项目线程及云端会话各自的保留规则。
+- 补订 [Pro 停用后的退款入口](docs/claude-pro-refund-on-hold.md)，加入同邮箱只查到 Console 的案例，分别核对个人套餐、用量点数与 API 收据。
+- 补订 [Apple 续费提醒](docs/claude-apple-billing-notice.md)，加入 Ultra 楼主第 29、30 楼的补充，区分另一笔新购买失败、Claude 原订阅续费与账号申诉。
+
 ## 2026-12-26
 
 - 补订 [假日双倍用量与免费重置](docs/claude-holiday-limits.md)，对照同一位楼主先后贴出的用量、复核表和回执，核查另一位用户的用量归零截图。保留原网址。

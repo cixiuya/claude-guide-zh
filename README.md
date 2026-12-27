@@ -6,29 +6,37 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-26 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-27 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 26 日更新
+## 12 月 27 日更新
 
-[**Claude 双倍额度用多了会封号？同一位楼主先晒用量，后贴申诉回执**](docs/claude-holiday-limits.md)
+[**Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？**](docs/claude-android-device-checks.md)
 
-同一位楼主先贴了周用量 34% 的截图，次日又贴出复核表和回执。表里问他 12 月 25 日做了什么，没说用到多少会停用。另有一位 Pro 用户没点免费重置，用量条却归了零。
+把两个旧版本的公开清单逐条比对，确实多出 49 条，其中 48 条是代码里的名称，1 条是锁屏复杂度权限。录屏检测权限在前一版已经出现。新表里的 224 和 265 统计口径不同，都不能当成手机实际上传的项数。
 
-[在网站看两帖和活动细则 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-holiday-limits.html)
+[在网站看版本对照和复算过程 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)
 
-[**Claude 发邮件让我去 Apple 取消订阅，申诉被拒了吗？**](docs/claude-apple-billing-notice.md)
+[**Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？**](docs/claude-move-chat-to-project.md)
 
-两封邮件都提到 Apple，一封要求回网页版验证，另一封写明只谈账单，不影响申诉。离续费不到 24 小时再取消，仍有可能被扣款。还有位用户先在第 10 楼说「无法完成购买」，两天后又回来交代了退款结果。
+经典项目里的聊天可以移出，移进新版项目后却成了线程，原件进入归档。看到「14 天」先看清楚要删的是哪一份，别靠删除项目来撤销移动。
 
-[在网站核对邮件和 Apple 账单 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-billing-notice.html)
+[在网站查找归档原件和项目副本 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-move-chat-to-project.html)
 
-[**Claude 停用了，下载过 Memory，论文和聊天记录也在里面吗？**](docs/claude-data-export.md)
+[**Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？**](docs/claude-pro-refund-on-hold.md)
 
-一位 Ultra 用户说自己下载过 Memory，期末要用的项目和论文还留在 Claude 里。记忆包不能还原整段聊天，账号导出也不包含上传的原文件。收到很小的文件，先分清是下载清单，还是解压后只剩账号资料。
+一位楼主说，客服只找到了 Console 账号。Pro 订阅和 API 充值能用同一个邮箱，连收据邮件的标题都可能一样。先看账单明细，再把对应订单补到原工单。
 
-[在网站查看导出和备份步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-data-export.html)
+[在网站对照两种账单和退款入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)
 
-往期 · 12 月 25 日：Claude Pro 刚扣款就被停用，只剩申诉页，去哪儿退钱？（[仓库文档](docs/claude-pro-refund-on-hold.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)）。
+[**Claude 提醒我取消订阅，App Store 又买不了东西，原来的套餐还会续费吗？**](docs/claude-apple-billing-notice.md)
+
+收到 Claude 账单提醒的 Ultra 用户后来买另一款服务失败了。按 Apple 的说明，即使新购买受限，有效订阅在付款方式可用的情况下仍会续期。想知道下个月会不会扣，得回到 Claude 那条订阅看。
+
+[在网站看楼主追更和续费核对方法 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-billing-notice.html)
+
+往期 · 12 月 26 日：Claude 双倍额度用多了会封号？同一位楼主先晒用量，后贴申诉回执（[仓库文档](docs/claude-holiday-limits.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-holiday-limits.html)）。
+
+往期 · 12 月 26 日：Claude 停用了，下载过 Memory，论文和聊天记录也在里面吗？（[仓库文档](docs/claude-data-export.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-data-export.html)）。
 
 往期 · 12 月 25 日：项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？（[仓库文档](docs/claude-code-file-access.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-file-access.html)）。
 
@@ -80,15 +88,13 @@
 
 往期 · 12 月 16 日：Claude 主页设成私密，为什么别人还能打开我的作品？（[仓库文档](docs/claude-profile-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-profile-privacy.html)）。
 
-往期 · 12 月 13 日：Claude 安卓版新增 49 项设备检测？拆开看证据（[仓库文档](docs/claude-android-device-checks.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)）。
-
 往期 · 12 月 12 日：Claude Duet 赠额与 Gmail 授权（[仓库文档](docs/claude-duet-privacy.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-duet-privacy.html)）。
 
 ## 目录
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 26 日的双倍额度传言、Apple 提醒和数据导出](#12-月-26-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 27 日的安卓清单、聊天归档、Pro 账单和 Apple 续费](#12-月-27-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -97,7 +103,7 @@
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：假日用量与复核回执、App Store 续费和受限账号导出 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：安卓版本核查、项目中的聊天、同邮箱账单与 Apple 续费 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
