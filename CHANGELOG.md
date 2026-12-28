@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-28
+
+- 新增 [Claude 云端会话文件核对](docs/claude-cloud-session-files.md)，按 12 月 27 日最终事故公告校正检查时段，分开核对 Cowork 文档、代码分支和另一位用户的上传 429。
+- 补订 [停用申诉与解封后的订阅](docs/appeal.md)，对照 12 月 27 日 LINUX DO 第 15、17 楼的不同通知，说明三种购买渠道各要查什么。
+- 补订 [Claude Code 登录与 401](docs/claude-code-login.md)，核对 Remote Control 退出后 13 个会话失联的日志，区分正常停止、登录失效和云端故障。
+- 新增 [模型改进开关与反馈隐私](docs/claude-feedback-privacy.md)，核查个人账号的灰色开关、反馈弹窗和 Claude Science 数据说明，列出三种反馈入口的发送范围。
+
 ## 2026-12-27
 
 - 补订 [Claude 安卓版设备检测](docs/claude-android-device-checks.md)，复算两版历史清单，确认前一版已有录屏检测权限，核对新版对账表里两条静态记录及 224 和 265 的区别。

@@ -1,11 +1,42 @@
 ---
-title: "Claude Code 登录过期后，怎么发一句就报一次 401？"
-description: "Claude Code 2.1.354 修复登录过期后反复报 401 和部分意外退出。按发生时间区分组织登录限制、网关 401、后台令牌 400 和会话过期。"
+title: "Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？"
+description: "一位 Mac 用户贴出 Remote Control 收到 401 后退出的日志。按启动方式查本地改动、账号和旧会话，读懂约四小时的重连条件。"
 ---
 
-# Claude Code 登录过期后，怎么发一句就报一次 401？
+# Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？
 
-**2026 年 12 月 22 日核查 · 适用于 Claude Code 终端、VS Code、GitHub Actions 和其他后台任务。网关部分适用于自定义接入地址的用户。**
+**2026 年 12 月 28 日核查 · 适用于 Claude Code Remote Control、终端、VS Code、GitHub Actions 和后台任务。网关部分适用于自定义接入地址。**
+
+Claude Code 已经重新登录了，手机点开原来的会话，怎么还说连不上电脑？[12 月 27 日一位 Mac 用户贴出日志](https://github.com/anthropics/claude-code/issues/120811)，一条 401 后面紧跟着 `Shutting down 13 active sessions…`。他说，约 80 分钟后在原目录重启，手机上的旧会话一个也没接回来，电脑上的代码和对话记录却都还在。
+
+**先回电脑看改动，再处理登录。** [Remote Control](https://code.claude.com/docs/en/remote-control) 让你从手机或浏览器操作本机上运行的 Claude Code。登录成功后，旧链接能不能接回原来那份工作，还要看重启时连到了哪个环境。
+
+## 13 个会话同时下线，日志里还有一行好消息
+
+12 月 27 日 12:09 是发帖时间（北京时间）。原日志只有钟点，没标时区，不能拿发帖时间当作掉线时间。还有一个很容易看错的地方，报告表格填了 **2.1.358**，作者紧接着注明，最初出事的是 **2.1.346**。
+
+- 日志显示 15:37:08，轮询返回 401，提示 `OAuth access token has been revoked`。同一秒，服务开始关闭 13 个活跃会话。作者说同一台 Mac 上至少两个 Remote Control 进程在四秒内先后退出。
+- 往下还有一行 `kept worktree`，其中一份工作目录标了 85 次提交。作者随后确认工作目录和对话记录还在。这里没有证据表明这些提交已经推到远端。
+- 重登后，原目录旁出现了新环境。旧环境仍显示 `active`，旧会话却标为 `disconnected`，错误为 `computer_unreachable`。环境还在列表里，不能说明点开原链接就能接着聊。
+
+作者在测试仓库里正常退出后，特意移走了记录旧环境的本地文件，重启时也出现了新环境。保留记录那组能接回来。这个对照能解释丢了记录会怎样，**他没能复现令牌被撤销的过程**，也没证实是那次 401 删了记录。
+
+[当天 19:58 的跟帖](https://github.com/anthropics/claude-code/issues/120811#issuecomment-8119750862)怀疑多个进程同时刷新凭据时，写入 Mac 钥匙串出了问题。原帖缺少当时的写入记录。看到这条 401，还不能断定钥匙串出了错、有人改了登录，或账号被停用。
+
+## 都不到四小时，为什么还连不上？
+
+[官方重连说明](https://code.claude.com/docs/en/remote-control#resume-sessions-after-stopping-the-server)讲的是用 `Ctrl+C` 停下独立运行的 `claude remote-control`。当时同一目录里没有另一个这样的进程，启动时也没用 `--no-create-session-in-dir`，才符合这里的条件。约四小时从服务停止时算起。遇到鉴权失败直接退出，不能拿这段说明保证一定能恢复。
+
+1. **先保住没交出去的改动。** 在电脑上找到原工作目录。用了多个 Git 工作树，可以用 `git worktree list` 确认各自的位置，再去对应目录看 `git status` 和最近的提交。未提交的文件另存一份，先别清配置、删目录或重置分支。
+2. **看当前登录。** 在原来的终端用 [`claude auth status --text`](https://code.claude.com/docs/en/cli-reference) 看登录状态。如果提示已经失效，到 Claude Code 交互界面执行 `/login`，用原来的账号登录。检查结果留在本机。
+3. **回想当时怎么启动的。** 正常停掉的独立服务，想接回它原来服务的全部会话，在原目录运行 `claude remote-control`。加上 `--continue` 只接回启动时那一个。只想指定某一条，官方另有 `--session-id` 选项。打开后先核对最后一条消息和工作目录，再让它继续改文件。
+4. **原来在终端聊天中开的 `/remote-control`？** 回到原终端，用 `claude --resume` 选原对话，或用 `claude --continue` 续上最近那条。恢复后检查远程连接。若从桌面端或 VS Code 恢复，远程连接仍关闭，可以在那条对话里再运行 `/remote-control`。
+
+这位用户后来补充，约五个半小时后，他通过手动改动未公开说明的本地记录接回了旧会话。这个结果只适用于他的经历。正常重连后仍然只见新环境，保留旧目录，向[官方支持](https://support.claude.com/zh-CN/articles/9015913)说明故障时版本、启动方式、退出到重登相隔多久，以及本地文件是否还在。公开贴日志前去掉账号、路径、会话网址、环境标识和令牌。
+
+之前也有人遇到过[远程会话中途报 401](https://github.com/anthropics/claude-code/issues/90697)，还有一份报告写的是[网络中断后重启出现新环境](https://github.com/anthropics/claude-code/issues/114050)。结尾都是手机接不上旧会话，往前翻，退出前的第一条报错却不一样。
+
+## 登录过期后每条消息都报 401，2.1.354 修了什么？
 
 上午同一个终端还能聊，登录过期以后，发什么都回 401。碰到这种情况，先查出错的那份 Claude Code 更新到了哪个版本。
 
@@ -226,6 +257,7 @@ claude auth status --text
 
 对照[官方状态页](https://status.claude.com/)时，先查报错当时的记录，再看受影响的产品和操作。以下均为北京时间。
 
+- [12 月 27 日 18:40–19:30](claude-cloud-session-files.md) 是官方建议检查云端文件的时段，涉及 Claude Code 网页版和 Cowork。上面那位 Mac 用户在这次故障前就已提交了 Remote Control 报告。
 - [12 月 18 日 23:08–23:27](https://status.claude.com/incidents/2bh29nlrjdcv)，Mythos 5.2 和 Fable 5.2 错误率升高，涉及网页、API、Claude Code 和 Cowork。23:59 是发布恢复公告的时间。实际影响持续 19 分钟，公告没有把账号停用或网关认证列为原因。
 - [12 月 11 日 08:26–08:48](https://status.claude.com/incidents/ny2cxjf1b0hr)，恢复公告给出了 Mythos 5.2 和 Fable 5.2 的影响时段。最初的调查还提到 Opus 5.5 快速模式，恢复公告没有单独确认该模式的影响时段。
 - [12 月 7 日 15:16–16:09](https://status.claude.com/incidents/ghh37vs48662)，多个模型错误率升高，影响网页、API、Claude Code 和 Cowork。整整 53 分钟，重装本地客户端也修不好上游。
@@ -250,6 +282,6 @@ HTTP 状态码 / error.type / error.details.error_code
 
 ---
 
-[全部文章](../README.md)　·　2026-12-22 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-28 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**

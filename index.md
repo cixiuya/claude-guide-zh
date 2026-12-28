@@ -19,6 +19,10 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 12 月 28 日：[12 月 27 日晚用过 Claude Code 网页版或 Cowork，哪些文件要查？](docs/claude-cloud-session-files.html)
+- 12 月 28 日：[Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词](docs/appeal.html)
+- 12 月 28 日：[Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？](docs/claude-code-login.html)
+- 12 月 28 日：[Claude 的「帮助改进模型」变灰，点反馈还会把对话发出去吗？](docs/claude-feedback-privacy.html)
 - 12 月 27 日：[Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？](docs/claude-android-device-checks.html)
 - 12 月 27 日：[Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？](docs/claude-move-chat-to-project.html)
 - 12 月 27 日：[Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？](docs/claude-pro-refund-on-hold.html)
@@ -38,11 +42,9 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - 12 月 22 日：[用满 Claude 额度能降低封号风险吗？从 172 份问卷说起](docs/claude-ban-survey.html)
 - 12 月 22 日：[Claude Code 换到 Opus 5.6 就报 400，公司签的零留存还算数吗？](docs/opus-data-retention.html)
 - 12 月 22 日：[Claude Code 第一次发文件问了我，第二次怎么没问？](docs/claude-code-connector-files.html)
-- 12 月 22 日：[Claude Code 登录过期后，怎么发一句就报一次 401？](docs/claude-code-login.html)
 - 12 月 22 日：[iPhone 上用 Apple 登录 Claude 失败，官方确认什么时候恢复的？](docs/claude-apple-sign-in.html)
 - 12 月 21 日：[Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？](docs/google-play-kyc-refund.html)
 - 12 月 20 日：[我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？](docs/claude-personal-access-paused.html)
-- 12 月 20 日：[Claude 申诉页写着 12 月 28 日，那天就能解封吗？](docs/appeal.html)
 - 12 月 19 日：[Claude 提示地区受限，邮件里没写「may be」就没法解封？](docs/claude-region-appeal.html)
 - 12 月 19 日：[删掉 Claude 保存的密码，为什么它还能打开我的订单页？](docs/claude-saved-logins.html)
 - 12 月 19 日：[Claude Max 刚付完钱就被停用，等三小时真的会自动退款吗？](docs/payment.html)

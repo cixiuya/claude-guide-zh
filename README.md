@@ -6,33 +6,41 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-27 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-28 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 27 日更新
+## 12 月 28 日更新
 
-[**Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？**](docs/claude-android-device-checks.md)
+[**12 月 27 日晚用过 Claude Code 网页版或 Cowork，哪些文件要查？**](docs/claude-cloud-session-files.md)
 
-把两个旧版本的公开清单逐条比对，确实多出 49 条，其中 48 条是代码里的名称，1 条是锁屏复杂度权限。录屏检测权限在前一版已经出现。新表里的 224 和 265 统计口径不同，都不能当成手机实际上传的项数。
+昨晚 18:40 到 19:30 用过的云端会话，连后来写进去的文件也要看一眼。官方最后把检查起点提前了 14 分钟。发现文件缺失或损坏，换新会话继续，旧的别删，也别归档。
 
-[在网站看版本对照和复算过程 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)
+[在网站看官方时间线和文件核对步骤 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-cloud-session-files.html)
 
-[**Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？**](docs/claude-move-chat-to-project.md)
+[**Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词**](docs/appeal.md)
 
-经典项目里的聊天可以移出，移进新版项目后却成了线程，原件进入归档。看到「14 天」先看清楚要删的是哪一份，别靠删除项目来撤销移动。
+一位回帖人晒出恢复邮件，隔了一分钟，另一位贴出暂停通知。网页订阅要先查有没有取消，Google Play 用户可以先在安卓端登录，Apple 用户先查原订单。
 
-[在网站查找归档原件和项目副本 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-move-chat-to-project.html)
+[在网站对照两封邮件和原订单 →](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)
 
-[**Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？**](docs/claude-pro-refund-on-hold.md)
+[**Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？**](docs/claude-code-login.md)
 
-一位楼主说，客服只找到了 Console 账号。Pro 订阅和 API 充值能用同一个邮箱，连收据邮件的标题都可能一样。先看账单明细，再把对应订单补到原工单。
+一台 Mac 上的 Remote Control 报 401 后退出，约 80 分钟后重启，原来的工作目录还在，旧链接却连不上了。官方说的约四小时有前提。想接回全部会话，先看当初怎么启动的。
 
-[在网站对照两种账单和退款入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)
+[在网站按启动方式查旧会话 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)
 
-[**Claude 提醒我取消订阅，App Store 又买不了东西，原来的套餐还会续费吗？**](docs/claude-apple-billing-notice.md)
+[**Claude 的「帮助改进模型」变灰，点反馈还会把对话发出去吗？**](docs/claude-feedback-privacy.md)
 
-收到 Claude 账单提醒的 Ultra 用户后来买另一款服务失败了。按 Apple 的说明，即使新购买受限，有效订阅在付款方式可用的情况下仍会续期。想知道下个月会不会扣，得回到 Claude 那条订阅看。
+有人在隐私设置里看到「此账号不可用」，另一个人发反馈时也碰到了这句话。给聊天回复点踩并提交反馈会附上整段对话，Claude Code 里的会话评分还要看有没有同意下一步分享。
 
-[在网站看楼主追更和续费核对方法 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-billing-notice.html)
+[在网站核对不同反馈入口会发送什么 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-feedback-privacy.html)
+
+往期 · 12 月 27 日：Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？（[仓库文档](docs/claude-android-device-checks.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)）。
+
+往期 · 12 月 27 日：Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？（[仓库文档](docs/claude-move-chat-to-project.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-move-chat-to-project.html)）。
+
+往期 · 12 月 27 日：Claude Pro 扣了钱，客服只查到同邮箱的 API 账号，怎么找回这笔订单？（[仓库文档](docs/claude-pro-refund-on-hold.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)）。
+
+往期 · 12 月 27 日：Claude 提醒我取消订阅，App Store 又买不了东西，原来的套餐还会续费吗？（[仓库文档](docs/claude-apple-billing-notice.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-billing-notice.html)）。
 
 往期 · 12 月 26 日：Claude 双倍额度用多了会封号？同一位楼主先晒用量，后贴申诉回执（[仓库文档](docs/claude-holiday-limits.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-holiday-limits.html)）。
 
@@ -64,15 +72,11 @@
 
 往期 · 12 月 22 日：Claude Code 第一次发文件问了我，第二次怎么没问？（[仓库文档](docs/claude-code-connector-files.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-connector-files.html)）。
 
-往期 · 12 月 22 日：Claude Code 登录过期后，怎么发一句就报一次 401？（[仓库文档](docs/claude-code-login.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)）。
-
 往期 · 12 月 22 日：iPhone 上用 Apple 登录 Claude 失败，官方确认什么时候恢复的？（[仓库文档](docs/claude-apple-sign-in.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-apple-sign-in.html)）。
 
 往期 · 12 月 21 日：Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？（[仓库文档](docs/google-play-kyc-refund.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)）。
 
 往期 · 12 月 20 日：我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？（[仓库文档](docs/claude-personal-access-paused.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-personal-access-paused.html)）。
-
-往期 · 12 月 20 日：Claude 申诉页写着 12 月 28 日，那天就能解封吗？（[仓库文档](docs/appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)）。
 
 往期 · 12 月 19 日：Claude 提示地区受限，邮件里没写「may be」就没法解封？（[仓库文档](docs/claude-region-appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-region-appeal.html)）。
 
@@ -94,7 +98,7 @@
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 27 日的安卓清单、聊天归档、Pro 账单和 Apple 续费](#12-月-27-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 28 日的云端文件、解封查账、远程 401 与反馈隐私](#12-月-28-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -103,7 +107,7 @@
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：安卓版本核查、项目中的聊天、同邮箱账单与 Apple 续费 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：云端故障、解封后查账、远程重连与隐私开关 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 

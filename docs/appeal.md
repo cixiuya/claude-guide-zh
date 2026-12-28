@@ -1,11 +1,37 @@
 ---
-title: "Claude 申诉页写着 12 月 28 日，那天就能解封吗？"
-description: "对照两位 Claude 用户的申诉进度、回执和恢复邮件，读懂预计回信时间。附解封后的订阅核对、再次停用申诉和英文模板。"
+title: "Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词"
+description: "对照 LINUX DO 同帖两封不同账号的通知，分清恢复访问、套餐取消和退款。附网页、Google Play 与 Apple 订单核对、申诉进度及英文模板。"
 ---
 
-# Claude 申诉页写着 12 月 28 日，那天就能解封吗？
+# Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词
 
-**2026 年 12 月 20 日核查 · 适用于 Claude 个人账号的停用申诉，以及 Pro、Max、Ultra 用户恢复访问后的订阅核对。**
+**2026 年 12 月 28 日核查 · 适用于 Claude 个人账号停用申诉，以及 Pro、Max、Ultra 恢复访问后的订阅核对。**
+
+收到 `We’ve restored your access to Claude`，点进去却还是 Free，原来那个月的钱就白交了？先别再付一笔。12 月 27 日，LINUX DO 有人贴出一封[恢复访问的邮件](https://linux.do/t/topic/3437850#post_15)。说到订阅那一段，网页用户要看 **if**（如果），应用商店用户要看 **may**（有可能）。
+
+邮件里，团队说复核后认为自己判断有误，已恢复这位用户的访问权限。截图里没有订单，也没有恢复后的套餐页面。查订阅时，先看钱交给了谁。
+
+| 当初在哪儿付的钱 | 这封邮件怎么说 | 再付款前做什么 |
+| --- | --- | --- |
+| Claude 网页 | **如果**暂停期间付费套餐被取消，想继续用付费版就要重新订阅。 | 先按[官方账单问答](https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs)核对登录账号和最近一次付款。在账单页看原套餐是否还有效、哪天到期，别单凭收到邮件就认定已取消。 |
+| Google Play | 在安卓设备上打开 Claude 并登录，套餐**可能**回来。 | 用购买时的 Google 账号查 [Play 订阅](https://support.google.com/googleplay/answer/7018481?hl=zh-Hans)，再打开安卓 App，登录当时购买套餐的 Claude 账号，看看付费权益有没有回来。 |
+| Apple | 套餐**可能**自行恢复。 | 在 iPhone 上打开[设置 → 自己的名字 → 订阅](https://support.apple.com/zh-cn/118428)，查 Claude 是仍会续费，还是已经显示到期日。 |
+
+商店显示这一期还有效，Claude 却让你重新买，先把原购买渠道、付款日期、到期日和当前套餐一起发给[官方支持](https://support.claude.com/zh-CN/articles/9015913)，问清剩余时间怎么处理。邮件没承诺自动补天数或退款。下面有[可以直接改的英文查账模板](#能进账号了去哪里查原来的会员)。
+
+## 刚解封，一分钟后又被封了？
+
+把[原帖](https://linux.do/t/topic/3437850)往下翻，两张截图只隔了一楼。下面是北京时间的**发帖时间**，邮件什么时候到的，图里看不出来。
+
+- **12 月 27 日 14:41**，楼主说 25 日下午从 Max 升到 Ultra，午夜发现账号暂停，发帖时刚提交申诉。后面的恢复邮件来自回帖人，不能用来给楼主算等待时间。
+- **15:25**，[第 15 楼](https://linux.do/t/topic/3437850#post_15)说自己也遇到了停用，猜测与领取平台赠金有关。看完他贴的整封邮件，才知道这次复核后已经恢复访问。他还在[第 27 楼](https://linux.do/t/topic/3437850?page=2#post_27)提醒大家看图。
+- **15:26**，[第 17 楼](https://linux.do/t/topic/3437850#post_17)是另一位用户。他说自己用苹果礼品卡付款，贴的邮件写的是 `on hold`，仍能登录申请复核和导出数据。他在[第 10 楼](https://linux.do/t/topic/3437850#post_10)提到双倍用量，邮件里却没给出具体用量。
+
+暂停邮件里的 `a high volume of signals` 说的是系统检测到大量信号，信里没列出信号明细，也没写用了多少 token 就会停用。对照[使用政策](https://www.anthropic.com/legal/aup)，单靠这几楼，没法把升级、领赠金、礼品卡或双倍用量中的任何一项定为触发原因。
+
+[12 月 19 日另一位用户](https://linux.do/t/topic/3388561)已经贴过同样的暂停措辞。[11 月 27 日的恢复邮件](https://www.v2ex.com/t/1260308)也已经按三种购买渠道写了这些条件。这次能核对的是两位回帖人分别收到了什么通知，没有证据表明 27 日改了规则。
+
+## 申诉页写着 12 月 28 日，那天就能解封吗？
 
 12 月 19 日，LINUX DO 上有人晒出了解封通知。同帖[七楼的进度图](https://linux.do/t/topic/3390496#post_7)一边写着「下一个就轮到你」，一边又写着 12 月 28 日。楼主说自己只等了两个小时，怎么会差这么多？
 
@@ -24,7 +50,7 @@ description: "对照两位 Claude 用户的申诉进度、回执和恢复邮件�
 
 后两封邮件相隔 **2 小时 25 分钟**。这是收件箱里两个时间的差，截图没标时区，也没显示他哪一分钟重新用上了 Claude。
 
-[三楼](https://linux.do/t/topic/3390496#post_3)说还没收到回复，随后在[七楼](https://linux.do/t/topic/3390496#post_7)贴出了自己的地区限制通知和进度页。图上打了绿勾的是 `Request received`，页面显示 12 月 18 日提交。第二步显示 `You’re next in line for review`。第三步才有 `Estimated by Monday, Dec 28`。发图时，他还在等结果。楼主那封恢复通知说的是另一个账号。
+[三楼](https://linux.do/t/topic/3390496#post_3)说还没收到回复，随后在[七楼](https://linux.do/t/topic/3390496#post_7)贴出了自己的地区限制通知和进度页。图上打了绿勾的是 `Request received`，页面显示 12 月 18 日提交。第二步显示 `You’re next in line for review`。第三步才有 `Estimated by Monday, Dec 28`。发图时，他还在等结果。楼主那封恢复通知说的是另一个账号。截至 12 月 28 日上午，查看[原帖后续](https://linux.do/t/topic/3390496?page=2)，还没看到七楼本人贴出最终复核结果。
 
 [四楼](https://linux.do/t/topic/3390496#post_4)根据两个账号的经历说通常要等两到八小时，[十三楼](https://linux.do/t/topic/3390496#post_13)又补充说也有人等了几天。[官方申诉说明](https://support.claude.com/zh-CN/articles/8241253)提醒回复可能比平时慢，没有给出八小时的分界线。等到晚上还没信，可以回原页面查状态，超过八小时也不能据此断定申诉被拒。
 
@@ -146,6 +172,6 @@ Could you review this second restriction in light of the earlier decision?
 
 ---
 
-[全部文章](../README.md)　·　2026-12-20 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
+[全部文章](../README.md)　·　2026-12-28 更新　·　以下两个入口均前往同一个非官方 Telegram 群。
 
 **[Claude 账号购买](https://t.me/+KQzKhDI0DC1iMDFl)**　·　**[技术交流群](https://t.me/+KQzKhDI0DC1iMDFl)**
