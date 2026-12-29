@@ -1,11 +1,36 @@
 ---
-title: "Claude 提示地区受限，邮件里没写「may be」就没法解封？"
-description: "对照 LINUX DO 楼主贴出的两封邮件，分清账号暂时受限、申诉被驳回和退款被拒。附 Claude 地区政策、复核入口和 Apple 订阅处理办法。"
+title: "IP 检测打了 98 分，Claude Pro 也付了钱，怎么还收到地区暂停邮件？"
+description: "核对 LINUX DO 同一位楼主的第三方 IP 评分、Claude 网页发票和地区暂停通知。用 Apple Pay 付款后，怎么确认该找 Claude 还是 Apple？"
 ---
 
-# Claude 提示地区受限，邮件里没写「may be」就没法解封？
+# IP 检测打了 98 分，Claude Pro 也付了钱，怎么还收到地区暂停邮件？
 
-**2026 年 12 月 19 日核查 · 适用于收到 Supported Countries Policy 通知的 Claude 个人用户，包括用个人订阅登录 Claude Code 的人。**
+**2026 年 12 月 29 日核查 · 适用于收到 Supported Countries Policy 通知的 Claude 个人用户，包括用个人订阅登录 Claude Code 的人。发帖时间均为北京时间。**
+
+一张图写着 98 分，另一张图写着 20 美元已付。12 月 28 日傍晚，[同一位楼主在第 14 楼](https://linux.do/t/topic/3439644#post_14)又贴了一张图。这回是 Claude 的邮件，说账号可能违反支持地区政策，访问已暂停。
+
+**98 分是谁打的？** 回头看[首帖的两张图](https://linux.do/t/topic/3439644)，检测页底部是 `ip.net.coffee`。这家网站给一个 IP 标了美国纽约，给出的「Claude AI 信任评分」也是它自己算的。图里既没有 Anthropic 对这个账号的判断，也看不出楼主使用服务时人在哪里。
+
+## 从付款到暂停，真的不到一天吗？
+
+- **12 月 27 日 22:05。** 楼主发帖说，前一天在网页注册时见过身份验证提示，当天在网页用 Apple Pay 买了 Pro。账单图上能看见 `claude.ai`、Pro 月付、12 月 27 日的 20 美元发票和 `Paid`。当时页面显示下次续费是 2027 年 1 月 27 日。付款方式来自他的描述。
+- **12 月 28 日 18:38。** 第 14 楼的邮件写了 `may be in violation of our Supported Countries Policy` 和 `on hold`，也留了复核和导出入口。两次发帖相隔 20 小时 33 分钟。付款和收信的精确时刻没有给全，没法拿这个间隔算账号用了多久。
+- **20:09 和 20:11。** [第 19 楼](https://linux.do/t/topic/3439644#post_19)说后来在命令行里用，[第 20 楼](https://linux.do/t/topic/3439644#post_20)说支付时没弹验证。前面提到的验证发生在注册环节。到[后续讨论](https://linux.do/t/topic/3439644?page=2)，还没看到楼主贴出最终复核决定或退款结果。
+
+[第 16 楼](https://linux.do/t/topic/3439644#post_16)猜是时区和手机卡的缘故。邮件里没有这两项。按 [Anthropic 支持地区政策](https://www.anthropic.com/legal/supported-regions)，个人实际在哪里使用服务很重要。[身份验证说明](https://support.claude.com/zh-CN/articles/14328960)也写到，使用某些功能时才可能出现验证。付得了款、这次没弹窗，都不能替你确认地区资格。
+
+如果实际使用地在支持范围内，认为判断有误，按邮件或[官方申诉说明](https://support.claude.com/zh-CN/articles/8241253)提交复核。把使用日期、当时所在地区、有无出差或搬迁写清楚。那张 98 分的截图替代不了这段经过。
+
+## 都用 Apple Pay 了，怎么在苹果订阅里找不到？
+
+先看谁开的发票。按 [Claude 个人订阅开票说明](https://support.claude.com/en/articles/16607638)，通过 iOS 或 Android 应用商店订阅，由商店出收据。楼主手里的图能在 Claude 网页账单中看到这笔已付发票，和他说的网页购买相符。**用 iPhone 在网页结账，也可能该找 Claude。**
+
+- **能在 Claude 账单找到这笔月费。** 从「设置 → 账单」核对续费状态。想停下期扣款，按[取消订阅说明](https://support.claude.com/zh-CN/articles/8325617)至少提前 24 小时操作。只剩暂停页、进不去账单，走[官方支持](https://support.claude.com/zh-CN/articles/9015913)，请对方确认这笔订单是否仍会续费。
+- **手里只有 Apple 的扣款提醒。** 去 [Apple 购买记录](https://support.apple.com/zh-cn/118212)按金额找，核对日期、项目和收据。确实是 App Store 的订阅，再去 [Apple 订阅列表](https://support.apple.com/zh-cn/118428)处理。[Apple 钱包的说明](https://support.apple.com/zh-cn/118261)特意提醒，撤销付款授权不会取消商家的订阅。
+
+要追已经扣的那笔钱，接着看[停用后查退款](claude-pro-refund-on-hold.md)。下面是另一个地区受限的账号，楼主把复核结果也贴了出来。
+
+## 地区邮件里少了 may be，就没有申诉机会吗？
 
 12 月 17 日，[LINUX DO 一位楼主](https://linux.do/t/topic/3376431)贴出 Claude 的停用邮件，问怎么申诉。有人在[四楼](https://linux.do/t/topic/3376431#post_4)和[七楼](https://linux.do/t/topic/3376431#post_7)说，邮件里有没有 `may be`，能看出解封的希望有多大。楼主到了[第 88 楼](https://linux.do/t/topic/3376431?page=5#post_88)还在惦记这两个词。
 

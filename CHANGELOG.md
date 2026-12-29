@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-29
+
+- 新增 [Claude Desktop 设备检查](docs/claude-desktop-device-check.md)，对照测试关闭的回应、旧版离线报告和两套新版安装包，核查「上传 136 项」的说法。
+- 补订 [地区暂停与申诉](docs/claude-region-appeal.md)，核对第 14 楼的暂停邮件及第 19、20 楼的补充，区分 IP 评分、验证和订阅渠道。
+- 补订 [假日双倍额度](docs/claude-holiday-limits.md)，按两次重置分段复算周用量，列出项目对话的核对位置，另查周限额和月度花费提示同时出现的个案。
+- 补订 [停用后的订阅退款](docs/claude-pro-refund-on-hold.md)，对照两笔 20 美元的不同回信，补入苹果商店显示订阅成功、Claude 仍为 Free 的追更。
+
 ## 2026-12-28
 
 - 新增 [Claude 云端会话文件核对](docs/claude-cloud-session-files.md)，按 12 月 27 日最终事故公告校正检查时段，分开核对 Cowork 文档、代码分支和另一位用户的上传 429。
