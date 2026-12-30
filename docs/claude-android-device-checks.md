@@ -1,17 +1,44 @@
 ---
-title: "Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？"
-description: "复算 Claude Android 两版公开清单的差集，区分锁屏复杂度权限、录屏状态和设备型号。再核对 1.261224.19 的两套计数，说明这些记录能证明到哪一步。"
+title: "Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？"
+description: "对照 Anthropic 手机端答复、Google Play 更新说明和 ClaudeWilson 新报告，复算两版 Android 样本的 265 条记录，区分测试停用、数据删除与客户端更新。"
 ---
 
-# Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？
+# Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？
 
-**2026 年 12 月 27 日核查 · 适用于 Claude Android。本文只核对公开文件，不涉及网页版、iOS、Desktop 或 Claude Code。时间为北京时间。**
+**2026 年 12 月 30 日核查 · 适用于 Claude 安卓版。本文核对官方说明和第三方公开材料，未运行第三方项目。时间为北京时间。**
 
-12 月 26 日晚，ClaudeWilson 作者在 [LINUX DO 第 32 楼](https://linux.do/t/topic/3338953?page=2#post_32)说又核对了新版客户端。翻开这次公开的表，同一个 Claude 安卓版 `1.261224.19`，一处写着 224，另一处是 265。那前阵子传的「新增 49 项」又是怎么算的？
+12 月 29 日 15:09，[LINUX DO 有人贴出手机端的答复](https://linux.do/t/topic/3449241)。打开 [Google Play 上的 Claude](https://play.google.com/store/apps/details?id=com.anthropic.claude)，更新日期也写着 12 月 29 日。那我装完这次更新，设备检查的代码就删干净了吗？
 
-**12 月 13 日写这篇核查时，还缺能逐条比对的清单。这次在两份历史文件里对上了 49 条差异。** 多出来的是 48 条代码名称记录和 1 条权限声明。有人把它说成「手机多查了 49 样东西，还全发回去了」，但目前没有相应的运行记录和抓包，实际读取和上传了哪些都还不知道。
+**单凭这个日期还看不出来。** [Anthropic 的原文](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)说，手机端类似测试已关闭，相关采集已经停止，数据正在删除。至于手机里的代码，公司说会在后续更新中移除，没写安卓对应的版本号。商店这次也只写了修复问题、改善体验。
+
+## 手机端这次确认了什么？
+
+翻到[帮助中心关于手机的问答](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)，看 [LINUX DO 帖子引用的那段截图](https://cdn3.ldstatic.com/original/4X/b/b/0/bb08022d3a11f720bcf461fd7c9cc2e3319abf21.jpeg)就能对上。官方单独提到了 Android 和 iOS 应用里有类似测试的代码。这里仅核对安卓，下面这几组数都不能拿去套 iPhone。
+
+- **测试关了，手机没更新，怎么办？** 官方说这项测试已经不再采集，无需先做什么才能叫停它。有更新时，从 Google Play 安装即可。停掉这次测试也不等于其他诊断和运行日志全部停止。
+- **网上说的「不到 10%」包括手机吗？** 这个比例和 12 月 15 日至 27 日的日期，原文写在 [Claude Desktop 的测试范围](claude-desktop-device-check.md)里。手机那一段没给覆盖比例、起止日期或逐项采集清单。
+- **以前说的 49 项都上传过吗？** 官方没有这样说。能把 49 算出来的两份文件，记的是程序里找得到哪些名称和声明。即便现在知道手机端有过类似测试，也没法倒推出某一台手机发过这 49 项。
+
+## 12 月 29 日的报告，怎么用的还是前几天的安装包？
+
+12 月 29 日 18:49，ClaudeWilson 作者[提交了一份新报告](https://github.com/dontflashatnight/ClaudeWilson/commit/eb70477d7d8b5cb7cc8f91ebe7a99660bc7dea93)。先看[样本表](https://github.com/dontflashatnight/ClaudeWilson/blob/eb70477d7d8b5cb7cc8f91ebe7a99660bc7dea93/docs/ANTHROPIC-CROSS-PLATFORM-FORENSIC-AUDIT-2026.md#L68-L79)，再去翻两份早已公开的记录。报告里的两个安卓安装包，在商店标出的更新日期之前就有了。
+
+| Claude 安卓版本 | 文件里记的采样时间（北京时间） | 主安装包 SHA-256 前 12 位 | 清单去重后 |
+| --- | --- | --- | ---: |
+| [1.261224.19](https://github.com/dontflashatnight/ClaudeWilson/blob/addbe721835a724d4a36fc996a3b82bc905aa3c1/tools/target_watch/baselines/claude/latest.json#L4-L15) | 12 月 26 日 15:57 | `053660253275` | [265 条](https://github.com/dontflashatnight/ClaudeWilson/blob/addbe721835a724d4a36fc996a3b82bc905aa3c1/tools/target_watch/baselines/claude/latest.json#L461-L727) |
+| [1.261225.19](https://github.com/dontflashatnight/ClaudeWilson/blob/4918933adeb711fb1d9cf9b2eebd7f04d677581d/tools/target_watch/baselines/claude/latest.json#L4-L15) | 12 月 27 日 18:34 | `93dc21c5c5c0` | [265 条](https://github.com/dontflashatnight/ClaudeWilson/blob/4918933adeb711fb1d9cf9b2eebd7f04d677581d/tools/target_watch/baselines/claude/latest.json#L460-L726) |
+
+我核对了两份记录的包名，都是 `com.anthropic.claude`。每份记录里主安装包和 arm64 分包的完整哈希，都能和报告对应行对上。表里只截了主包前 12 位，方便查找。采样时间取自文件里的 `captured_at`，不能拿来当商店推送时间。
+
+再把两份文件末尾的 `signals` 按完整字符串去重，前后各比一遍。**总数相同，名字也完全一样。新增 0 条，移除 0 条。** 比如录屏状态和锁屏复杂度相关的两条权限声明，两版都有。
+
+那程序就没改过吗？两个版本的主包哈希已经不同。作者在[报告第 4.5 节](https://github.com/dontflashatnight/ClaudeWilson/blob/eb70477d7d8b5cb7cc8f91ebe7a99660bc7dea93/docs/ANTHROPIC-CROSS-PLATFORM-FORENSIC-AUDIT-2026.md#L254-L260)还提到，后一版多了一处与设备证书链校验有关的开关。这个开关名在两份 `signals` 里都找不到。可见，这张表没有列出程序里的每一处变化。开关是作者分析代码时发现的，不能据此说某个账号用过它，或把它认作官方说的那项测试。
+
+我能独立复算的是两份公开文件的差异。**新报告和旧清单来自同一项目，算一个来源。** 也没有证据说明上面任一版本就是 12 月 29 日商店推送的版本。
 
 ## 49 是两份清单的差，里面连字段名都算
+
+**12 月 13 日写这篇核查时，还缺能逐条比对的清单。后来在两份历史文件里对上了 49 条差异。** 多出来的是 48 条代码名称记录和 1 条权限声明。有人把它说成「手机多查了 49 样东西，还全发回去了」，但目前没有相应的运行记录和抓包，实际读取和上传了哪些都还不知道。
 
 我取了 ClaudeWilson 在两次提交里保存的同一个文件，核对包名都是 `com.anthropic.claude`。只看文件末尾的 `signals` 数组。按完整字符串去重，再查新版有、旧版没有的条目，反过来也查一次。同一个名字在文件上半部分再出现，不重复算。
 
@@ -29,7 +56,7 @@ description: "复算 Claude Android 两版公开清单的差集，区分锁屏�
 
 ## 同一个新版本，224 和 265 各数了什么？
 
-北京时间 12 月 26 日 20:01，第三方项目发布 [v1.1.0](https://github.com/dontflashatnight/ClaudeWilson/releases/tag/v1.1.0)。20:24，作者在论坛跟进。**这是第三方发布材料的时间。** [Google Play](https://play.google.com/store/apps/details?id=com.anthropic.claude)也显示 12 月 26 日更新，但更新说明只提到修复问题和改善体验，无法用它给具体检测功能定上线日期。
+北京时间 12 月 26 日 20:01，第三方项目发布 [v1.1.0](https://github.com/dontflashatnight/ClaudeWilson/releases/tag/v1.1.0)。20:24，作者在 [LINUX DO 第 32 楼](https://linux.do/t/topic/3338953?page=2#post_32)跟进。同一个 Claude 安卓版 `1.261224.19`，在项目里能查到两个数。**这是第三方发布材料的时间。** 12 月 27 日核查时，[Google Play](https://play.google.com/store/apps/details?id=com.anthropic.claude)显示的是 12 月 26 日更新，但更新说明只提到修复问题和改善体验，无法用它给具体检测功能定上线日期。
 
 | 在哪儿看到的数 | 这次实际数的是什么 |
 | --- | --- |
@@ -46,7 +73,7 @@ description: "复算 Claude Android 两版公开清单的差集，区分锁屏�
 
 1. **12 月中旬的说法。** [12 月 13 日的汇总帖](https://github.com/Link2theWorld/Myntra/issues/121)收录了多条 X 转述。此前手册引用过[传播帖](https://x.com/nic0203/status/2131912909072802176)和 [Mashiro 的分析](https://x.com/Mashiro_0619/status/2131827677065789722)，记录的权限数是 67 到 69。本次没能重新打开这两条 X 正文，无法核对双方用的安装包和统计方法。本文的 **68 到 69** 只指上面两份文件中的权限名称数。
 2. **ClaudeWilson 的材料。** [项目说明帖](https://linux.do/t/topic/3338953)、作者追更和仓库文件合算一个来源。[相关 X 原帖](https://x.com/2WalterW/status/2131674228193996935)及更正本次也未能核实。本文只重算公开数据，没有运行该项目、独立拆包或抓取新版流量。
-3. **更早版本的实测。** [B1anYu 团队的独立审计](https://github.com/B1anYu/claude-telemetry-audit)在 `1.260930.20` 做了真机和模拟器抓包，报告在发往第三方反欺诈服务 Sift 的请求中看到了 Android ID、网卡地址、设备型号和运营商信息。它能说明部分遥测早就存在，不能替 12 月这两版作证。
+3. **更早版本的实测。** [B1anYu 团队的独立审计](https://github.com/B1anYu/claude-telemetry-audit)在 `1.260930.20` 做了真机和模拟器抓包，报告在发往第三方反欺诈服务 Sift 的请求中看到了 Android ID、网卡地址、设备型号和运营商信息。它能说明部分遥测早就存在，不能证明 12 月的几个版本也发了同样的信息。
 
 ## 哪些说法容易被传偏？
 
@@ -60,6 +87,8 @@ description: "复算 Claude Android 两版公开清单的差集，区分锁屏�
 
 ## 如果这影响你要不要用
 
-先核对自己手机里的版本号。担心这类遥测，可以暂不使用安卓客户端，不必为了这张表去安装来源不明的旧包。收到账号限制时，把提示原文、日期和版本留好，按[官方复核与数据导出说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)处理。
+打开 Google Play，点头像 → 管理应用和设备 → 有可用更新 → 查看详情，找到 Claude，按[商店的更新步骤](https://support.google.com/googleplay/answer/113412?hl=zh-Hans)操作。开了自动更新的，也可以先查手机上实际装的版本，不必为了一张旧表去找来路不明的安装包。
+
+想问自己这段时间的数据，按[隐私政策第 4 节](https://www.anthropic.com/legal/privacy)私下说明安卓版本、使用日期和当时看到的提示，询问有没有与自己关联的测试记录、收过哪些信息、是否还在保留。如果另有账号暂停通知，保留原文，按[官方复核与数据导出说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)处理。现有资料没有把某一次停用和这个测试联系起来。
 
 [停用后怎么备份聊天](claude-data-export.md) · [返回手册](../README.md)

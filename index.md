@@ -19,7 +19,9 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
-- 12 月 29 日：[Claude Desktop 的设备检查关了，为什么电脑里还有这个文件？](docs/claude-desktop-device-check.html)
+- 12 月 30 日：[收到 Claude 设备检查邮件，我就在那不到 10% 里吗？](docs/claude-desktop-device-check.html)
+- 12 月 30 日：[Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？](docs/claude-android-device-checks.html)
+- 12 月 30 日：[没买过 Claude Pro，怎么也要扫码验证身份？](docs/claude-subscription-identity.html)
 - 12 月 29 日：[IP 检测打了 98 分，Claude Pro 也付了钱，怎么还收到地区暂停邮件？](docs/claude-region-appeal.html)
 - 12 月 29 日：[Claude 双倍额度缩水了？把开项目之前和之后的周用量分开算](docs/claude-holiday-limits.html)
 - 12 月 29 日：[Claude 停用后，卡上退回 20 美元，怎么知道是谁退的？](docs/claude-pro-refund-on-hold.html)
@@ -27,14 +29,12 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - 12 月 28 日：[Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词](docs/appeal.html)
 - 12 月 28 日：[Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？](docs/claude-code-login.html)
 - 12 月 28 日：[Claude 的「帮助改进模型」变灰，点反馈还会把对话发出去吗？](docs/claude-feedback-privacy.html)
-- 12 月 27 日：[Claude 安卓版的「49 项」怎么算出来的？为什么新表又写着 224 和 265？](docs/claude-android-device-checks.html)
 - 12 月 27 日：[Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？](docs/claude-move-chat-to-project.html)
 - 12 月 27 日：[Claude 提醒我取消订阅，App Store 又买不了东西，原来的套餐还会续费吗？](docs/claude-apple-billing-notice.html)
 - 12 月 26 日：[Claude 停用了，下载过 Memory，论文和聊天记录也在里面吗？](docs/claude-data-export.html)
 - 12 月 25 日：[项目在 D 盘，Claude 怎么提到了 C 盘下载目录里的照片？](docs/claude-code-file-access.html)
 - 12 月 25 日：[Claude 桌面版循环验证，必须退回旧版才能打开吗？](docs/claude-desktop-verification-loop.html)
 - 12 月 24 日：[iPhone 升级 Claude Max 扣了余额，怎么还显示 Pro？](docs/claude-ios-max-upgrade.html)
-- 12 月 24 日：[Claude Pro 续费又让验证，上个月不是过了「门户」吗？](docs/claude-subscription-identity.html)
 - 12 月 24 日：[Claude 邮件点开显示「已验证」，12 月 31 日后银行还会让我确认吗？](docs/claude-payment-verification.html)
 - 12 月 24 日：[Claude 拼车被扣 300 元押金，微信付的钱该找谁退？](docs/claude-code-shared-account.html)
 - 12 月 23 日：[网传 70 个 Claude 账号申诉后都没解封，我还要申诉吗？](docs/claude-appeal-statistics.html)

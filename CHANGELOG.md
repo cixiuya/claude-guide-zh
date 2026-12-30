@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-30
+
+- 补订 [Claude Desktop 设备检查](docs/claude-desktop-device-check.md)，对照通知邮件和 Anthropic 的公告，补上测试范围、实际收集的信息、删除例外及三个渠道的版本号。
+- 补订 [Claude 安卓版设备检测](docs/claude-android-device-checks.md)，核对手机端停测与移除代码的区别，用 ClaudeWilson 12 月 29 日的报告比对两份历史文件，保留 49 条差异的复算。
+- 补订 [Claude 身份验证](docs/claude-subscription-identity.md)，按楼主第 4 至 6 楼更正厘清新旧账号顺序，对照 Persona 换设备说明及 Pro 续费提示。
+
 ## 2026-12-29
 
 - 新增 [Claude Desktop 设备检查](docs/claude-desktop-device-check.md)，对照测试关闭的回应、旧版离线报告和两套新版安装包，核查「上传 136 项」的说法。

@@ -1,15 +1,50 @@
 ---
-title: "Claude Desktop 的设备检查关了，为什么电脑里还有这个文件？"
-description: "核对 Anthropic 员工的回应、旧版 Windows 测试记录和 12 月 28 日两套新版安装包。解释 136 个字段从哪来，怎么看自己的版本，怎么查账号是否受影响。"
+title: "收到 Claude 设备检查邮件，我就在那不到 10% 里吗？"
+description: "核对 Anthropic 设备检查通知和帮助中心说明。12 月 15 日至 27 日哪些桌面账号可能参加测试，官方确认收了什么，Stable、Latest 和 Staggered 各看哪个版本？"
 ---
 
-# Claude Desktop 的设备检查关了，为什么电脑里还有这个文件？
+# 收到 Claude 设备检查邮件，我就在那不到 10% 里吗？
 
-**2026 年 12 月 29 日核查 · 适用于使用 Claude Desktop 的个人和团队。文中时间均为北京时间。**
+**2026 年 12 月 30 日核查 · 适用于使用 Claude Desktop 的个人用户及团队管理员。发帖时间为北京时间，测试日期沿用官方原文。**
 
-12 月 28 日凌晨，Anthropic 的 Addy Osmani 说，Claude Desktop 在部分账号上做过设备检查测试，已经关了。当天还有人打开 `20.3155.1` 的安装包，里面的 `umber-finch.bin` 明明还在。
+12 月 29 日 09:57，[LINUX DO 一位楼主](https://linux.do/t/topic/3447163)贴出一封 Claude 的设备检查通知。开头说 Team 和 Enterprise 账号没参加测试，快到落款时又专门解释了一遍。既然没参加，怎么还会收到这封信？
 
-**这两件事能同时成立。** 关掉测试，旧安装包里的文件不会跟着消失。换个方向看，今天更新完找不到文件，也回答不了上周你的账号有没有参加测试。
+**收到通知，不能说明你的电脑接受过检查。** 信末说，即使测试没在这两类账号上运行，也要把情况直接告诉收件人。楼主贴了英文和[中文截图](https://cdn3.ldstatic.com/original/4X/f/1/4/f145dcb6e8047bbd752679bd5ee71dcd33e82046.jpeg)，两份讲的是同一件事。帖子没说明楼主用的具体套餐，发帖时间也不能当成收信时间。
+
+## 那个「不到 10%」到底怎么算？
+
+[Anthropic 的说明](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)给了分母。看的是 **12 月 15 日至 27 日用过 Claude Desktop 的 Free、Pro、Max 和 Ultra 账号**。官方说，其中不到 10% 参加了测试。原文没给起止时刻、各档比例或个人查询名单。
+
+| 你当时怎么用 | 按官方说明，能判断到哪一步 |
+| --- | --- |
+| 公司电脑上只登录 Team 或 Enterprise | 这两类账号没参加这次桌面测试 |
+| 下班后在同一台电脑上登录自己的 Pro | 这个 Pro 账号有可能参加，哪怕电脑归公司管 |
+| 只在终端跑 Claude Code | 这次桌面测试没有在终端版 Claude Code 上运行。若还开过桌面版，单独看桌面版登录的账号 |
+| 用的是 API 账号、Claude for Government 或官方所说的第三方部署 | 官方把这些情况列在这次测试范围之外 |
+
+还有人靠搜文件判断自己有没有中招。官方在[问答最后一项](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)解释，应用向服务器询问能不能检查时，就会先创建一个带有 Umber Finch 名称的文件。那一步还没采集数据。**问答没写文件后缀。** 下文提到的安装包文件 `umber-finch.bin`，和用户目录里的 `umber-finch.json`，也别当成同一份记录。
+
+## 官方承认收了什么，数据删了吗？
+
+按[这次测试的采集说明](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)，不同设备上收的内容有差别。其中有三处值得单独看。
+
+- **设备标识怎么处理？** 官方列了机器标识、硬件序列号和安全芯片的公钥。按其说法，这些标识一般在电脑上先做哈希处理再发出。应用自己创建的一把公钥是例外，官方只确认在存储前做了哈希。不能把这两种处理时间混在一起。
+- **网络和电脑设置呢？** 官方确认收过连接类型、是否在用 VPN 或代理、时区、语言和国家设置，也包括硬件型号、系统版本、磁盘加密和杀毒软件状态、是否远程访问、是否由单位或学校管理，以及某些工具是否存在。
+- **输入过的字呢？** Anthropic 说这次检查没读聊天、文档和键入内容，也不能控制电脑。公司同时承认，代码能接触的信息范围超过测试实际需要。有能力访问和实际收集之间还差一步。
+
+[删除数据的答复](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)用的是进行时。公司说正在删除这次测试收集的数据，法律要求保留的少数情况除外，用户无需另行申请。更新到下表对应的版本能移除电脑上已停用的代码，不能用来确认服务器上的删除进度。
+
+## 怎么看自己装的版本？
+
+先看渠道再对版本号。下面三行来自[官方版本问答](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)，列的是移除这次测试代码的版本。
+
+| 更新渠道 | 官方列出的版本 |
+| --- | --- |
+| Stable，默认稳定版 | `20.3155.2` |
+| Latest，更新较快的渠道 | `20.9373.0` 或更高 |
+| Staggered，[分批更新渠道](https://claude.com/docs/third-party/claude-desktop/updates) | `19.39161.8` 或更高 |
+
+按[桌面版更新说明](https://support.claude.com/en/articles/10065433-install-claude-desktop)，Mac 和 Windows 用户可以在「设置 → Desktop app」里找 Release channel，再去「关于 Claude」看完整版本。Mac 从 Claude 菜单、Windows 从帮助菜单点「检查更新」。用 Linux、从 Microsoft Store 安装，或电脑由单位统一管理，可能没有这个选项。Linux 用 apt 安装的，按[官方更新步骤](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)升级。单位统一发版的，找管理员确认。
 
 ## 哪些版本还带着它？
 
@@ -21,15 +56,17 @@ description: "核对 Anthropic 员工的回应、旧版 Windows 测试记录和 
 | 12 月 28 日的 `20.3155.2` | 没找到 |
 | 12 月 28 日的 `19.39161.8` | 也没找到 |
 
-最早披露这项检查的研究者也更新了[原报告](https://github.com/LiteLoaderCC/claude-risk-control-report)。12 月 28 日 20:43 先补了 Mac 的结果，20:53 又补了 Windows。[这份逐项复核表](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/384a163e14c9ee3724a04c7a1554b7a73936c80f/evidence/umber-finch/20.3155.2/verification.json)列的是 `20.3155.2` 的 macOS arm64 和 Windows x64 两个包，结果和上表相符。两个时间是更新记录的提交时间。
+披露这项检查的研究者也更新了[原报告](https://github.com/LiteLoaderCC/claude-risk-control-report)。12 月 28 日 20:43 先补了 Mac 的结果，20:53 又补了 Windows。[这份逐项复核表](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/384a163e14c9ee3724a04c7a1554b7a73936c80f/evidence/umber-finch/20.3155.2/verification.json)列的是 `20.3155.2` 的 macOS arm64 和 Windows x64 两个包，结果和上表相符。两个时间是更新记录的提交时间。
 
 为什么还要看 19 开头的版本？[Sulat 核查当天](https://news.sulat.com/2026/12/28/claude-desktop-device-check/)，Mac 和 Windows 的更新列表指向 `19.39161.8`，从官网下载的 Windows 安装包却是 `20.3155.2`。只比开头的数字，容易以为自己漏了更新。两版查的都是这一个模块，其他遥测有没有变化还得另查。
 
 ## 那句「已经关闭」，谁说的？
 
-12 月 28 日 03:55，Osmani 在 [X 上回复](https://x.com/addyosmani/status/2137276318526148657)，测试是为了发现批量养号和转卖 Claude 使用权的情况。他说这次测试没读聊天，已经关闭。如果决定正式采用，会再说明做法。**这是他发回复的时间，具体几点关的没有公布。**
+12 月 28 日 03:55，Anthropic 的 Addy Osmani 在 [X 上回复](https://x.com/addyosmani/status/2137276318526148657)，测试是为了发现批量养号和转卖 Claude 使用权的情况。他说这次测试没读聊天，已经关闭。如果决定正式采用，会再说明做法。**这是他发回复的时间，具体几点关的没有公布。**
 
-这次未能直接加载 X 正文，核对了[英文原帖留存](https://nitter.gq/addyosmani/status/2137276318526148657?Ob=jEnQku3vlS58DQ98jZ4&s=20)和 [LINUX DO 留下的截图](https://linux.do/t/topic/3442474)。他在[后续回复](https://x.com/addyosmani/status/2137377593381032216)里又说，自己没参与这项改动，得知后推动了关停。[The Next Web 的追踪报道](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic)保留了两次回应。
+这次未能直接加载 X 正文，核对了[英文原帖留存](https://nitter.gq/addyosmani/status/2137276318526148657?Ob=jEnQku3vlS58DQ98jZ4&s=20)和 [LINUX DO 留下的截图](https://linux.do/t/topic/3442474)。他在[后续回复](https://x.com/addyosmani/status/2137377593381032216)里又说，自己没参与这项改动，得知后推动了关停。[The Next Web 的追踪报道](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic)记录了事情的后续。
+
+12 月 29 日，Osmani 又在 [X 上致歉](https://x.com/addyosmani/status/2137782466043654191)，说应该更早向用户讲清楚，代码范围也超出了需要。这次仍没能直接打开 X，措辞对照了 [Business Insider 引述的原话](https://www.businessinsider.com/anthropic-staffer-apology-claude-desktop-test-2026-12)和上面的追踪报道。账号范围、日期、数据处理和版本号以帮助中心为准。
 
 [个人条款第 2、3 节](https://www.anthropic.com/legal/consumer-terms)本来就限制共享账号和转售服务。员工解释了测试目的，没公布哪些账号参加过，更没公布按哪个字段处罚账号的新规则。
 
@@ -53,10 +90,9 @@ description: "核对 Anthropic 员工的回应、旧版 Windows 测试记录和 
 
 12 月 29 日 03:12，[一家德国公司的用户在 GitHub 留言](https://github.com/anthropics/claude-code/issues/121066#issuecomment-8161361528)。他说公司一台 Windows 电脑从 15 日到 28 日装过这个模块。他还对比了当天的用户目录和 21 日的系统快照，两处都没找到他要查的另一份记录 `umber-finch.json`。但按他自己的分析，有的检查不留这份记录。他最后问的，正是公司怎么才能查到哪些账号参加过。
 
-这条留言记录的是用户的排查过程。你要查哪一件事，决定了接下来该找谁。
+同日 15:47，[另一位回帖人](https://github.com/anthropics/claude-code/issues/121066#issuecomment-8178501365)贴出了帮助中心的链接。可以拿它核对账号类型，仍查不到这家公司哪一台电脑实际做过检查。想追问自己的记录，按目的选入口。
 
-1. **查现在装的版本。** 打开「关于 Claude」记下完整版本号。按[官方更新说明](https://support.claude.com/en/articles/10065433-install-claude-desktop)，Mac 从 Claude 菜单、Windows 从帮助菜单选「检查更新」。稳定版和最新版收到更新的时间可能不同。公司统一管理的电脑，先跟管理员核对安装渠道。
-2. **查过去的数据。** 按[隐私政策第 4 节](https://www.anthropic.com/legal/privacy)列出的方式私下提交请求，写明使用日期、时区、系统和版本。可以直接问「这段时间我的账号是否参加过桌面设备检查？贵方收到并保留了哪些与我关联的数据？我能否访问或申请删除？」别在公开帖里贴整份日志和设备标识。
-3. **查已经收到的暂停通知。** 保留原邮件，按[官方复核入口](https://support.claude.com/zh-CN/articles/8241253)说明当时的实际用途和经过。上次那[两位都在出事当天打开过桌面版的用户](signup-login.md)，一位先收到暂停提示，一位先被要求验证。这次的安装包对比也解释不了他们各自的处理结果。
+1. **查过去的数据。** 按[隐私政策第 4 节](https://www.anthropic.com/legal/privacy)列出的方式私下提交请求，写明使用日期、时区、系统和版本。可以直接问「这段时间我的账号是否参加过桌面设备检查？贵方收到并保留了哪些与我关联的数据？我能否访问或申请删除？」别在公开帖里贴整份日志和设备标识。
+2. **查已经收到的暂停通知。** 保留原邮件，按[官方复核入口](https://support.claude.com/zh-CN/articles/8241253)说明当时的实际用途和经过。上次那[两位都在出事当天打开过桌面版的用户](signup-login.md)，一位先收到暂停提示，一位先被要求验证。这次的安装包对比也解释不了他们各自的处理结果。
 
 [安卓端的设备检测另看这里](claude-android-device-checks.md) · [账号申诉与恢复](appeal.md) · [返回手册](../README.md)
