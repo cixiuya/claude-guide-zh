@@ -1,11 +1,44 @@
 ---
-title: "收到 Claude 设备检查邮件，我就在那不到 10% 里吗？"
-description: "核对 Anthropic 设备检查通知和帮助中心说明。12 月 15 日至 27 日哪些桌面账号可能参加测试，官方确认收了什么，Stable、Latest 和 Staggered 各看哪个版本？"
+title: "Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？"
+description: "逐项比对 Mac 版 Claude Desktop 20.10192.1 的两次 Sift 请求，核查登录后多出的账号标识和来源页，再看它们跟已经停掉的设备检查有什么关系。"
 ---
 
-# 收到 Claude 设备检查邮件，我就在那不到 10% 里吗？
+# Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？
 
-**2026 年 12 月 30 日核查 · 适用于使用 Claude Desktop 的个人用户及团队管理员。发帖时间为北京时间，测试日期沿用官方原文。**
+**2026 年 12 月 31 日核查 · 适用于关心 Claude Desktop 设备检查的用户。抓包只涉及一台 Mac，文中时刻为北京时间，测试日期沿用官方原文。**
+
+12 月 30 日 20:32，LiteLoaderCC [公开了一份 Mac 版 Claude Desktop 的脱敏抓包](https://github.com/LiteLoaderCC/claude-risk-control-report/commit/1d3babd21d00e7eb2290d1c45c16bb39e97ccaab)。还在登录页，客户端就发了一次请求。登录后打开新会话，又发了一次。两次请求的都是一张只有一个像素的 GIF。
+
+**登录后那次多带了两个参数，按作者的标注，一个是账号标识，一个是从哪一页过来的。** 这两次请求都跟 Sift 有关。看到它们，能不能说 Anthropic 刚关掉的那套设备检查又回来了？有一份 10 月的记录值得先看。
+
+## 先看 10 月，再看 12 月
+
+[Kaamel 的实测](https://www.kaamel.com/blog/en-claude-desktop-privacy-audit)用的是 Mac 版 `2.31226.1`。10 月 11 日到 20 日，研究者多次启动客户端，大多数时候都看到了 Sift 脚本的活动。那会儿离官方所说的 [12 月 15 日桌面测试开始](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)还有将近两个月。
+
+[Anthropic 的服务商名单](https://trust.anthropic.com/subprocessors)也列着 Sift，用途是发现欺诈和滥用。官方宣布停掉的是那一次测试。要说 Sift 是这次删掉 Umber Finch 后才换上的，时间对不上。
+
+## 一张 GIF 怎么带得下 79 个参数？
+
+看请求的方向就明白了。客户端向 `s-cdn.anthropic.com` 要图，参数跟着请求网址一起发出去。返回的内容才是那张 1×1 的 GIF。按[抓包说明](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/sift/capture-2026-12-30.json#L1-L7)，这台 Mac 用的是 Apple 芯片，桌面版为 `20.10192.1`。
+
+| 12 月 30 日，北京时间 | 当时在哪一页 | 请求参数 | 响应 |
+| --- | --- | --- | --- |
+| [20:19:48.059](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/sift/capture-2026-12-30.json#L91-L135) | 登录页 | 77 个 | HTTP 200 |
+| [20:20:23.976](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/sift/capture-2026-12-30.json#L239-L285) | 登录后的新会话页 | 79 个 | HTTP 200 |
+
+我把[第一份参数表](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/sift/capture-2026-12-30.json#L125-L203)和[第二份](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/sift/capture-2026-12-30.json#L273-L353)按名字对了一遍。前面的 77 个，后面全有。多出来的 `ui` 在公开文件里已替换成账号标识的占位符，`rf` 指向 Claude 首页。还有些参数两次都有，值却变了，比如当前网址和窗口大小。**79 是请求里参数的个数，里面连页面地址都算。**
+
+[作者的说明](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/README.md#L69-L97)写到页面切换隔了三分多钟。按文件里两次取图的时间戳相减，差了 **35.917 秒**。这里按请求时间算。两条记录还看不出有没有定时发送，更不能把 36 秒当成固定间隔。
+
+[Sulat 当天也数到 77 个字段](https://news.sulat.com/2026/12/30/claude-desktop-sift/)。那次在空白页上单独跑脚本，出站请求全部拦住了，只能看到脚本准备发什么。上面这份记录里，Anthropic 域名下的地址确实返回了响应。至于后端把哪些值转交给了 Sift、保留多久、有没有用来处理某个账号，两份材料都没给出答案。
+
+## 还有人翻到了 Glistening Summit，跟这两次请求有关吗？
+
+12 月 30 日凌晨，[LINUX DO 的讨论](https://linux.do/t/topic/3452237)引到另一条线索。[最初发帖的人](https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/)在本地存储中找到了 `cai_glistening_summit.next`。他也交代了一个关键细节，程序会先记下下次检查时间，后面可能跳过提交。他没有当时的网络记录。
+
+再看 LiteLoaderCC [当天 14:31 提交的比对结果](https://github.com/LiteLoaderCC/claude-risk-control-report/commit/6eae41839a191bbb1a8cd6cde377311c03c69d2a)。[旧版安装包的记录](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/glistening-summit/verification.json#L9-L17)显示，Mac 版 `20.3155.2` 随包附带的网页代码里能找到这个名字，随包配置里开关是关的。换成 `20.10192.1`，[Mac 样本](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/glistening-summit/verification.json#L90-L109)和 [Windows 样本](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/89924a68b7b19b03218d44e8860d306da1955ff3/evidence/glistening-summit/verification.json#L149-L163)都没搜到对应标识。旧文件里留下一个时间，和新版实测发出的两次 Sift 请求，暂时没有证据能连起来。
+
+## 收到 Claude 设备检查邮件，我就在那不到 10% 里吗？
 
 12 月 29 日 09:57，[LINUX DO 一位楼主](https://linux.do/t/topic/3447163)贴出一封 Claude 的设备检查通知。开头说 Team 和 Enterprise 账号没参加测试，快到落款时又专门解释了一遍。既然没参加，怎么还会收到这封信？
 
@@ -92,7 +125,7 @@ description: "核对 Anthropic 设备检查通知和帮助中心说明。12 月 
 
 同日 15:47，[另一位回帖人](https://github.com/anthropics/claude-code/issues/121066#issuecomment-8178501365)贴出了帮助中心的链接。可以拿它核对账号类型，仍查不到这家公司哪一台电脑实际做过检查。想追问自己的记录，按目的选入口。
 
-1. **查过去的数据。** 按[隐私政策第 4 节](https://www.anthropic.com/legal/privacy)列出的方式私下提交请求，写明使用日期、时区、系统和版本。可以直接问「这段时间我的账号是否参加过桌面设备检查？贵方收到并保留了哪些与我关联的数据？我能否访问或申请删除？」别在公开帖里贴整份日志和设备标识。
+1. **查过去的数据。** 按[隐私政策第 4 节](https://www.anthropic.com/legal/privacy)列出的方式私下提交请求，写明使用日期、时区、系统和版本。如果还想查 Sift，单独写清请求的日期和页面。要问这次测试，可以直接问「这段时间我的账号是否参加过桌面设备检查？贵方收到并保留了哪些与我关联的数据？我能否访问或申请删除？」别在公开帖里贴整份日志和设备标识。
 2. **查已经收到的暂停通知。** 保留原邮件，按[官方复核入口](https://support.claude.com/zh-CN/articles/8241253)说明当时的实际用途和经过。上次那[两位都在出事当天打开过桌面版的用户](signup-login.md)，一位先收到暂停提示，一位先被要求验证。这次的安装包对比也解释不了他们各自的处理结果。
 
 [安卓端的设备检测另看这里](claude-android-device-checks.md) · [账号申诉与恢复](appeal.md) · [返回手册](../README.md)

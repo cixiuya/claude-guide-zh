@@ -6,27 +6,33 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2026-12-30 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2026-12-31 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 12 月 30 日更新
+## 12 月 31 日更新
 
-[**收到 Claude 设备检查邮件，我就在那不到 10% 里吗？**](docs/claude-desktop-device-check.md)
+[**Claude Code 插件统计里有 email，登录邮箱就发出去了吗？**](docs/claude-code-telemetry-email.md)
 
-Anthropic 说，12 月 15 日至 27 日的测试覆盖了不到 10% 的桌面版个人账号。Team 和 Enterprise 账号没参加，在公司电脑上登录的个人 Pro 账号却可能在内。查电脑上还有没有这段代码，先看更新渠道，再看版本号。
+一位用户在统计代码里看到了 `email`。只看这行，容易漏掉前面给邮箱赋值的两个条件。仓库里的 `external` 测试要求事件里没有邮箱，但要能对上设备 ID。
 
-[在网站查账号范围和三个版本号 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-device-check.html)
+[在网站看字段和测试 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-telemetry-email.html)
 
-[**Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？**](docs/claude-android-device-checks.md)
+[**Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？**](docs/claude-desktop-device-check.md)
 
-Anthropic 说手机端的类似测试已经停止采集，相关数据正在删除。Google Play 显示 12 月 29 日更新，但没写哪一版移除了代码。我比对了两份较早的安卓样本，安装包不同，两份清单里的 265 条名称却完全一样。
+Mac 版登录页请求带了 77 个参数，进到新会话页多了两个。按报告标注，一个是账号标识，一个是来源页。早在 10 月就有团队见过 Sift，凭这两次请求，没法说刚停的设备检查又换名回来了。
 
-[在网站核对手机端答复和两版清单 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)
+[在网站对照两次请求 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-device-check.html)
 
-[**没买过 Claude Pro，怎么也要扫码验证身份？**](docs/claude-subscription-identity.md)
+[**Claude 安卓版登录提示「无法通过 Google Play 验证」，账号被停用了吗？**](docs/claude-android-device-checks.md)
 
-一位免费用户在第 6 楼才说清，先是老号弹验证，后来新号也弹了。页面上的二维码是让本人换到手机接着验。链接过期、验证次数用完、账号被暂停，分别该找谁？
+两位用户报的是同一版 `1.261228.19`。一位点 Gmail 登录链接也过不去，另一位用同一个账号却能进网页版。报错说的是应用验证，10 月的旧版也有人见过同一句话。
 
-[在网站看两种提示和对应入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-subscription-identity.html)
+[在网站核对报错和版本 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-android-device-checks.html)
+
+[**苹果提示 Claude Ultra 订阅成功，怎么又要验身份？**](docs/claude-subscription-identity.md)
+
+楼主说旧单退款到账，重买 Ultra 时苹果提示成功，接着就要验身份。看到第 9 楼，楼主才把验证页的名字改成 Persona。旧单退没退、新单有没有开通、身份验到哪一步，各有各的查法。
+
+[在网站看楼主更正和查单入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-subscription-identity.html)
 
 往期 · 12 月 29 日：IP 检测打了 98 分，Claude Pro 也付了钱，怎么还收到地区暂停邮件？（[仓库文档](docs/claude-region-appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-region-appeal.html)）。
 
@@ -96,7 +102,7 @@ Anthropic 说手机端的类似测试已经停止采集，相关数据正在删�
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [12 月 30 日的桌面检查通知、安卓更新与免费账号验证](#12-月-30-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [12 月 31 日的插件邮箱、桌面抓包、安卓登录与苹果订阅](#12-月-31-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -105,7 +111,7 @@ Anthropic 说手机端的类似测试已经停止采集，相关数据正在删�
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：桌面检查通知、安卓更新与免费账号验证 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：插件邮箱、桌面抓包、安卓登录与苹果订阅 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 

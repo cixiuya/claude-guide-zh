@@ -19,9 +19,10 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
-- 12 月 30 日：[收到 Claude 设备检查邮件，我就在那不到 10% 里吗？](docs/claude-desktop-device-check.html)
-- 12 月 30 日：[Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？](docs/claude-android-device-checks.html)
-- 12 月 30 日：[没买过 Claude Pro，怎么也要扫码验证身份？](docs/claude-subscription-identity.html)
+- 12 月 31 日：[Claude Code 插件统计里有 email，登录邮箱就发出去了吗？](docs/claude-code-telemetry-email.html)
+- 12 月 31 日：[Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？](docs/claude-desktop-device-check.html)
+- 12 月 31 日：[Claude 安卓版登录提示「无法通过 Google Play 验证」，账号被停用了吗？](docs/claude-android-device-checks.html)
+- 12 月 31 日：[苹果提示 Claude Ultra 订阅成功，怎么又要验身份？](docs/claude-subscription-identity.html)
 - 12 月 29 日：[IP 检测打了 98 分，Claude Pro 也付了钱，怎么还收到地区暂停邮件？](docs/claude-region-appeal.html)
 - 12 月 29 日：[Claude 双倍额度缩水了？把开项目之前和之后的周用量分开算](docs/claude-holiday-limits.html)
 - 12 月 29 日：[Claude 停用后，卡上退回 20 美元，怎么知道是谁退的？](docs/claude-pro-refund-on-hold.html)

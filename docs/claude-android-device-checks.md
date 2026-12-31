@@ -1,11 +1,40 @@
 ---
-title: "Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？"
-description: "对照 Anthropic 手机端答复、Google Play 更新说明和 ClaudeWilson 新报告，复算两版 Android 样本的 265 条记录，区分测试停用、数据删除与客户端更新。"
+title: "Claude 安卓版登录提示「无法通过 Google Play 验证」，账号被停用了吗？"
+description: "对照 Claude 安卓版 1.261228.19 的登录报错、同账号网页版结果和 10 月的旧记录，说明怎样区分应用验证、设备认证和账号停用。附手机端设备检查核查。"
 ---
 
-# Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？
+# Claude 安卓版登录提示「无法通过 Google Play 验证」，账号被停用了吗？
 
-**2026 年 12 月 30 日核查 · 适用于 Claude 安卓版。本文核对官方说明和第三方公开材料，未运行第三方项目。时间为北京时间。**
+**2026 年 12 月 31 日核查 · 适用于Claude 安卓版用户。时间为北京时间，登录结果来自当事人自述，未运行第三方项目。**
+
+12 月 30 日，[一位用三星 Galaxy S26 Ultra 的用户](https://github.com/anthropics/claude-code/issues/121487)说，点「使用 Google 账号继续」登不进去，换成 Gmail 收邮件，点邮件里的登录链接，还是同一句提示。
+
+> Sign-in couldn't be completed because this app couldn't be verified with Google Play.
+
+这句话里，没通过验证的是应用。**只看到这句，还不能判定 Claude 账号被停用了。** 同一天，[另一位装了同一版 Claude 的用户](https://github.com/anthropics/claude-code/issues/105770#issuecomment-8195757047)特意说了，用的是同一个账号，网页能进。
+
+## 这回报错的是哪个版本？
+
+这几条反馈发在 Claude Code 的 GitHub 仓库里，出问题的地方都是安卓登录页。三星用户在表单末尾特意解释，卡在登录这一步，根本没法敲命令。要看的是他从手机上抄下来的 App 版本号。
+
+| 12 月 30 日，北京时间 | 手机和 Claude 版本 | 当事人怎么说 |
+| --- | --- | --- |
+| [02:32，旧帖追更](https://github.com/anthropics/claude-code/issues/105770#issuecomment-8195757047) | 一加 13，基于 Android 17 的 crDroid，`1.261228.19` | 从 Google Play 安装，Google 登录报错，同一账号能进网页版 |
+| [08:08，另一条回复](https://github.com/anthropics/claude-code/issues/105770#issuecomment-8204288580) | Fairphone 6，Android 16，从 App Lounge 安装，没给具体版本 | 之前能用，重新登录时才遇到类似提示。重装、重启都没解决，网页能用 |
+| [16:07，另开问题单](https://github.com/anthropics/claude-code/issues/121487) | 三星 Galaxy S26 Ultra，Android 17，`1.261228.19` | 自述前一天更新后出现，两种登录入口都失败，重装也没解决。没交代网页版结果 |
+
+[10 月 29 日 02:58 发出的原问题](https://github.com/anthropics/claude-code/issues/105770)里就有同一句英文，列出的 Claude 主程序版本是 `1.261026.51`。这条提示早于 12 月 29 日的商店更新。这几台手机具体为什么卡在登录页，单看提示分不出来。[Claude 状态页](https://status.claude.com/)在 12 月 30 日也未列出对应事故。
+
+## 手机上先查哪两处？
+
+1. **看 Claude 账号本身。** 在[支持地区](https://www.anthropic.com/legal/supported-regions)内，用原账号打开[网页版](https://claude.ai/)，记下能不能正常进入会话。只有收到明确的暂停通知，才需要按[账号复核说明](https://support.claude.com/zh-CN/articles/8241253)准备申诉。
+2. **看手机和应用。** 对照 [Claude 官方安装说明](https://support.claude.com/en/articles/9612887-install-claude-for-android)，确认安装来源和实际版本。打开 Google Play 商店，点头像 → 设置 → 关于，查看 [Play 保护机制认证状态](https://support.google.com/googleplay/answer/7165974?hl=zh-Hans)。这个状态说的是设备。[Google 的说明](https://developer.android.com/google/play/integrity/overview)把应用完整性和设备完整性分开列，光看其中一项，判断不了这次登录具体卡在哪。
+
+如果重装过还报错，给 [Claude 支持](https://support.claude.com/zh-CN/articles/9015913)写清手机型号、系统和应用版本、安装来源、报错时间、登录方式，以及同一账号能不能用网页。截图遮掉邮箱，别转发登录邮件里的链接。
+
+这次两位用户报的 `1.261228.19`，比下面 ClaudeWilson 报告里的两份样本都晚。现有材料对不上这一版的实际请求，也不能拿那份旧清单解释这次登录失败。
+
+## Claude 安卓版也做过设备检查，12 月 29 日的更新删掉代码了吗？
 
 12 月 29 日 15:09，[LINUX DO 有人贴出手机端的答复](https://linux.do/t/topic/3449241)。打开 [Google Play 上的 Claude](https://play.google.com/store/apps/details?id=com.anthropic.claude)，更新日期也写着 12 月 29 日。那我装完这次更新，设备检查的代码就删干净了吗？
 

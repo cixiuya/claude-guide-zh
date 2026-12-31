@@ -4,6 +4,10 @@
 
 | 日期及事件 | 证据类别 | 能核实的范围 | 详细正文 |
 | --- | --- | --- | --- |
+| 12 月 31 日，用户质疑 Claude Code 插件统计发送邮箱 | GitHub 问题单、同版源代码和测试用例 | 这条统计路径在 external 测试中要求省略邮箱，仍保留设备标识。未见当事人的网络记录 | [插件统计与邮箱](claude-code-telemetry-email.md) |
+| 12 月 30 日，Mac 版登录前后的两次 GIF 请求 | LiteLoaderCC 脱敏记录、Kaamel 早期实测及 Anthropic 服务商清单 | 新会话页的请求多出两个参数。两次请求相隔约 36 秒，无法据此判断发送周期、后续留存或账号处理 | [桌面设备检查](claude-desktop-device-check.md) |
+| 12 月 30 日，安卓用户登录时遇到 Google Play 验证提示 | GitHub 新问题及旧帖追更、Google 和 Claude 帮助文档 | 两人报告相同版本，其中一人称同账号能用网页。10 月已有相同提示，触发条件未确认 | [安卓登录与设备检查](claude-android-device-checks.md) |
+| 12 月 31 日，用户称苹果提示订阅成功后仍要求身份验证 | LINUX DO 首帖及楼主更正、Apple 和 Claude 帮助页 | 楼主第 9 楼改称 Persona。未贴订单或验证结果，无法认定由前一笔退款触发 | [身份验证与订阅](claude-subscription-identity.md) |
 | 12 月 29 日，用户贴出说明 Team 和 Enterprise 测试范围的邮件 | LINUX DO 邮件原文与截图、Anthropic 测试说明和版本表 | 通知面向的范围比测试广。不到 10% 指测试期间使用桌面版的个人套餐账号，无法从邮件或单个文件判断某个账号是否参与 | [桌面测试与更新](claude-desktop-device-check.md) |
 | 12 月 29 日，手机端测试说明和安卓样本复核 | Anthropic 帮助中心、Google Play、ClaudeWilson 同源报告与清单 | 两份样本清单里的 265 条名称相同。公告未列手机端逐项数据，商店更新日期也无法确定移除代码的具体版本 | [安卓设备检查](claude-android-device-checks.md) |
 | 12 月 29 日，免费用户打开网页后看到换设备验证页 | LINUX DO 首帖与楼主澄清、Persona 和 Claude 帮助页 | 截图显示可在另一台设备继续验证。新旧账号的先后来自自述，未证实账号年龄、触发原因或停用结果 | [身份验证与续费](claude-subscription-identity.md) |

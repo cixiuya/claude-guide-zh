@@ -1,11 +1,39 @@
 ---
-title: "没买过 Claude Pro，怎么也要扫码验证身份？"
-description: "对比免费用户的换设备验证页和 Pro 续费横幅，核对楼主对账号年龄及验证顺序的更正。附验证链接失效、尝试次数用完和账号暂停的处理入口。"
+title: "苹果提示 Claude Ultra 订阅成功，怎么又要验身份？"
+description: "一位用户说旧订阅退款后重买 Ultra，苹果提示成功，Claude 又弹出验证。核对楼主第 9 楼的更正，分别查旧单退款、新单购买和 Persona 验证。"
 ---
 
-# 没买过 Claude Pro，怎么也要扫码验证身份？
+# 苹果提示 Claude Ultra 订阅成功，怎么又要验身份？
 
-**2026 年 12 月 30 日核查 · 适用于遇到身份验证提示或续费后仍卡在验证页的 Claude 个人用户。发帖时间为北京时间。**
+**2026 年 12 月 31 日核查 · 适用于遇到身份验证提示或付款后仍卡在验证页的 Claude 个人用户。发帖时间为北京时间。**
+
+苹果刚提示成功，点完确认，Claude 又要验身份。12 月 31 日凌晨，[LINUX DO 这位楼主](https://linux.do/t/topic/3457787)说，上一笔订阅的钱刚退回来，自己就又买了 Ultra。
+
+**要查这次 Ultra 到底开通了没有，得先把两笔订单分开。** 楼主说到账的是旧单退款，苹果提示成功的是新单。至于新单对应的 Claude 账号有没有用上 Ultra，帖子里没看到套餐页或最终验证结果。
+
+## 第 3 楼说是「门户」，第 9 楼改了口
+
+按楼主自己的日期，12 月 23 日订阅消失，联系 Claude 支持后，对方说没找到订阅。12 月 30 日向苹果申请退款，31 日收到钱，随即重买 Ultra。楼主怀疑是续费出了问题，没贴苹果那边的处理记录。
+
+再往下看，半小时里说法变了一次。以下是北京时间。
+
+- **04:42**　[首帖](https://linux.do/t/topic/3457787)说提交证件后才过了十分钟，暂时没被封。
+- **04:47**　有人问是不是「门户验证」，楼主在[第 3 楼](https://linux.do/t/topic/3457787#post_3)答「是」，补充说苹果提示成功、自己点了确认，接着就被要求验证。[第 5 楼](https://linux.do/t/topic/3457787#post_5)也只是在猜原因。
+- **05:06 至 05:08**　[第 7 楼](https://linux.do/t/topic/3457787#post_7)追问是不是 Persona，[楼主说要再查一下](https://linux.do/t/topic/3457787#post_8)，随后在[第 9 楼](https://linux.do/t/topic/3457787#post_9)更正为 Persona。现在首帖里看到的已经是改过的说法。
+
+[Claude 帮助中心](https://support.claude.com/zh-CN/articles/14328960)写明，Persona 是身份验证合作方。知道谁帮忙验，仍然不知道为什么此时要验。帖子里没有证据说明上一次退款触发了这次验证，也不能从一个人的经历推断某种证件一定能过。
+
+## 旧单要看钱，新单要看套餐
+
+| 想确认什么 | 具体去哪儿看 |
+| --- | --- |
+| 旧单退了没有 | 用付款的 Apple 账户登录 [reportaproblem.apple.com](https://reportaproblem.apple.com/)，查对应订单的申请状态。[苹果写的 24 到 48 小时](https://support.apple.com/zh-cn/118224)指等申请进展。获批后多久能在账上看到钱，还要看付款方式 |
+| 新单买到了什么 | 在 [App Store 购买记录](https://support.apple.com/zh-cn/118212)里按日期和金额找到新单，再核对 Claude 当前登录的账号和套餐。还显示 Free 或旧套餐时，先留好收据，联系 [Claude 支持](https://support.claude.com/zh-CN/articles/9015913)查权益，别再买一遍 |
+| 还停在验证页怎么办 | 看跳转前的提示，按页面要求由本人完成。尝试次数用完仍无法完成，可以提交[身份验证帮助表单](https://claude.com/form/identity-verification-help)。别把证件、订单号或验证链接发到论坛 |
+
+如果决定申请退回新单，也要选对订单。[Claude 的退款说明](https://support.claude.com/zh-CN/articles/12386328)明确写了，App Store 收的款只有 Apple 能审核和退款。旧单退过一次，新单仍要单独申请。
+
+## 没买过 Claude Pro，怎么也要扫码验证身份？
 
 12 月 29 日，一位 [LINUX DO 楼主](https://linux.do/t/topic/3449998)说，自己没给 Claude 充过钱，平常就用网页问些日常问题。这次打开，先跳到了验证页。页面中间是个二维码，下面还有 `Send Email`。
 

@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2026-12-31
+
+- 新增 [Claude Code 插件统计与邮箱](docs/claude-code-telemetry-email.md)，回查 #121642 引用的代码、邮箱赋值条件和外部用户测试，附使用统计与错误报告的设置。
+- 补订 [Claude Desktop 设备检查](docs/claude-desktop-device-check.md)，逐项比对 Mac 版登录前后的 Sift 请求，核对时间差，并追查另一条关于 Glistening Summit 的说法。
+- 补订 [Claude 安卓版设备检测](docs/claude-android-device-checks.md)，对照 1.261228.19 的两份登录反馈和 10 月的旧报错，补上 Google Play 认证与账号状态的核对入口。
+- 补订 [Claude 身份验证](docs/claude-subscription-identity.md)，追到楼主第 9 楼对 Persona 的更正，分开核对苹果旧单退款、新单购买和 Claude 验证状态。
+
 ## 2026-12-30
 
 - 补订 [Claude Desktop 设备检查](docs/claude-desktop-device-check.md)，对照通知邮件和 Anthropic 的公告，补上测试范围、实际收集的信息、删除例外及三个渠道的版本号。
