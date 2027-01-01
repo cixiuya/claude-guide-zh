@@ -19,8 +19,11 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
+- 1 月 1 日：[跨年夜在 iPhone 上买 Claude，钱扣了套餐没变，要再买一次吗？](docs/claude-ios-purchase-delay.html)
+- 1 月 1 日：[Claude Code 定时任务返回 200，怎么连第一步都没跑？](docs/claude-code-routine-weekly-limit.html)
+- 1 月 1 日：[Claude Desktop 真从一台电脑上收了 185 项信息吗？](docs/claude-desktop-device-check.html)
+- 1 月 1 日：[Google Play 订阅 Claude 后弹了 KYC，卡上这笔 20 美元要等三天吗？](docs/google-play-kyc-refund.html)
 - 12 月 31 日：[Claude Code 插件统计里有 email，登录邮箱就发出去了吗？](docs/claude-code-telemetry-email.html)
-- 12 月 31 日：[Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？](docs/claude-desktop-device-check.html)
 - 12 月 31 日：[Claude 安卓版登录提示「无法通过 Google Play 验证」，账号被停用了吗？](docs/claude-android-device-checks.html)
 - 12 月 31 日：[苹果提示 Claude Ultra 订阅成功，怎么又要验身份？](docs/claude-subscription-identity.html)
 - 12 月 29 日：[IP 检测打了 98 分，Claude Pro 也付了钱，怎么还收到地区暂停邮件？](docs/claude-region-appeal.html)
@@ -46,7 +49,6 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - 12 月 22 日：[Claude Code 换到 Opus 5.6 就报 400，公司签的零留存还算数吗？](docs/opus-data-retention.html)
 - 12 月 22 日：[Claude Code 第一次发文件问了我，第二次怎么没问？](docs/claude-code-connector-files.html)
 - 12 月 22 日：[iPhone 上用 Apple 登录 Claude 失败，官方确认什么时候恢复的？](docs/claude-apple-sign-in.html)
-- 12 月 21 日：[Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？](docs/google-play-kyc-refund.html)
 - 12 月 20 日：[我买的是 Claude 个人版，怎么提示「1 个组织」被暂停？](docs/claude-personal-access-paused.html)
 - 12 月 19 日：[删掉 Claude 保存的密码，为什么它还能打开我的订单页？](docs/claude-saved-logins.html)
 - 12 月 19 日：[Claude Max 刚付完钱就被停用，等三小时真的会自动退款吗？](docs/payment.html)

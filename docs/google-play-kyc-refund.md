@@ -1,11 +1,37 @@
 ---
-title: "Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？"
-description: "一位用户说等了三天就退款，另一位等了一周仍没收到。对照 LINUX DO 楼主追更和 Google Play 文档，分清新购确认、普通续费与退款审核。"
+title: "Google Play 订阅 Claude 后弹了 KYC，卡上这笔 20 美元要等三天吗？"
+description: "对照 LINUX DO 楼主贴出的 20 美元待处理交易、Google Play 订单和应用确认规则，分清银行卡授权、订阅生效、身份验证和退款时间。"
 ---
 
-# Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？
+# Google Play 订阅 Claude 后弹了 KYC，卡上这笔 20 美元要等三天吗？
 
-**2026 年 12 月 21 日核查 · 适用于通过 Google Play 购买 Claude 个人自动续订套餐的用户。涵盖首次购买、普通续费和到期后重新订阅。**
+**2027 年 1 月 1 日核查 · 适用于通过 Google Play 订阅 Claude 个人套餐的用户。下文 12 月均指 2026 年，发帖时间为北京时间。**
+
+12 月 31 日，[LINUX DO 一位楼主](https://linux.do/t/topic/3461286)正在写自己怎么买到了 Claude 订阅，帖子还没写完，身份验证（KYC）就弹出来了。他说订阅后用了二十多分钟。再看他贴的[那张交易图](https://cdn3.ldstatic.com/original/4X/6/5/1/6511cecf7cf6c02e3399d48f70d50f6fccdf5576.png)，金额是 `-20.00 USD`，状态还是**待处理**。
+
+**这张图看不出三天的倒计时有没有开始。** 如果你也看到了这三个字，先到 [Google Play 的订单记录](https://support.google.com/googleplay/answer/2850369?hl=zh-Hans)找这笔订阅。卡上有一条消费记录，跟 Google 已经收到应用的购买确认，是两回事。
+
+## 楼主说的二十多分钟，从几点算？
+
+首帖发在 18:27。图里写着 12 月 31 日 16:16:41，没标时区。楼主没贴 Play 收据和验证页的时间。二十多分钟是他的自述，拿发帖时间减截图时间，算不出他用了多久。
+
+[18:33，楼主在三楼](https://linux.do/t/topic/3461286#post_3)说，他之前用另一张卡在 Google Play 也付不了。[18:57，他在六楼](https://linux.do/t/topic/3461286#post_6)解释，是先遇到拒付，才换了付款方式。他还说同一个 Claude 账号以前用过两个月 Pro。光凭这一点，也分不清这笔是新开、到期后重订，还是原订阅照常扣费。
+
+[二楼怀疑手机环境](https://linux.do/t/topic/3461286#post_2)，[七楼怀疑卡](https://linux.do/t/topic/3461286#post_7)。[Claude 对身份验证的说明](https://support.claude.com/zh-CN/articles/14328960)没有给出这个账号被要求验证的原因。到核查时，帖子里没看到最终入账、验证结果或退款记录。
+
+## 哪一个「待处理」跟三天有关？
+
+| 看到提示的地方 | 能读出什么 |
+| --- | --- |
+| 银行卡交易记录 | 有可能是[付款授权](https://support.google.com/googleplay/answer/6224192?hl=zh-Hans)，只凭这张图无法确定。如果银行确认只是授权，Google 说它可能保留 1 至 14 个工作日，超过 14 个工作日还在，联系银行核对 |
+| Google Play 订单 | [付款状态](https://developer.android.com/google/play/billing/integrate)还在 `PENDING` 时，应用确认购买的三天尚未开始。从待付款转为 `PURCHASED` 才开始算 |
+| 应用和 Play 之间的购买回执 | [新订阅已经生效](https://developer.android.com/google/play/billing/lifecycle/subscriptions?hl=zh-cn)，应用仍可能尚未确认处理这次购买。三天内一直没确认，才适用这条自动撤单退款规则。普通自动续费不需要逐笔确认 |
+
+拿自己的订单核对时，在 Play 商店点头像，进「付款和订阅」里的「预算与历史记录」，再找发到付款邮箱的收据。找不到订单，先核对 Google 账号和银行入账状态。已经付款却用不了，可以请 [Claude 支持](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan)核对套餐和订单。
+
+想退钱的，先看[购买后 48 小时内的申请条件](https://support.google.com/googleplay/answer/15574908?hl=zh-Hans)。**不要把等银行卡解除授权的时间，当成提交退款申请前必须等的时间。** 三天也不保证钱能在第 72 小时回到卡上。
+
+## Claude 弹了 KYC，Google Play 三天后一定会自动退款吗？
 
 12 月 20 日，[LINUX DO 一位楼主](https://linux.do/t/topic/3395837)回头算了两笔账。按他的说法，两次都是付完钱就弹出身份验证（KYC），Apple 那笔第二天退了，Google Play 那笔过了一周还没退。
 

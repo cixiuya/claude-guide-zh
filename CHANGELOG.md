@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2027-01-01
+
+- 新增 [Claude 跨年夜 iOS 内购故障](docs/claude-ios-purchase-delay.md)，按北京时间对照三次官方通报，区分购买失败、扣款后套餐延迟和身份验证。
+- 新增 [Claude Code 定时任务与周限额](docs/claude-code-routine-weekly-limit.md)，对照问题单 #121767 和官方触发接口，说明为什么拿到会话链接还要查任务记录。
+- 补订 [Claude Desktop 设备检查](docs/claude-desktop-device-check.md)，复算 185 个字段的系统分布，核对 12 月 31 日加入的存档副本和美国起诉书对安装、检查与接收报告的区分。
+- 补订 [Google Play 订阅与退款](docs/google-play-kyc-refund.md)，回看 20 美元交易截图和楼主追更，分清卡上待处理、Play 待付款和应用尚未确认购买。
+
 ## 2026-12-31
 
 - 新增 [Claude Code 插件统计与邮箱](docs/claude-code-telemetry-email.md)，回查 #121642 引用的代码、邮箱赋值条件和外部用户测试，附使用统计与错误报告的设置。

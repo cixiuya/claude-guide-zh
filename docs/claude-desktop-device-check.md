@@ -1,11 +1,56 @@
 ---
-title: "Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？"
-description: "逐项比对 Mac 版 Claude Desktop 20.10192.1 的两次 Sift 请求，核查登录后多出的账号标识和来源页，再看它们跟已经停掉的设备检查有什么关系。"
+title: "Claude Desktop 真从一台电脑上收了 185 项信息吗？"
+description: "按系统重数 Umber Finch 的 185 个字段，核对新版目录里的存档文件和美国起诉书。区分安装、读取、上报和账号处理，附官方版本与隐私请求入口。"
 ---
 
-# Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？
+# Claude Desktop 真从一台电脑上收了 185 项信息吗？
 
-**2026 年 12 月 31 日核查 · 适用于关心 Claude Desktop 设备检查的用户。抓包只涉及一台 Mac，文中时刻为北京时间，测试日期沿用官方原文。**
+**2027 年 1 月 1 日核查 · 适用于关心 Claude Desktop 设备检查的用户。下文 12 月均指 2026 年，时刻为北京时间，官方测试和法院文件日期沿用原文。**
+
+一台 Mac，能把[报道里说的 185 项](https://www.cnbeta.com.tw/articles/tech/1593228.htm)都交上去吗？**185 是三个系统合起来的数。只看程序在 Mac 上能查什么，表里列了 99 项。你的电脑实际查了几项、传了几项，表里看不出来。**
+
+12 月 31 日，[Sulat 重新数了一遍](https://news.sulat.com/2026/12/31/claude-umber-finch-map/)。我们也按 [Symbolic Software 12 月 29 日公布的原表](https://symbolic.software/blog/2026-12-29-umber-finch/)逐项核对了系统标签。原表分析的是 Claude Desktop `20.3155.1` 里 Umber Finch 的一段程序。我们复算的是这张表，没有在电脑上运行样本。
+
+## 上回还是 136 项，这回怎么成了 185 项？
+
+先把三个系统都能查的 66 项放在一边。剩下的有些只有一个系统能查，有些两个系统都能查。
+
+| 原表里的系统标签 | 字段数 |
+| --- | ---: |
+| Windows、macOS、Linux 都有 | 66 |
+| 只有 Windows 和 macOS | 15 |
+| 只有 Windows 和 Linux | 16 |
+| 只有 Windows | 61 |
+| 只有 macOS | 18 |
+| 只有 Linux | 9 |
+| 合计 | 185 |
+
+只加带有自己系统名称的几行，**Windows 是 158，macOS 是 99，Linux 是 91**。下文的 136 来自一次 Windows 离线运行生成的报告。把 185 减去 136 算不出新版多收了多少资料，两次连数的对象都不同。
+
+[Anthropic 说](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)，12 月 15 日到 27 日，使用桌面版的个人套餐账号里，不到 10% 参加了测试。实际收集的内容因设备而异，包括部分设备标识、硬件、网络和安全设置等。官方承认代码能做的事超出了测试所需，同时表示没读聊天、文档或输入的文字。终端里的 Claude Code 不在这次测试范围内。
+
+## 新版目录里怎么又有了同名文件？
+
+12 月 31 日 21:09，[研究者的一次提交](https://github.com/LiteLoaderCC/claude-risk-control-report/commit/db48eab9c3461a6c2a9f4c23fb795bae805a6e0e)把 `umber-finch.bin` 放进了 `20.3155.2` 目录。这里有个容易看错的地方。你打开的是研究者存证用的 GitHub 目录，电脑上装的新版软件里有没有这个文件，要另查。
+
+- 看[存档说明](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/db48eab9c3461a6c2a9f4c23fb795bae805a6e0e/evidence/umber-finch/20.3155.2/verification.json#L211)和[校验清单](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/db48eab9c3461a6c2a9f4c23fb795bae805a6e0e/evidence/umber-finch/SHA256SUMS#L10-L13)。作者把 `20.3155.1` 的样本复制过来做对照，两份文件的校验值相同。
+- 看作者 12 月 28 日核对的 [Mac 安装包](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/db48eab9c3461a6c2a9f4c23fb795bae805a6e0e/evidence/umber-finch/20.3155.2/verification.json#L1-L11)和 [Windows 安装包](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/db48eab9c3461a6c2a9f4c23fb795bae805a6e0e/evidence/umber-finch/20.3155.2/verification.json#L95-L106)。两个 `20.3155.2` 样本的检查结果都是 `umberFinchBinPresent: false`。
+
+凭这次提交，不能说新版恢复了检测。想查自己电脑上装的是哪版，可以直接看下文的[版本核对步骤](#怎么看自己装的版本)。
+
+## 起诉书提到限制账号，能证明有人因此被封吗？
+
+12 月 31 日 13:30，[LINUX DO 有人贴出美国这起诉讼](https://linux.do/t/topic/3459475)。[原告律师公开的案卷](https://www.hallattorneys.com/dockets/anthropic)显示，Boswell 等人于美国当地时间 12 月 30 日起诉 Anthropic，案号 `3:26-cv-17205`。按这份案卷的说明，法院尚未就指控作出事实认定，也尚未认证诉讼群体。
+
+[起诉书第 34 至 35 页，第 159 至 163 段](https://www.hallattorneys.com/dockets/anthropic/01-complaint.pdf#page=34)把几种情况分开写了。这里说的是测试期内身在美国、使用美国境内电脑的个人用户。
+
+- **装过。** 原告提出的这一组还要求使用付费个人套餐，电脑由本人拥有或租用，且付费使用受损，或为核查、处理、移除这次安装花了合理费用。
+- **查过。** 这一组可以包括免费用户，但要实际取得这台电脑的标识和至少一项指定配置，比如磁盘是否加密。只有一条请求开始检查的记录还不够。
+- **收到过。** 在查过的基础上，还要有证据表明 Anthropic 收到了同时含有设备标识或其衍生值、指定配置的结果。
+
+[第 55 页 E 项](https://www.hallattorneys.com/dockets/anthropic/01-complaint.pdf#page=55)写的是原告请求法院禁止用不当取得的信息关联账号或限制访问。这个请求本身证明不了某个账号为什么被停用。
+
+## Claude Desktop 更新后，登录前后的两次 GIF 请求差在哪？
 
 12 月 30 日 20:32，LiteLoaderCC [公开了一份 Mac 版 Claude Desktop 的脱敏抓包](https://github.com/LiteLoaderCC/claude-risk-control-report/commit/1d3babd21d00e7eb2290d1c45c16bb39e97ccaab)。还在登录页，客户端就发了一次请求。登录后打开新会话，又发了一次。两次请求的都是一张只有一个像素的 GIF。
 

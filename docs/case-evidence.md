@@ -4,6 +4,10 @@
 
 | 日期及事件 | 证据类别 | 能核实的范围 | 详细正文 |
 | --- | --- | --- | --- |
+| 2026 年 12 月 31 日至 2027 年 1 月 1 日，部分 iOS 内购失败或延迟 | Claude 事故记录、Apple 恢复购买指引及 LINUX DO 对照案例 | 购买失败停止后仍有少数订单延迟。官方建议已扣款未见套餐时恢复购买，没把身份验证归因于这次事故 | [跨年夜 iOS 购买](claude-ios-purchase-delay.md) |
+| 2027 年 1 月 1 日，开发者报告两次触发云端任务却没开工 | GitHub 问题单、Claude Code 任务说明和接口文档 | 发帖人贴出的接口响应为 200，会话提示周用量已满。官方说明创建会话后就返回，未规定周用量耗尽一定返回 429 | [定时任务与周限额](claude-code-routine-weekly-limit.md) |
+| 2026 年 12 月 31 日，桌面检查字段统计与新版目录存档 | Symbolic Software 原表、Sulat 复核、LiteLoaderCC 提交、起诉书和 Anthropic 说明 | 185 是三个系统的字段并集，不能当成某台电脑的上传数。研究仓库加入旧文件存档，安装包核查结果没变。起诉书列的是原告主张 | [桌面设备检查](claude-desktop-device-check.md) |
+| 2026 年 12 月 31 日，用户称订阅后约二十分钟弹出身份验证 | LINUX DO 交易截图及楼主回复、Google 付款和计费文档 | 卡上交易显示待处理，未见 Play 订单状态或应用回执。不能确定是否已入账、是否适用三天规则或验证原因 | [Google Play 订阅与退款](google-play-kyc-refund.md) |
 | 12 月 31 日，用户质疑 Claude Code 插件统计发送邮箱 | GitHub 问题单、同版源代码和测试用例 | 这条统计路径在 external 测试中要求省略邮箱，仍保留设备标识。未见当事人的网络记录 | [插件统计与邮箱](claude-code-telemetry-email.md) |
 | 12 月 30 日，Mac 版登录前后的两次 GIF 请求 | LiteLoaderCC 脱敏记录、Kaamel 早期实测及 Anthropic 服务商清单 | 新会话页的请求多出两个参数。两次请求相隔约 36 秒，无法据此判断发送周期、后续留存或账号处理 | [桌面设备检查](claude-desktop-device-check.md) |
 | 12 月 30 日，安卓用户登录时遇到 Google Play 验证提示 | GitHub 新问题及旧帖追更、Google 和 Claude 帮助文档 | 两人报告相同版本，其中一人称同账号能用网页。10 月已有相同提示，触发条件未确认 | [安卓登录与设备检查](claude-android-device-checks.md) |
