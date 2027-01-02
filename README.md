@@ -6,33 +6,39 @@
 
 刚买 Pro 就用不了、Claude Code 报 403、登录突然要求身份验证，这三件事看起来都像“被风控”，但查错入口，最容易多花一笔钱。先按下面六类定位，再决定该查账号、账单，还是开发环境。
 
-更新：2027-01-01 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
+更新：2027-01-02 · **适用于 Claude 网页、Desktop、Pro / Max 和 Claude Code**
 
-## 1 月 1 日更新
+## 1 月 2 日更新
 
-[**跨年夜在 iPhone 上买 Claude，钱扣了套餐没变，要再买一次吗？**](docs/claude-ios-purchase-delay.md)
+[**Claude 第一条消息还没发出去，怎么就要验年龄？**](docs/claude-age-check.md)
 
-先别重买。Claude 确认，12 月 31 日 23:10 左右起，部分 iOS 内购失败或延迟。1 月 1 日 03:32 的通报说，已扣款却没看到套餐的用户可以点「恢复购买」，一次不行，隔几分钟再恢复。
+1 月 1 日起，在加州、科罗拉多州和纽约州通过网页或桌面端注册的部分新用户，点发送时会先验年龄。通过后原消息会自动发出。没通过时，网页直购会取消并全额退款，应用商店订阅仍可能续费。
 
-[在网站核对故障时间和恢复入口 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-ios-purchase-delay.html)
+[在网站核对验证提示和退款办法 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-age-check.html)
 
-[**Claude Code 定时任务返回 200，怎么连第一步都没跑？**](docs/claude-code-routine-weekly-limit.md)
+[**Claude 加州账单多了一行税，去年订的 Pro 也要收吗？**](docs/claude-california-sales-tax.md)
 
-一位开发者连着触发两次，都拿到了会话链接，等了五分钟也没看到开工记录。点进去才发现周额度用完了。接口返回 200 能确认会话建好了，任务有没有动手还得看运行记录。
+Anthropic 从 1 月 1 日起对加州账单地址的适用订阅和 API 用量计收销售税。去年就开了会员，今年按月续费也可能看到税。先看谁开的票，再对照续费日、税额和实际应付金额。
 
-[在网站看 200、429 和周限额的区别 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-routine-weekly-limit.html)
+[在网站对照续费例子和发票 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-california-sales-tax.html)
 
-[**Claude Desktop 真从一台电脑上收了 185 项信息吗？**](docs/claude-desktop-device-check.md)
+[**跨年夜在 iPhone 上买 Claude，凌晨一点后扣款还算故障时段吗？**](docs/claude-ios-purchase-delay.md)
 
-把原表按系统重数，Windows 有 158 项，Mac 有 99 项，Linux 有 91 项，三个系统合起来去重才是 185 项。12 月 31 日研究者把旧样本存进了新版目录，这次提交不能证明新版又开始查设备。
+跨年这次故障，官方把影响结束时间从北京时间 1 月 1 日 01:10 修订到 05:20，11:19 才发布解决公告。扣了款仍没看到套餐，先恢复购买。另有一位遇到身份验证的楼主回帖说苹果给退了款。
 
-[在网站看复算、存档和起诉书原文 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-device-check.html)
+[在网站查最终时段和楼主追更 →](https://cixiuya.github.io/claude-guide-zh/docs/claude-ios-purchase-delay.html)
 
-[**Google Play 订阅 Claude 后弹了 KYC，卡上这笔 20 美元要等三天吗？**](docs/google-play-kyc-refund.md)
+[**Claude 一分钟发来三封停用邮件，要申诉三次吗？**](docs/appeal.md)
 
-楼主说订阅后用了二十多分钟就弹出验证，贴的交易图里，20 美元还显示「待处理」。单看卡上的记录，查不到应用有没有向 Google 确认购买，也算不出哪天能退钱。
+一位 Pro 用户说三封通知内容相同，编号各不一样。另一位用户同一分钟收到的却是订阅确认、收据和停用通知。先看受限页上有没有复核回执，再决定下一步。
 
-[在网站分清三种待处理 →](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)
+[在网站对照三封邮件和申诉入口 →](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)
+
+往期 · 1 月 1 日：Claude Code 定时任务返回 200，怎么连第一步都没跑？（[仓库文档](docs/claude-code-routine-weekly-limit.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-routine-weekly-limit.html)）。
+
+往期 · 1 月 1 日：Claude Desktop 真从一台电脑上收了 185 项信息吗？（[仓库文档](docs/claude-desktop-device-check.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-desktop-device-check.html)）。
+
+往期 · 1 月 1 日：Google Play 订阅 Claude 后弹了 KYC，卡上这笔 20 美元要等三天吗？（[仓库文档](docs/google-play-kyc-refund.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/google-play-kyc-refund.html)）。
 
 往期 · 12 月 31 日：Claude Code 插件统计里有 email，登录邮箱就发出去了吗？（[仓库文档](docs/claude-code-telemetry-email.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-telemetry-email.html)）。
 
@@ -47,8 +53,6 @@
 往期 · 12 月 29 日：Claude 停用后，卡上退回 20 美元，怎么知道是谁退的？（[仓库文档](docs/claude-pro-refund-on-hold.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-pro-refund-on-hold.html)）。
 
 往期 · 12 月 28 日：12 月 27 日晚用过 Claude Code 网页版或 Cowork，哪些文件要查？（[仓库文档](docs/claude-cloud-session-files.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-cloud-session-files.html)）。
-
-往期 · 12 月 28 日：Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词（[仓库文档](docs/appeal.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/appeal.html)）。
 
 往期 · 12 月 28 日：Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？（[仓库文档](docs/claude-code-login.md) · [网站版](https://cixiuya.github.io/claude-guide-zh/docs/claude-code-login.html)）。
 
@@ -106,7 +110,7 @@
 
 | 章节 | README 里先看什么 | 完整正文 |
 | --- | --- | --- |
-| 1. 2026 风控现状与近况 | [1 月 1 日的 iOS 内购、云端任务、桌面检查与安卓扣款](#1-月-1-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
+| 1. 2026 风控现状与近况 | [1 月 2 日的年龄检查、加州账单、iOS 内购与停用申诉](#1-月-2-日更新) · [三笔账](#这周的三笔账) | [2026 概况与官方统计](docs/risk-landscape.md) |
 | 2. 六类风险 | [地区、付款、验证、共享、代充、自动化](#六类风险怎么判断) | [六类的证据与处理表](docs/risk-landscape.md#看谁出的提示而不是先猜平台怎么打分) |
 | 3. 「24 小时观察期」 | [哪些是可查的时间](#出问题后的处理顺序) | [观察期说法与实际等待规则](docs/observation-window.md) |
 | 4. 五种使用方案 | [各路线适用场景](#使用方案怎么选) | [五种路线完整对照](docs/access-options.md) |
@@ -115,7 +119,7 @@
 | 7. 常见问题 | [高频问题速查](#常见问题) | [10 问 FAQ](docs/faq.md) |
 | 8. 不想自己维护 | [三类用户的最短路线](#不想自己维护怎么选) | [选择与交接](docs/access-options.md#不想自己折腾最短路线是什么) |
 | 9. 技术交流与购买 | [技术交流与购买](#技术交流与购买) | [许可状态和投稿规则](CONTRIBUTING.md) |
-| 10. 更新日志 | 本期：iOS 内购、云端任务、桌面检查与安卓扣款 | [CHANGELOG](CHANGELOG.md) |
+| 10. 更新日志 | 本期：年龄检查、加州账单、iOS 内购与停用申诉 | [CHANGELOG](CHANGELOG.md) |
 
 ## 这周的三笔账
 
@@ -131,7 +135,7 @@
 - [**申诉几小时后恢复，第二天却再次停用**](docs/appeal.md) 复盘两种真实经历。附两栏英文模板、第二次停用的补充段落与数据导出入口。
 - [**网页还能聊，终端却说组织已停用**](docs/claude-code-login.md#网页还能聊怎么会提示组织已停用) 先查 Claude Code 实际用了哪份凭据，再核对受限页列出的是哪个组织。
 
-> 看到 `Your account is on hold`？先保存通知原文和时间，用受影响账号打开[受限页面](https://claude.ai/restricted)，再按[官方申诉与导出说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)处理。页面若列出具体组织和 `Request a review`，走对应组织的复核入口。
+> 看到 `Your account is on hold`？先看下一行有没有 `age check`。若明确要求验年龄，按页面提示重试或申请年龄复核。收到账号停用通知，保存通知原文和时间，用受影响账号打开[受限页面](https://claude.ai/restricted)，再按[官方申诉与导出说明](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals)处理。页面若列出具体组织和 `Request a review`，走对应组织的复核入口。
 
 **2026 现状怎么读：** Anthropic 的[上半年透明度报告](https://www.anthropic.com/transparency/system-trust-reporting)列出 1,140 万个被封账号、39.8 万次申诉和 4.2 万次推翻原决定，但没给各卡种、地区或客户端的封号率。近期真实事件看[证据索引](docs/case-evidence.md)，不要拿个案当总体。
 
@@ -169,7 +173,7 @@
 
 | 你看到什么 | 现在先做什么 | 详细步骤 |
 | --- | --- | --- |
-| **账号停用 / `Your account is on hold`** | 保存通知原文、发生时间和时区；用受影响的账号打开受限页。通知提到组织时，先确认是不是组织受限。 | [申诉、英文模板和数据导出](docs/appeal.md) |
+| **账号停用 / `Your account is on hold`** | 保存通知原文、发生时间和时区，用受影响的账号打开受限页。先核对提示说的是年龄检查、个人账号还是某个组织。 | [申诉、英文模板和数据导出](docs/appeal.md) |
 | **要求身份验证，但还没收到停用通知** | 分清是登录验证还是身份验证；从原产品入口进入，按屏幕说明操作。不要把临时的验证要求当成已经封号。 | [登录异常案例](docs/signup-login.md) · [官方身份验证说明](https://support.claude.com/en/articles/14328960-identity-verification-on-claude) |
 | **已经扣款，账号仍显示 Free** | 核对付款账号、Claude 登录账号和收据上的扣款渠道。看见异常先别再买一遍。 | [网页、iOS 与 Google Play 的排查顺序](docs/payment.md) |
 | **网页正常，Claude Code 报 403** | 记下是哪条命令、用的哪个组织或工作区、报错由谁返回；不要先删配置。 | [403 和 429 的实际案例](docs/claude-code-login.md) |

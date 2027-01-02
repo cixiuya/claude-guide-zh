@@ -1,5 +1,12 @@
 # 更新日志
 
+## 2027-01-02
+
+- 新增 [Claude 首条消息前的年龄检查](docs/claude-age-check.md)，核对美国三州适用范围、年龄误判复核、照片处理和不同渠道的停订退款。
+- 新增 [Claude 加州账单与销售税](docs/claude-california-sales-tax.md)，用加州税务部门的续费例子解释生效日，列出网页订阅、API 和应用商店的查账入口。
+- 更新 [跨年夜 iOS 内购故障](docs/claude-ios-purchase-delay.md)，按最终通报更新影响时段至北京时间 1 月 1 日 05:20，补入 1 月 2 日楼主的退款追更。
+- 更新 [停用与申诉](docs/appeal.md)，对比两组同一分钟收到的三封邮件，追溯 user well-being 的旧截图，区分复核回执与订阅客服工单。
+
 ## 2027-01-01
 
 - 新增 [Claude 跨年夜 iOS 内购故障](docs/claude-ios-purchase-delay.md)，按北京时间对照三次官方通报，区分购买失败、扣款后套餐延迟和身份验证。

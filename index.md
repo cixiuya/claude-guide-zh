@@ -19,7 +19,10 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 
 ## 最新专题与真实案例
 
-- 1 月 1 日：[跨年夜在 iPhone 上买 Claude，钱扣了套餐没变，要再买一次吗？](docs/claude-ios-purchase-delay.html)
+- 1 月 2 日：[Claude 第一条消息还没发出去，怎么就要验年龄？](docs/claude-age-check.html)
+- 1 月 2 日：[Claude 加州账单多了一行税，去年订的 Pro 也要收吗？](docs/claude-california-sales-tax.html)
+- 1 月 2 日：[跨年夜在 iPhone 上买 Claude，凌晨一点后扣款还算故障时段吗？](docs/claude-ios-purchase-delay.html)
+- 1 月 2 日：[Claude 一分钟发来三封停用邮件，要申诉三次吗？](docs/appeal.html)
 - 1 月 1 日：[Claude Code 定时任务返回 200，怎么连第一步都没跑？](docs/claude-code-routine-weekly-limit.html)
 - 1 月 1 日：[Claude Desktop 真从一台电脑上收了 185 项信息吗？](docs/claude-desktop-device-check.html)
 - 1 月 1 日：[Google Play 订阅 Claude 后弹了 KYC，卡上这笔 20 美元要等三天吗？](docs/google-play-kyc-refund.html)
@@ -30,7 +33,6 @@ description: Claude 账号停用、Pro 扣款、Claude Code 403、Duet 额度与
 - 12 月 29 日：[Claude 双倍额度缩水了？把开项目之前和之后的周用量分开算](docs/claude-holiday-limits.html)
 - 12 月 29 日：[Claude 停用后，卡上退回 20 美元，怎么知道是谁退的？](docs/claude-pro-refund-on-hold.html)
 - 12 月 28 日：[12 月 27 日晚用过 Claude Code 网页版或 Cowork，哪些文件要查？](docs/claude-cloud-session-files.html)
-- 12 月 28 日：[Claude 解封后还要重新订阅吗？先看恢复邮件里的两个词](docs/appeal.html)
 - 12 月 28 日：[Claude Code 重新登录成功，手机怎么还连不上原来的 13 个会话？](docs/claude-code-login.html)
 - 12 月 28 日：[Claude 的「帮助改进模型」变灰，点反馈还会把对话发出去吗？](docs/claude-feedback-privacy.html)
 - 12 月 27 日：[Claude 聊天移进项目后，从「最近」消失了，还能移出来吗？](docs/claude-move-chat-to-project.html)
